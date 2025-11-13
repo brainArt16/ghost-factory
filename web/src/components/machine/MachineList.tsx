@@ -45,20 +45,50 @@ function MachineList({ machines, selectedMachineId, onSelectMachine }: MachineLi
     );
   }
 
+  // Reorder machines to put selected one first
+  const orderedMachines = useMemo(() => {
+    if (!selectedMachineId) return machines;
+    
+    const selectedIndex = machines.findIndex(m => m.id === selectedMachineId);
+    if (selectedIndex === -1) return machines;
+    
+    // Move selected to first position
+    const reordered = [...machines];
+    const [selected] = reordered.splice(selectedIndex, 1);
+    reordered.unshift(selected);
+    
+    return reordered;
+  }, [machines, selectedMachineId]);
+
   return (
     <motion.div
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
       initial="hidden"
       animate="visible"
       variants={containerVariants}
+      style={{
+        perspective: 1200,
+        perspectiveOrigin: 'center center',
+      }}
     >
-      {machines.map((machine) => (
-        <MachineCard
+      {orderedMachines.map((machine) => (
+        <motion.div
           key={machine.id}
-          machine={machine}
-          onClick={onSelectMachine}
-          isSelected={selectedMachineId === machine.id}
-        />
+          layout
+          transition={{
+            layout: {
+              type: 'spring',
+              stiffness: 350,
+              damping: 30,
+            },
+          }}
+        >
+          <MachineCard
+            machine={machine}
+            onClick={onSelectMachine}
+            isSelected={selectedMachineId === machine.id}
+          />
+        </motion.div>
       ))}
     </motion.div>
   );

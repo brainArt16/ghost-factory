@@ -10,8 +10,9 @@ The AI Chat Assistant is a floating ghost button that provides an intelligent ch
 
 ## Features
 
-### Floating Ghost Button
+### Floating Magic Wand Button
 - Always visible in the bottom-right corner
+- Magic wand emoji (🪄) for mystical AI assistance
 - Animated floating and rotation effects
 - Pulsing glow effect for attention
 - Click to open/close chat panel
@@ -281,6 +282,10 @@ To test the AI chat assistant:
 4. Test keyboard shortcuts (Enter to send)
 5. Verify sound effects play correctly
 6. Test on mobile devices for responsive layout
+
+## Visual Design Notes
+
+The floating button uses a magic wand emoji (🪄) to represent the AI assistant's mystical, intelligent capabilities. The chat panel header features a genie emoji (🧞) with rotation animation to represent the AI's wish-granting, intelligent assistance while maintaining the supernatural factory theme.
 
 ## Troubleshooting
 

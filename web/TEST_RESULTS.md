@@ -18,7 +18,7 @@ Files affected:
 - `src/components/analytics/GhostVisionOverlay.tsx` - Using `Math.random()` for animations
 - `src/components/simulation-room/FactoryControlPanel.tsx` - Using `Math.random()` in render
 - `src/components/simulation-room/MachineModal.tsx` - Using `Math.random()` in render
-- `src/components/machine/MachineCard.tsx` - Fixed ✅
+- `src/components/machine/MachineCard.tsx` - Fixed ✅ (animations optimized with memoization)
 
 **Solution**: Move impure function calls to `useMemo` or `useEffect`
 

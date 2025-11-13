@@ -183,7 +183,7 @@ export function FloatingAIChat() {
           rotate: [0, 5, -5, 0],
           boxShadow: [
             '0 0 20px rgba(0, 255, 178, 0.5)',
-            '0 0 40px rgba(0, 255, 178, 0.8)',
+            '0 0 40px rgba(0, 255, 179, 0.64)',
             '0 0 20px rgba(0, 255, 178, 0.5)',
           ],
         }}
@@ -195,7 +195,7 @@ export function FloatingAIChat() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
       >
-        👻
+        🪄
       </motion.button>
 
       {/* Chat Panel */}

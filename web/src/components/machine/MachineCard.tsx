@@ -39,8 +39,9 @@ const statusColors: Record<string, string> = {
 };
 
 function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps) {
-  const { playMachineFailure, playWarning } = useSound();
+  const { playMachineFailure, playWarning, playSuccess } = useSound();
   const prevStatusRef = useRef(machine.status);
+  const prevSelectedRef = useRef(isSelected);
   
   // Play sound when machine fails
   useEffect(() => {
@@ -51,6 +52,14 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
     }
     prevStatusRef.current = machine.status;
   }, [machine.status, playMachineFailure, playWarning]);
+
+  // Play sound when card is selected
+  useEffect(() => {
+    if (!prevSelectedRef.current && isSelected) {
+      playSuccess();
+    }
+    prevSelectedRef.current = isSelected;
+  }, [isSelected, playSuccess]);
   
   // Memoize computed values
   const isLowHealth = useMemo(() => machine.metrics.health < 50, [machine.metrics.health]);
@@ -84,19 +93,33 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
   return (
     <motion.div
       data-testid="machine-card"
-      className="relative bg-[#2A2A2C] bg-opacity-80 rounded-2xl p-4 cursor-pointer transition-all"
+      className="relative bg-[#2A2A2C] bg-opacity-80 rounded-2xl p-4 cursor-pointer"
       onClick={() => onClick(machine.id)}
       variants={cardVariants}
       initial="hidden"
-      animate="visible"
+      animate={isSelected ? {
+        opacity: 1,
+        y: 0,
+        scale: 1.05,
+        boxShadow: `0 0 30px ${statusColor}80, 0 10px 40px ${statusColor}40`,
+      } : "visible"}
       exit="exit"
       transition={cardTransition}
       whileHover={{ 
-        scale: 1.02,
-        transition: { duration: 0.2 },
+        scale: isSelected ? 1.08 : 1.08,
+        rotateY: 5,
+        rotateX: -5,
+        z: 50,
+        transition: { 
+          type: 'spring',
+          stiffness: 300,
+          damping: 20,
+        },
       }}
       style={{
         border: '2px solid',
+        transformStyle: 'preserve-3d',
+        perspective: 1000,
       }}
     >
       {/* Animated border color with glow effect */}
@@ -104,10 +127,12 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
         className="absolute inset-0 rounded-2xl pointer-events-none"
         animate={{
           borderColor: isSelected ? '#00FFB2' : statusColor,
+        }}
+        whileHover={{
           boxShadow: [
-            `0 0 0px ${statusColor}00`,
             `0 0 20px ${statusColor}60`,
-            `0 0 0px ${statusColor}00`,
+            `0 0 40px ${statusColor}80, 0 20px 60px ${statusColor}40`,
+            `0 0 20px ${statusColor}60`,
           ],
         }}
         transition={{
@@ -117,7 +142,7 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
             damping: 20,
           },
           boxShadow: {
-            duration: 2,
+            duration: 1.5,
             repeat: Infinity,
             ease: 'easeInOut',
           },
@@ -125,8 +150,21 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
         style={{
           border: '1px solid',
           borderColor: isSelected ? '#00FFB2' : `${statusColor}20`,
+          boxShadow: `0 0 10px ${statusColor}30`,
         }}
       />
+      {/* Selected Badge */}
+      {isSelected && (
+        <motion.div
+          className="absolute -top-2 -right-2 bg-[#00FFB2] text-black text-xs font-bold px-3 py-1 rounded-full shadow-lg"
+          initial={{ scale: 0, rotate: -180 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 15 }}
+        >
+          🎃 SELECTED
+        </motion.div>
+      )}
+
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
@@ -166,6 +204,21 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
           unit="%"
         />
       </div>
+
+      {/* Shine effect on hover */}
+      <motion.div
+        className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden"
+        initial={{ opacity: 0 }}
+        whileHover={{ opacity: 1 }}
+        transition={{ duration: 0.3 }}
+      >
+        <motion.div
+          className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent"
+          initial={{ x: '-100%', y: '-100%' }}
+          whileHover={{ x: '100%', y: '100%' }}
+          transition={{ duration: 0.6, ease: 'easeInOut' }}
+        />
+      </motion.div>
 
       {/* Low health warning indicator */}
       {isLowHealth && (

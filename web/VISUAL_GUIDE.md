@@ -118,20 +118,33 @@ Machine List:
 ```css
 Background: #2A2A2C
 Opacity: 80%
-Border: 1px solid #00FFB2/20
+Border: 2px solid (dynamic)
 Border Radius: 16px (rounded-2xl)
 Padding: 16px (p-4)
+Transform Style: preserve-3d
+Perspective: 1000px
 
 States:
 - Default: Subtle border glow
-- Hover: scale(1.02)
+- Hover: scale(1.08) + 3D tilt effect
+  * rotateY: 5deg
+  * rotateX: -5deg
+  * z: 50px
+  * Spring animation (stiffness: 300, damping: 20)
 - Selected: border-[#00FFB2]
+  * Automatically moves to first position in grid
+  * Smooth layout animation (spring: stiffness 350, damping 30)
 - Low Health: Pulsing red indicator dot
 
 Gauges:
 - Healthy (≥70%): #00FFB2
 - Warning (30-70%): #ffaa00
 - Critical (<30%): #ff3366
+
+Interactions:
+- Click to select/deselect machine
+- Selected machine reorders to top-left position
+- Layout transitions use Framer Motion's layout prop
 ```
 
 ### 📊 Details Panel
@@ -401,6 +414,11 @@ transition-all duration-500
 /* Scale */
 hover:scale-1.02
 
+/* 3D Scale with Tilt (Machine Cards) */
+hover:scale-1.08 + rotateY(5deg) + rotateX(-5deg)
+transform-style: preserve-3d
+perspective: 1000px
+
 /* Glow */
 hover:shadow-[0_0_20px_rgba(0,255,178,0.5)]
 
@@ -422,6 +440,23 @@ animate={{ opacity: 1, y: 0 }}
 /* Scale */
 initial={{ scale: 0.95 }}
 animate={{ scale: 1 }}
+```
+
+### Layout Animations
+```css
+/* Machine Grid Reordering */
+layout (Framer Motion)
+transition={{
+  layout: {
+    type: 'spring',
+    stiffness: 350,
+    damping: 30,
+  }
+}}
+
+/* Use Case: When a machine is selected, it smoothly animates
+   to the first position in the grid while other machines
+   shift to accommodate the change */
 ```
 
 ## Accessibility

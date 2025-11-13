@@ -6,10 +6,10 @@ An animated floating ghost emoji button that opens an AI-powered chat interface 
 
 ## Features
 
-### 1. Floating Ghost Button ✨
+### 1. Floating Magic Wand Button ✨
 
 **Visual Design**:
-- Animated ghost emoji (👻)
+- Animated magic wand emoji (🪄)
 - Gradient background (cyan to teal)
 - Pulsing glow effect
 - Floating animation (up/down)
@@ -40,7 +40,7 @@ An animated floating ghost emoji button that opens an AI-powered chat interface 
 
 **Components**:
 1. **Header**
-   - Ghost emoji with rotation animation
+   - Genie emoji (🧞) with rotation animation
    - Title: "AI Ghost Assistant"
    - Subtitle: "Always watching your factory"
    - Close button

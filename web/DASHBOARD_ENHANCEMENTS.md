@@ -141,6 +141,44 @@ All enhancements are fully responsive:
 - Semantic HTML structure
 - Keyboard navigation support
 
+## Recent Updates
+
+### Machine Selection & Reordering ✅ (Latest)
+
+**Feature**: Smart machine grid reordering on selection
+
+**Implementation**:
+- When a machine is clicked and selected, it automatically moves to the first position in the grid
+- Smooth layout animation using Framer Motion's `layout` prop
+- Spring physics for natural movement (stiffness: 350, damping: 30)
+- All other machines shift positions smoothly to accommodate the change
+- Clicking the selected machine again deselects it and returns it to original position
+
+**Benefits**:
+- Selected machine is always easy to find (top-left position)
+- Reduces scrolling and searching for the active machine
+- Provides clear visual feedback for selection
+- Smooth, professional animations enhance UX
+
+**Technical Details**:
+```typescript
+// Reorder logic in MachineList component
+const orderedMachines = useMemo(() => {
+  if (!selectedMachineId) return machines;
+  
+  const selectedIndex = machines.findIndex(m => m.id === selectedMachineId);
+  if (selectedIndex === -1) return machines;
+  
+  const reordered = [...machines];
+  const [selected] = reordered.splice(selectedIndex, 1);
+  reordered.unshift(selected);
+  
+  return reordered;
+}, [machines, selectedMachineId]);
+```
+
+**File**: `web/src/components/machine/MachineList.tsx`
+
 ## Future Enhancements
 
 Potential improvements for future iterations:
@@ -152,6 +190,7 @@ Potential improvements for future iterations:
 - [ ] More detailed analytics cards
 - [ ] Real-time notifications for critical events
 - [ ] Historical data comparison
+- [ ] Custom machine sorting options (by health, status, name)
 
 ## Testing
 
@@ -167,6 +206,7 @@ Tested on:
 
 1. `web/src/app/page.tsx` - Added stats cards and empty state
 2. `web/src/components/machine/MachineCard.tsx` - Removed flickering, improved warning indicator
+3. `web/src/components/machine/MachineList.tsx` - Added smart reordering on selection with layout animations
 
 ## Screenshots
 
