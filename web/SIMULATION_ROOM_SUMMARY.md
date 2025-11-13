@@ -25,6 +25,7 @@ The **Factory Simulation Map** - An interactive 3D-like grid view where users ca
 ## 🎨 Key Features
 
 ### 1. Factory Control Panel (Left Sidebar)
+- ✅ Fixed width sidebar (320px on lg, 384px on xl)
 - ✅ Factory overview with machine counts (Total, Active, Fault, Idle)
 - ✅ Simulation control buttons (Start/Pause/Stop)
 - ✅ Real-time activity feed (last 10 messages)
@@ -33,9 +34,18 @@ The **Factory Simulation Map** - An interactive 3D-like grid view where users ca
   - Energy efficiency percentage
   - AI confidence score
 - ✅ Color-coded status indicators
+- ✅ Responsive: stacks on top on mobile, sidebar on desktop
 
 ### 2. Machine Orb Grid (Center)
-- ✅ Responsive grid layout (2-5 columns based on screen size)
+- ✅ Flexible layout with proper overflow handling
+- ✅ Responsive grid layout (2-6 columns based on screen size):
+  - Mobile: 2 columns
+  - Small: 3 columns
+  - Medium: 4 columns
+  - Large: 4 columns
+  - XL: 5 columns
+  - 2XL: 6 columns
+- ✅ Centered content with max-width container
 - ✅ Animated machine orbs with:
   - Pulsing glow effects based on load
   - Color-coded by status (green/amber/red)
@@ -45,6 +55,7 @@ The **Factory Simulation Map** - An interactive 3D-like grid view where users ca
 - ✅ Hover tooltips showing quick stats
 - ✅ Click to open detailed modal
 - ✅ Staggered entrance animations
+- ✅ Improved empty state with styled placeholder
 
 ### 3. Machine Detail Modal
 - ✅ Full machine information display
@@ -68,7 +79,8 @@ The **Factory Simulation Map** - An interactive 3D-like grid view where users ca
 - **Primary Glow**: `#00FFB2` → `#FF00C6` gradient (load intensity)
 - **AI Link**: `#5CE1E6` (cyan pulse)
 - **Fault Alert**: `#ff3366` (critical red)
-- **Background**: `#050608` → `#0a0a0f` (deep void black)
+- **Background**: `#050608` → `#0a0a0f` → `#0d0d12` (deep void gradient)
+- **Border Accent**: `#00FFB2` with 10% opacity
 - **Font**: `#EDEDED` / `#B0B0B0` (industrial steel tones)
 
 ### Visual Effects
@@ -110,11 +122,14 @@ useSimulation() - Control simulation (start/stop/pause)
 - Optimized chart rendering
 
 ### Responsive Design
-- **Mobile**: 2-column grid
-- **Tablet**: 3-column grid
-- **Desktop**: 4-column grid
-- **Large**: 5-column grid
-- Sidebar collapses on mobile
+- **Mobile (default)**: 2-column grid, stacked layout
+- **Small (sm)**: 3-column grid
+- **Medium (md)**: 4-column grid
+- **Large (lg)**: 4-column grid, sidebar appears
+- **XL**: 5-column grid, wider sidebar (384px)
+- **2XL**: 6-column grid
+- Flexbox layout with proper overflow handling
+- Sidebar stacks on top on mobile, fixed width on desktop
 
 ### Accessibility
 - Keyboard navigation

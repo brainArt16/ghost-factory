@@ -57,22 +57,24 @@ export default function SimulationRoomPage() {
 
   return (
     <MainLayout>
-      <div className="flex min-h-screen bg-gradient-to-b from-[#050608] to-[#0a0a0f] text-gray-200">
+      <div className="flex flex-col lg:flex-row min-h-screen bg-gradient-to-br from-[#050608] via-[#0a0a0f] to-[#0d0d12] text-gray-200">
         {/* Left Sidebar - Factory Controls */}
-        <FactoryControlPanel
-          stats={factoryStats}
-          messages={state.messages.slice(-10)}
-        />
+        <div className="lg:w-80 xl:w-96 flex-shrink-0">
+          <FactoryControlPanel
+            stats={factoryStats}
+            messages={state.messages.slice(-10)}
+          />
+        </div>
 
         {/* Right Panel - Factory Map */}
-        <div className="flex-1 flex flex-col items-center justify-center relative p-6 overflow-auto">
+        <div className="flex-1 flex flex-col relative overflow-hidden">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8 text-center"
+            className="p-6 pb-4 border-b border-[#00FFB2]/10"
           >
-            <h1 className="text-3xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-orbitron)]">
+            <h1 className="text-2xl md:text-3xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-orbitron)]">
               🏭 Factory Simulation Map
             </h1>
             <p className="text-sm text-gray-400">
@@ -80,36 +82,45 @@ export default function SimulationRoomPage() {
             </p>
           </motion.div>
 
-          {/* Machine Grid */}
-          {machines.length === 0 ? (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center text-gray-500"
-            >
-              <div className="text-6xl mb-4">👻</div>
-              <p>No machines in the factory</p>
-              <p className="text-sm mt-2">Start the simulation to initialize machines</p>
-            </motion.div>
-          ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 mb-20">
-              {machines.map((machine, index) => (
-                <MachineOrb
-                  key={machine.id}
-                  machine={machine}
-                  index={index}
-                  isSelected={selectedMachineId === machine.id}
-                  isHovered={hoveredMachineId === machine.id}
-                  onClick={() => handleMachineClick(machine.id)}
-                  onHover={handleMachineHover}
-                  onLeave={() => handleMachineHover(null)}
-                />
-              ))}
-            </div>
-          )}
+          {/* Machine Grid Container */}
+          <div className="flex-1 overflow-auto p-6">
+            {machines.length === 0 ? (
+              <div className="h-full flex items-center justify-center">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="text-center bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-12"
+                >
+                  <div className="text-6xl mb-4">👻</div>
+                  <h3 className="text-xl font-semibold text-white mb-2">No Machines Yet</h3>
+                  <p className="text-gray-400 mb-4">Start the simulation to initialize your factory</p>
+                  <p className="text-sm text-gray-500">Machines will appear in this grid view</p>
+                </motion.div>
+              </div>
+            ) : (
+              <div className="max-w-7xl mx-auto">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6 md:gap-8">
+                  {machines.map((machine, index) => (
+                    <MachineOrb
+                      key={machine.id}
+                      machine={machine}
+                      index={index}
+                      isSelected={selectedMachineId === machine.id}
+                      isHovered={hoveredMachineId === machine.id}
+                      onClick={() => handleMachineClick(machine.id)}
+                      onHover={handleMachineHover}
+                      onLeave={() => handleMachineHover(null)}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* AI Link Indicator */}
-          <AILinkIndicator isRunning={isRunning} />
+          <div className="absolute bottom-6 right-6">
+            <AILinkIndicator isRunning={isRunning} />
+          </div>
 
           {/* Machine Detail Modal */}
           <AnimatePresence>

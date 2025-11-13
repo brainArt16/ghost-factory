@@ -45,15 +45,15 @@ export function MachineOrb({
 
   return (
     <motion.div
-      className="relative flex flex-col items-center"
+      className="relative flex flex-col items-center justify-center"
       initial={{ opacity: 0, scale: 0.8, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.05 }}
+      transition={{ duration: 0.5, delay: index * 0.03 }}
     >
       {/* Machine Orb */}
       <motion.div
         className={`
-          w-24 h-24 md:w-28 md:h-28 rounded-full 
+          w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full 
           flex items-center justify-center cursor-pointer
           border-2 relative overflow-hidden
         `}
@@ -148,21 +148,21 @@ export function MachineOrb({
 
       {/* Machine name */}
       <motion.div
-        className="mt-2 text-center"
+        className="mt-3 text-center w-full px-2"
         animate={{
           opacity: isHovered || isSelected ? 1 : 0.7,
         }}
       >
-        <p className="text-xs text-gray-400 truncate max-w-[100px]">
+        <p className="text-xs text-gray-300 truncate font-medium">
           {machine.name}
         </p>
-        <p className="text-[10px] text-gray-600 capitalize">{machine.type}</p>
+        <p className="text-[10px] text-gray-500 capitalize mt-0.5">{machine.type}</p>
       </motion.div>
 
       {/* Health bar */}
-      <div className="mt-1 w-20 h-1 bg-[#0a0a0a] rounded-full overflow-hidden">
+      <div className="mt-2 w-full max-w-[100px] h-1.5 bg-[#0a0a0a] rounded-full overflow-hidden">
         <motion.div
-          className="h-full"
+          className="h-full rounded-full"
           style={{
             background:
               machine.metrics.health > 70
@@ -176,6 +176,16 @@ export function MachineOrb({
           transition={{ duration: 0.5 }}
         />
       </div>
+
+      {/* Health percentage */}
+      <motion.p
+        className="text-[10px] text-gray-600 mt-1"
+        animate={{
+          opacity: isHovered || isSelected ? 1 : 0,
+        }}
+      >
+        {Math.round(machine.metrics.health)}%
+      </motion.p>
 
       {/* Hover tooltip */}
       {isHovered && (

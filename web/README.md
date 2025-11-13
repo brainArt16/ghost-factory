@@ -21,7 +21,7 @@ A haunted virtual factory dashboard where AI ghost agents autonomously manage er
   - Operator account: operator@ghostfactory.com / operator123
 - **Dashboard** (`/`): Main factory control center with machine list, details, and ghost chat
 - **AI Lab** (`/ai-lab`): Advanced AI agent monitoring and visual intelligence panels
-- **Simulation Room** (`/simulation-room`): Interactive 3D-style machine orb visualization
+- **Simulation Room** (`/simulation-room`): Interactive 3D-style machine orb visualization with responsive grid layout
 - **Analytics** (`/analytics`): Detailed performance graphs and data analysis
 - **Settings** (`/settings`): Application configuration and preferences
   - Simulation parameters (update interval, failure rate, repair rate)

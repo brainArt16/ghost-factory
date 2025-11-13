@@ -41,10 +41,11 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
       onClick={onClose}
     >
       <motion.div
-        className="bg-[#1a1a1a] border-2 border-[#00FFB2]/30 rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-        initial={{ scale: 0.9, y: 50 }}
-        animate={{ scale: 1, y: 0 }}
-        exit={{ scale: 0.9, y: 50 }}
+        className="bg-[#1a1a1a] border-2 border-[#00FFB2]/30 rounded-2xl p-6 md:p-8 max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+        initial={{ scale: 0.9, y: 50, opacity: 0 }}
+        animate={{ scale: 1, y: 0, opacity: 1 }}
+        exit={{ scale: 0.9, y: 50, opacity: 0 }}
+        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -89,7 +90,7 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
         </div>
 
         {/* Metrics Grid */}
-        <div className="grid grid-cols-2 gap-4 mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
           <MetricCard
             label="Speed"
             value={Math.round(machine.metrics.speed)}
@@ -97,13 +98,13 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
             color="#00FFB2"
           />
           <MetricCard
-            label="Power Load"
+            label="Power"
             value={Math.round(machine.metrics.power)}
-            unit="%"
+            unit="kW"
             color="#00FFB2"
           />
           <MetricCard
-            label="Temperature"
+            label="Temp"
             value={Math.round(machine.metrics.temperature)}
             unit="°C"
             color={machine.metrics.temperature > 80 ? '#ff3366' : '#00FFB2'}

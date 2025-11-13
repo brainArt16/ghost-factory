@@ -4,6 +4,7 @@
 
 ### Layout Structure
 
+#### Dashboard Layout
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │ 🧠 NAVBAR (#121212)                                         │
@@ -32,6 +33,52 @@
 │          │ │ └─────────────────────────────────────────┘ │  │
 │          │ └─────────────────────────────────────────────┘  │
 └──────────┴──────────────────────────────────────────────────┘
+```
+
+#### Simulation Room Layout
+```
+┌─────────────────────────────────────────────────────────────┐
+│ 🧠 NAVBAR (#121212)                                         │
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │
+│ Neon border (#00FFB2) - 2px                                 │
+├──────────────┬──────────────────────────────────────────────┤
+│              │ 🏭 Factory Simulation Map                    │
+│ 🎛️ CONTROL  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │
+│ PANEL        │ Border: #00FFB2/10                           │
+│ (320-384px)  │                                              │
+│              │ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐  │
+│ Stats        │ │ 🔮 │ │ 🔮 │ │ 🔮 │ │ 🔮 │ │ 🔮 │ │ 🔮 │  │
+│ Controls     │ └────┘ └────┘ └────┘ └────┘ └────┘ └────┘  │
+│ Activity     │ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐  │
+│ Feed         │ │ 🔮 │ │ 🔮 │ │ 🔮 │ │ 🔮 │ │ 🔮 │ │ 🔮 │  │
+│              │ └────┘ └────┘ └────┘ └────┘ └────┘ └────┘  │
+│              │                                              │
+│              │ Grid: 2-6 columns (responsive)               │
+│              │ Centered with max-width                      │
+│              │                                              │
+│              │                      ┌──────────────────┐    │
+│              │                      │ 🧠 AI Link       │    │
+│              │                      │ (Fixed bottom)   │    │
+│              │                      └──────────────────┘    │
+└──────────────┴──────────────────────────────────────────────┘
+
+Mobile Layout (stacked):
+┌─────────────────────┐
+│ 🧠 NAVBAR           │
+├─────────────────────┤
+│ 🎛️ CONTROL PANEL   │
+├─────────────────────┤
+│ 🏭 Header           │
+├─────────────────────┤
+│ ┌────┐ ┌────┐      │
+│ │ 🔮 │ │ 🔮 │      │
+│ └────┘ └────┘      │
+│ ┌────┐ ┌────┐      │
+│ │ 🔮 │ │ 🔮 │      │
+│ └────┘ └────┘      │
+│                     │
+│ 🧠 AI Link          │
+└─────────────────────┘
 ```
 
 ## Component Styling Reference
@@ -148,6 +195,69 @@ Messages:
   * Interference: border-purple-500/30
 ```
 
+### 🏭 Simulation Room Components
+
+#### Factory Control Panel (Sidebar)
+```css
+Width: 320px (lg), 384px (xl)
+Flex: flex-shrink-0
+Background: Inherits from component
+Responsive: Stacks on top on mobile
+
+Layout:
+- flex-col lg:flex-row (responsive direction)
+- overflow-hidden for proper scrolling
+```
+
+#### Machine Orb Grid
+```css
+Container:
+- flex-1 (takes remaining space)
+- overflow-auto (scrollable)
+- padding: 24px (p-6)
+
+Grid:
+- max-width: 1280px (max-w-7xl)
+- margin: auto (centered)
+- grid-cols-2 sm:grid-cols-3 md:grid-cols-4
+  lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6
+- gap: 24px md:32px (gap-6 md:gap-8)
+
+Empty State:
+- Background: #1A1A1A
+- Border: 1px solid #00FFB2/20
+- Border Radius: 8px (rounded-lg)
+- Padding: 48px (p-12)
+- Centered with flex
+```
+
+#### Page Header
+```css
+Padding: 24px 24px 16px (p-6 pb-4)
+Border Bottom: 1px solid #00FFB2/10
+Background: Transparent
+
+Title:
+- text-2xl md:text-3xl
+- font-bold
+- color: #00FFB2
+- font-family: Orbitron
+```
+
+#### AI Link Indicator
+```css
+Position: absolute bottom-6 right-6
+Fixed positioning within container
+Visible on all screen sizes
+```
+
+#### Background Gradient
+```css
+from-[#050608] via-[#0a0a0f] to-[#0d0d12]
+Direction: gradient-to-br (bottom-right)
+Creates depth and atmosphere
+```
+
 ### 📈 Metrics Graph
 ```css
 Container:
@@ -257,10 +367,20 @@ xl: 1280px  /* Large desktops */
 ```
 
 ### Layout Changes
+
+#### Dashboard
 - **Mobile**: Single column, stacked layout
 - **Tablet (md)**: 2-column machine grid
 - **Desktop (lg)**: 3-column layout with sidebar
 - **Large (xl)**: Full 3-column dashboard
+
+#### Simulation Room
+- **Mobile (default)**: 2-column grid, stacked control panel
+- **Small (sm)**: 3-column grid
+- **Medium (md)**: 4-column grid
+- **Large (lg)**: 4-column grid, sidebar appears (320px)
+- **XL**: 5-column grid, wider sidebar (384px)
+- **2XL**: 6-column grid for maximum density
 
 ## Animation Guidelines
 

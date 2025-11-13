@@ -26,7 +26,7 @@ export function FactoryControlPanel({ stats, messages }: FactoryControlPanelProp
 
   return (
     <motion.div
-      className="w-full md:w-80 lg:w-96 p-6 border-r border-[#00FFB2]/20 bg-black/30 backdrop-blur-md overflow-y-auto"
+      className="w-full h-full p-6 border-r border-[#00FFB2]/20 bg-black/30 backdrop-blur-md overflow-y-auto"
       initial={{ opacity: 0, x: -30 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5 }}
