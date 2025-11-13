@@ -13,14 +13,14 @@ import { useSimulation } from '@/lib/context/SimulationContext';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSound } from '@/lib/context/SoundContext';
 
-type SettingsCategory = 'simulation' | 'visual' | 'session' | 'about';
+type SettingsCategory = 'account' | 'simulation' | 'visual' | 'billing' | 'plans' | 'session' | 'about';
 
 export default function SettingsPage() {
   const { clearSession, newSession, isRunning } = useSimulation();
   const { state } = useFactory();
   const { enabled: soundEnabled, volume: soundVolume, setEnabled: setSoundEnabled, setVolume: setSoundVolume, playSuccess, playButtonClick } = useSound();
   
-  const [activeCategory, setActiveCategory] = useState<SettingsCategory>('simulation');
+  const [activeCategory, setActiveCategory] = useState<SettingsCategory>('account');
   const [updateInterval, setUpdateInterval] = useState(5);
   const [failureRate, setFailureRate] = useState(30);
   const [repairRate, setRepairRate] = useState(50);
@@ -68,8 +68,11 @@ export default function SettingsPage() {
   };
 
   const categories = [
+    { id: 'account' as const, label: '👤 Account', icon: '👤' },
     { id: 'simulation' as const, label: '⚙️ Simulation', icon: '⚙️' },
     { id: 'visual' as const, label: '🎨 Visual', icon: '🎨' },
+    { id: 'billing' as const, label: '💳 Billing', icon: '💳' },
+    { id: 'plans' as const, label: '📦 Plans', icon: '📦' },
     { id: 'session' as const, label: '💾 Session', icon: '💾' },
     { id: 'about' as const, label: 'ℹ️ About', icon: 'ℹ️' },
   ];
@@ -100,25 +103,116 @@ export default function SettingsPage() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="lg:col-span-1"
           >
-            <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-4">
+            {/* Account Settings */}
+            <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-4 mb-4">
               <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">
-                Categories
+                👤 Account
               </h2>
               <div className="space-y-2">
-                {categories.map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => setActiveCategory(cat.id)}
-                    className={`w-full text-left px-4 py-3 rounded-lg transition-all ${
-                      activeCategory === cat.id
-                        ? 'bg-[#00FFB2]/10 border border-[#00FFB2]/30 text-[#00FFB2]'
-                        : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
-                    }`}
-                  >
-                    <span className="text-lg mr-2">{cat.icon}</span>
-                    {cat.label.split(' ')[1]}
-                  </button>
-                ))}
+                <button
+                  onClick={() => setActiveCategory('account')}
+                  className={`w-full text-left px-4 py-3 rounded-lg transition-all ${
+                    activeCategory === 'account'
+                      ? 'bg-[#00FFB2]/10 border border-[#00FFB2]/30 text-[#00FFB2]'
+                      : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
+                  }`}
+                >
+                  <span className="text-lg mr-2">👤</span>
+                  Profile & Security
+                </button>
+              </div>
+            </div>
+
+            {/* App Settings */}
+            <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-4 mb-4">
+              <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">
+                ⚙️ Application
+              </h2>
+              <div className="space-y-2">
+                <button
+                  onClick={() => setActiveCategory('simulation')}
+                  className={`w-full text-left px-4 py-3 rounded-lg transition-all ${
+                    activeCategory === 'simulation'
+                      ? 'bg-[#00FFB2]/10 border border-[#00FFB2]/30 text-[#00FFB2]'
+                      : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
+                  }`}
+                >
+                  <span className="text-lg mr-2">⚙️</span>
+                  Simulation
+                </button>
+                <button
+                  onClick={() => setActiveCategory('visual')}
+                  className={`w-full text-left px-4 py-3 rounded-lg transition-all ${
+                    activeCategory === 'visual'
+                      ? 'bg-[#00FFB2]/10 border border-[#00FFB2]/30 text-[#00FFB2]'
+                      : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
+                  }`}
+                >
+                  <span className="text-lg mr-2">🎨</span>
+                  Visual & Sound
+                </button>
+                <button
+                  onClick={() => setActiveCategory('session')}
+                  className={`w-full text-left px-4 py-3 rounded-lg transition-all ${
+                    activeCategory === 'session'
+                      ? 'bg-[#00FFB2]/10 border border-[#00FFB2]/30 text-[#00FFB2]'
+                      : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
+                  }`}
+                >
+                  <span className="text-lg mr-2">💾</span>
+                  Session Data
+                </button>
+              </div>
+            </div>
+
+            {/* Billing & Plans */}
+            <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-4 mb-4">
+              <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">
+                💳 Billing
+              </h2>
+              <div className="space-y-2">
+                <button
+                  onClick={() => setActiveCategory('billing')}
+                  className={`w-full text-left px-4 py-3 rounded-lg transition-all ${
+                    activeCategory === 'billing'
+                      ? 'bg-[#00FFB2]/10 border border-[#00FFB2]/30 text-[#00FFB2]'
+                      : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
+                  }`}
+                >
+                  <span className="text-lg mr-2">💳</span>
+                  Invoices & Usage
+                </button>
+                <button
+                  onClick={() => setActiveCategory('plans')}
+                  className={`w-full text-left px-4 py-3 rounded-lg transition-all ${
+                    activeCategory === 'plans'
+                      ? 'bg-[#00FFB2]/10 border border-[#00FFB2]/30 text-[#00FFB2]'
+                      : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
+                  }`}
+                >
+                  <span className="text-lg mr-2">📦</span>
+                  Plans & Pricing
+                </button>
+              </div>
+            </div>
+
+            {/* About */}
+            <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-4">
+              <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">
+                ℹ️ Information
+              </h2>
+              <div className="space-y-2">
+                <button
+                  onClick={() => setActiveCategory('about')}
+                  className={`w-full text-left px-4 py-3 rounded-lg transition-all ${
+                    activeCategory === 'about'
+                      ? 'bg-[#00FFB2]/10 border border-[#00FFB2]/30 text-[#00FFB2]'
+                      : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
+                  }`}
+                >
+                  <span className="text-lg mr-2">ℹ️</span>
+                  About
+                </button>
               </div>
             </div>
           </motion.div>
@@ -131,6 +225,101 @@ export default function SettingsPage() {
             className="lg:col-span-3"
           >
             <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-6">
+              {/* Account Settings */}
+              {activeCategory === 'account' && (
+                <div className="space-y-6">
+                  <h2 className="text-xl font-bold text-[#00FFB2] mb-4">Account Settings</h2>
+                  
+                  {/* Profile Information */}
+                  <div className="p-4 bg-[#0F0F0F] rounded-lg border border-[#00FFB2]/10">
+                    <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wide">
+                      Profile Information
+                    </h3>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                          Full Name
+                        </label>
+                        <input
+                          type="text"
+                          defaultValue="Factory Manager"
+                          className="w-full px-4 py-2 bg-[#0a0a0a] border border-gray-700 rounded-lg text-white focus:outline-none focus:border-[#00FFB2] transition-colors"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                          Email Address
+                        </label>
+                        <input
+                          type="email"
+                          defaultValue="manager@ghostfactory.com"
+                          className="w-full px-4 py-2 bg-[#0a0a0a] border border-gray-700 rounded-lg text-white focus:outline-none focus:border-[#00FFB2] transition-colors"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                          Company Name
+                        </label>
+                        <input
+                          type="text"
+                          defaultValue="Ghost Factory Inc."
+                          className="w-full px-4 py-2 bg-[#0a0a0a] border border-gray-700 rounded-lg text-white focus:outline-none focus:border-[#00FFB2] transition-colors"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Security */}
+                  <div className="p-4 bg-[#0F0F0F] rounded-lg border border-[#00FFB2]/10">
+                    <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wide">
+                      Security
+                    </h3>
+                    <div className="space-y-3">
+                      <Button variant="secondary" className="w-full">
+                        🔒 Change Password
+                      </Button>
+                      <Button variant="secondary" className="w-full">
+                        🔐 Enable Two-Factor Authentication
+                      </Button>
+                      <Button variant="secondary" className="w-full">
+                        📱 Manage Connected Devices
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Notifications */}
+                  <div className="p-4 bg-[#0F0F0F] rounded-lg border border-[#00FFB2]/10">
+                    <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wide">
+                      Notifications
+                    </h3>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="text-sm text-gray-300">Email Notifications</div>
+                          <div className="text-xs text-gray-500">Receive updates via email</div>
+                        </div>
+                        <button className="relative w-14 h-7 rounded-full bg-[#00FFB2]">
+                          <span className="absolute top-1 right-1 w-5 h-5 bg-white rounded-full transition-transform translate-x-0" />
+                        </button>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="text-sm text-gray-300">Machine Alerts</div>
+                          <div className="text-xs text-gray-500">Get notified of failures</div>
+                        </div>
+                        <button className="relative w-14 h-7 rounded-full bg-[#00FFB2]">
+                          <span className="absolute top-1 right-1 w-5 h-5 bg-white rounded-full transition-transform translate-x-0" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <Button variant="primary" className="w-full">
+                    💾 Save Changes
+                  </Button>
+                </div>
+              )}
+
               {/* Simulation Settings */}
               {activeCategory === 'simulation' && (
                 <div className="space-y-6">
@@ -383,6 +572,218 @@ export default function SettingsPage() {
                     <p className="text-xs text-gray-500">
                       Session data is automatically saved to browser localStorage
                     </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Billing */}
+              {activeCategory === 'billing' && (
+                <div className="space-y-6">
+                  <h2 className="text-xl font-bold text-[#00FFB2] mb-4">Billing & Invoices</h2>
+                  
+                  {/* Current Plan */}
+                  <div className="p-4 bg-gradient-to-br from-[#00FFB2]/10 to-transparent border border-[#00FFB2]/30 rounded-lg">
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h3 className="text-lg font-semibold text-white">Professional Plan</h3>
+                        <p className="text-sm text-gray-400">Billed monthly</p>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-[#00FFB2]">$49</div>
+                        <div className="text-xs text-gray-400">/month</div>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="primary" className="flex-1">
+                        💳 Update Payment Method
+                      </Button>
+                      <Button variant="secondary" className="flex-1">
+                        📦 Change Plan
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Payment Method */}
+                  <div className="p-4 bg-[#0F0F0F] rounded-lg border border-[#00FFB2]/10">
+                    <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wide">
+                      Payment Method
+                    </h3>
+                    <div className="flex items-center gap-4 p-3 bg-[#1A1A1A] rounded-lg">
+                      <div className="text-3xl">💳</div>
+                      <div className="flex-1">
+                        <div className="text-sm text-white font-medium">Visa ending in 4242</div>
+                        <div className="text-xs text-gray-400">Expires 12/2025</div>
+                      </div>
+                      <Button variant="secondary" className="text-xs">
+                        Edit
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Billing History */}
+                  <div className="p-4 bg-[#0F0F0F] rounded-lg border border-[#00FFB2]/10">
+                    <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wide">
+                      Recent Invoices
+                    </h3>
+                    <div className="space-y-2">
+                      {[
+                        { date: 'Dec 1, 2024', amount: '$49.00', status: 'Paid' },
+                        { date: 'Nov 1, 2024', amount: '$49.00', status: 'Paid' },
+                        { date: 'Oct 1, 2024', amount: '$49.00', status: 'Paid' },
+                      ].map((invoice, i) => (
+                        <div key={i} className="flex items-center justify-between p-3 bg-[#1A1A1A] rounded-lg">
+                          <div>
+                            <div className="text-sm text-white">{invoice.date}</div>
+                            <div className="text-xs text-gray-400">{invoice.amount}</div>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <span className="text-xs text-green-400">{invoice.status}</span>
+                            <button className="text-xs text-[#00FFB2] hover:underline">
+                              Download
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Usage Stats */}
+                  <div className="p-4 bg-[#0F0F0F] rounded-lg border border-[#00FFB2]/10">
+                    <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wide">
+                      Current Usage
+                    </h3>
+                    <div className="space-y-3">
+                      <div>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-gray-300">Machines</span>
+                          <span className="text-white">5 / 50</span>
+                        </div>
+                        <div className="w-full h-2 bg-[#0a0a0a] rounded-full overflow-hidden">
+                          <div className="h-full bg-[#00FFB2]" style={{ width: '10%' }} />
+                        </div>
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-gray-300">API Calls</span>
+                          <span className="text-white">1,234 / 10,000</span>
+                        </div>
+                        <div className="w-full h-2 bg-[#0a0a0a] rounded-full overflow-hidden">
+                          <div className="h-full bg-[#00FFB2]" style={{ width: '12%' }} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Plans */}
+              {activeCategory === 'plans' && (
+                <div className="space-y-6">
+                  <h2 className="text-xl font-bold text-[#00FFB2] mb-4">Subscription Plans</h2>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {/* Starter Plan */}
+                    <div className="bg-[#0F0F0F] border border-gray-700 rounded-lg p-6">
+                      <div className="text-center mb-4">
+                        <h3 className="text-xl font-bold text-white mb-2">Starter</h3>
+                        <div className="text-3xl font-bold text-gray-400 mb-1">$19</div>
+                        <div className="text-xs text-gray-500">/month</div>
+                      </div>
+                      <ul className="space-y-2 mb-6">
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> Up to 10 machines
+                        </li>
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> 2 ghost agents
+                        </li>
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> Basic analytics
+                        </li>
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> Email support
+                        </li>
+                        <li className="text-sm text-gray-500 flex items-center gap-2">
+                          <span className="text-gray-600">✗</span> AI assistant
+                        </li>
+                      </ul>
+                      <Button variant="secondary" className="w-full">
+                        Current Plan
+                      </Button>
+                    </div>
+
+                    {/* Professional Plan */}
+                    <div className="bg-gradient-to-br from-[#00FFB2]/20 to-[#0F0F0F] border-2 border-[#00FFB2] rounded-lg p-6 relative">
+                      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#00FFB2] text-black text-xs font-bold px-3 py-1 rounded-full">
+                        CURRENT
+                      </div>
+                      <div className="text-center mb-4">
+                        <h3 className="text-xl font-bold text-white mb-2">Professional</h3>
+                        <div className="text-3xl font-bold text-[#00FFB2] mb-1">$49</div>
+                        <div className="text-xs text-gray-400">/month</div>
+                      </div>
+                      <ul className="space-y-2 mb-6">
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> Up to 50 machines
+                        </li>
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> 5 ghost agents
+                        </li>
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> Advanced analytics
+                        </li>
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> Priority support
+                        </li>
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> AI assistant
+                        </li>
+                      </ul>
+                      <Button variant="primary" className="w-full" disabled>
+                        Current Plan
+                      </Button>
+                    </div>
+
+                    {/* Enterprise Plan */}
+                    <div className="bg-[#0F0F0F] border border-gray-700 rounded-lg p-6">
+                      <div className="text-center mb-4">
+                        <h3 className="text-xl font-bold text-white mb-2">Enterprise</h3>
+                        <div className="text-3xl font-bold text-gray-400 mb-1">$199</div>
+                        <div className="text-xs text-gray-500">/month</div>
+                      </div>
+                      <ul className="space-y-2 mb-6">
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> Unlimited machines
+                        </li>
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> Unlimited agents
+                        </li>
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> Custom analytics
+                        </li>
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> 24/7 support
+                        </li>
+                        <li className="text-sm text-gray-300 flex items-center gap-2">
+                          <span className="text-green-400">✓</span> Advanced AI
+                        </li>
+                      </ul>
+                      <Button variant="primary" className="w-full">
+                        Upgrade
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Plan Comparison */}
+                  <div className="p-4 bg-[#0F0F0F] rounded-lg border border-[#00FFB2]/10">
+                    <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wide">
+                      💡 Need Help Choosing?
+                    </h3>
+                    <p className="text-sm text-gray-300 mb-3">
+                      Not sure which plan is right for you? Our team can help you find the perfect fit for your factory needs.
+                    </p>
+                    <Button variant="secondary" className="w-full">
+                      📞 Contact Sales
+                    </Button>
                   </div>
                 </div>
               )}

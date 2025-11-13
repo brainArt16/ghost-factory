@@ -14,6 +14,8 @@ interface User {
   email: string;
   role: string;
   avatar: string;
+  plan: 'starter' | 'professional' | 'enterprise';
+  company?: string;
 }
 
 interface AuthContextValue {
@@ -35,6 +37,8 @@ const DEMO_USERS = [
     password: 'ghost123',
     role: 'Manager',
     avatar: 'FM',
+    plan: 'professional' as const,
+    company: 'Ghost Factory Inc.',
   },
   {
     id: '2',
@@ -43,6 +47,8 @@ const DEMO_USERS = [
     password: 'admin123',
     role: 'Admin',
     avatar: 'SA',
+    plan: 'enterprise' as const,
+    company: 'Spectral Industries',
   },
   {
     id: '3',
@@ -51,6 +57,8 @@ const DEMO_USERS = [
     password: 'operator123',
     role: 'Operator',
     avatar: 'OP',
+    plan: 'starter' as const,
+    company: 'Haunted Manufacturing',
   },
 ];
 
@@ -90,6 +98,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         email: matchedUser.email,
         role: matchedUser.role,
         avatar: matchedUser.avatar,
+        plan: matchedUser.plan,
+        company: matchedUser.company,
       };
       
       setUser(userData);
