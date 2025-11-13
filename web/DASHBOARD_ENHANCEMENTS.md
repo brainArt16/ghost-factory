@@ -143,7 +143,46 @@ All enhancements are fully responsive:
 
 ## Recent Updates
 
-### Machine Selection & Reordering ✅ (Latest)
+### Sticky Header with Scrollable Details Panel ✅ (Latest)
+
+**Feature**: Improved machine details panel with sticky header and scrollable content
+
+**Implementation**:
+- Machine details panel now has a sticky header that remains visible while scrolling
+- Content area is scrollable with a maximum height of 600px
+- Smooth fade-in animation when panel appears
+- Semi-transparent backdrop blur effect on header for depth
+- Custom scrollbar styling for better aesthetics
+
+**Benefits**:
+- "Machine Details" header always visible for context
+- Long content (controls + metrics graphs) can be scrolled without losing context
+- Better use of vertical space on smaller screens
+- Professional glassmorphism effect with backdrop blur
+- Improved readability and navigation
+
+**Technical Details**:
+```typescript
+<motion.div
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.3 }}
+  className="sticky top-0 z-10"
+>
+  <div className="bg-[#111111]/95 backdrop-blur-sm pb-3 md:pb-4">
+    <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-4">
+      Machine Details
+    </h2>
+  </div>
+  <div className="max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+    {/* Scrollable content */}
+  </div>
+</motion.div>
+```
+
+**File**: `web/src/app/page.tsx`
+
+### Machine Selection & Reordering ✅
 
 **Feature**: Smart machine grid reordering on selection
 
@@ -204,7 +243,7 @@ Tested on:
 
 ## Files Modified
 
-1. `web/src/app/page.tsx` - Added stats cards and empty state
+1. `web/src/app/page.tsx` - Added stats cards, empty state, sticky header with scrollable details panel
 2. `web/src/components/machine/MachineCard.tsx` - Removed flickering, improved warning indicator
 3. `web/src/components/machine/MachineList.tsx` - Added smart reordering on selection with layout animations
 

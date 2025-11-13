@@ -17,7 +17,6 @@ import SimulationControls from '@/components/simulation/SimulationControls';
 import { MetricsGraph } from '@/components/metrics/MetricsGraph';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
-import { FloatingAIChat } from '@/components/ai-chat';
 
 export default function DashboardPage() {
   const { state, selectedMachineId, selectMachine } = useFactory();
@@ -160,54 +159,64 @@ export default function DashboardPage() {
 
               {/* Machine Details Panel */}
               {selectedMachine && (
-                <div>
-                  <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-4 font-[family-name:var(--font-orbitron)]">
-                    Machine Details
-                  </h2>
-                  <MachineDetailsPanel machine={selectedMachine}>
-                    {/* Simulation Controls */}
-                    <div>
-                      <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 font-[family-name:var(--font-orbitron)]">
-                        Control Parameters
-                      </h3>
-                      <SimulationControls
-                        machineId={selectedMachine.id}
-                        initialParameters={selectedMachine.parameters}
-                        onUpdate={(params) => updateMachineParameters(selectedMachine.id, params)}
-                      />
-                    </div>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="sticky top-0 z-10"
+                >
+                  <div className="bg-[#111111]/95 backdrop-blur-sm pb-3 md:pb-4">
+                    <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-4 font-[family-name:var(--font-orbitron)]">
+                      Machine Details
+                    </h2>
+                  </div>
+                  <div className="max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+                    <MachineDetailsPanel machine={selectedMachine}>
+                      {/* Simulation Controls */}
+                      <div>
+                        <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 font-[family-name:var(--font-orbitron)]">
+                          Control Parameters
+                        </h3>
+                        <SimulationControls
+                          machineId={selectedMachine.id}
+                          initialParameters={selectedMachine.parameters}
+                          onUpdate={(params) => updateMachineParameters(selectedMachine.id, params)}
+                        />
+                      </div>
 
-                    {/* Metrics Graph */}
-                    <div>
-                      <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 font-[family-name:var(--font-orbitron)]">
-                        Performance Metrics
-                      </h3>
-                      <MetricsGraph
-                        metricsHistory={state.metricsHistory.get(selectedMachine.id) || []}
-                      />
-                    </div>
-                  </MachineDetailsPanel>
-                </div>
+                      {/* Metrics Graph */}
+                      <div>
+                        <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 font-[family-name:var(--font-orbitron)]">
+                          Performance Metrics
+                        </h3>
+                        <MetricsGraph
+                          metricsHistory={state.metricsHistory.get(selectedMachine.id) || []}
+                        />
+                      </div>
+                    </MachineDetailsPanel>
+                  </div>
+                </motion.div>
               )}
             </div>
 
             {/* Right column - Ghost Chat Panel */}
             <div className="lg:col-span-1 min-h-[400px] lg:min-h-0">
-              <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-4 font-[family-name:var(--font-orbitron)]">
-                Ghost Communications
-              </h2>
-              <div className="h-[400px] lg:h-[calc(100vh-200px)]">
-                <GhostChatPanel
-                  messages={state.messages}
-                  ghostAgents={state.ghostAgents}
-                />
+              <div className="lg:sticky lg:top-0">
+                <div className="bg-[#111111]/95 backdrop-blur-sm pb-3 md:pb-4">
+                  <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-4 font-[family-name:var(--font-orbitron)]">
+                    Ghost Communications
+                  </h2>
+                </div>
+                <div className="h-[400px] lg:h-[calc(100vh-200px)]">
+                  <GhostChatPanel
+                    messages={state.messages}
+                    ghostAgents={state.ghostAgents}
+                  />
+                </div>
               </div>
             </div>
           </div>
         </div>
-
-        {/* Floating AI Chat */}
-        <FloatingAIChat />
       </div>
       </SimulationErrorBoundary>
     </MainLayout>

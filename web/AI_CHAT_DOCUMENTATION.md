@@ -216,20 +216,49 @@ interface Message {
 
 ## Usage in Application
 
-The FloatingAIChat component is globally available and can be added to any page:
+**The FloatingAIChat component is globally integrated into the MainLayout component**, making it automatically available on all protected pages without manual integration.
+
+### Global Integration
+
+The AI Chat Assistant is included in `MainLayout.tsx`:
 
 ```typescript
-import { FloatingAIChat } from '@/components/ai-chat/FloatingAIChat';
-
-export default function MyPage() {
+// web/src/components/layout/MainLayout.tsx
+export function MainLayout({ children }: MainLayoutProps) {
   return (
-    <div>
-      {/* Your page content */}
-      <FloatingAIChat />
-    </div>
+    <ProtectedRoute>
+      <div className="h-screen flex flex-col bg-[#0a0a0a]">
+        <Navbar />
+        <div className="flex-1 flex overflow-hidden">
+          <Sidebar collapsed={sidebarCollapsed} onToggle={handleToggleSidebar} />
+          <main className="flex-1 overflow-auto relative">
+            {children}
+          </main>
+        </div>
+        
+        {/* Floating AI Chat - Available on all pages */}
+        <FloatingAIChat />
+      </div>
+    </ProtectedRoute>
   );
 }
 ```
+
+### Pages with AI Chat Access
+
+All pages using MainLayout automatically include the AI Chat Assistant:
+- Dashboard (`/`)
+- AI Lab (`/ai-lab`)
+- Simulation Room (`/simulation-room`)
+- Analytics (`/analytics`)
+- Settings (`/settings`)
+
+### Architecture Benefits
+
+- **Single instance**: One FloatingAIChat component shared across all pages
+- **Consistent positioning**: Always in bottom-right corner
+- **State preservation**: Chat state maintained during page navigation
+- **Simplified codebase**: No need to import on individual pages
 
 ## Responsive Design
 

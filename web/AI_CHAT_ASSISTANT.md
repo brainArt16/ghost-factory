@@ -216,23 +216,47 @@ Action: Check machine details and perform repairs.
 
 ## Integration
 
-### Pages with AI Chat
+### Global Availability
+
+**The AI Chat Assistant is now globally available on all protected pages through the MainLayout component.**
+
+The FloatingAIChat is automatically included in the MainLayout wrapper, which means it appears on:
 1. **Dashboard** (`/`)
-2. **Simulation Room** (`/simulation-room`)
+2. **AI Lab** (`/ai-lab`)
+3. **Simulation Room** (`/simulation-room`)
+4. **Analytics** (`/analytics`)
+5. **Settings** (`/settings`)
 
-### Adding to New Pages
+**No manual integration required** - any page using `<MainLayout>` automatically includes the AI Chat Assistant.
+
+### Implementation Details
 ```tsx
-import { FloatingAIChat } from '@/components/ai-chat';
-
-export default function YourPage() {
+// web/src/components/layout/MainLayout.tsx
+export function MainLayout({ children }: MainLayoutProps) {
   return (
-    <MainLayout>
-      {/* Your content */}
-      <FloatingAIChat />
-    </MainLayout>
+    <ProtectedRoute>
+      <div className="h-screen flex flex-col bg-[#0a0a0a]">
+        <Navbar />
+        <div className="flex-1 flex overflow-hidden">
+          <Sidebar collapsed={sidebarCollapsed} onToggle={handleToggleSidebar} />
+          <main className="flex-1 overflow-auto relative">
+            {children}
+          </main>
+        </div>
+        
+        {/* Floating AI Chat - Available on all pages */}
+        <FloatingAIChat />
+      </div>
+    </ProtectedRoute>
   );
 }
 ```
+
+### Benefits of Global Integration
+- **Consistent UX**: AI assistant available everywhere users need help
+- **Context-aware**: Provides relevant insights regardless of current page
+- **Single source of truth**: One component instance across the application
+- **Simplified maintenance**: Update once, applies everywhere
 
 ## Customization
 
@@ -303,8 +327,7 @@ if (lowerMessage.includes('your-keyword')) {
 
 - `web/src/components/ai-chat/FloatingAIChat.tsx` - Main component
 - `web/src/components/ai-chat/index.ts` - Exports
-- `web/src/app/page.tsx` - Dashboard integration
-- `web/src/app/simulation-room/page.tsx` - Simulation room integration
+- `web/src/components/layout/MainLayout.tsx` - Global integration point
 
 ## Sound Effects
 

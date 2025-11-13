@@ -6,7 +6,7 @@ A haunted virtual factory dashboard where AI ghost agents autonomously manage er
 
 - **Real-time Machine Monitoring**: Track speed, power, temperature, and health metrics with animated gauges
 - **Autonomous Ghost Agents**: AI-powered agents with distinct personalities (helpful, mischievous, mysterious)
-- **AI Chat Assistant**: Floating magic wand button (🪄) with intelligent chat interface for factory insights and recommendations
+- **Global AI Chat Assistant**: Floating magic wand button (🪄) accessible from every page with intelligent chat interface for factory insights and recommendations
 - **Interactive Simulation Controls**: Adjust machine parameters and watch the factory respond
 - **Smart Machine Selection**: Click any machine to select it and automatically reorder it to the first position with smooth animations
 - **Performance Analytics**: Live graphs showing metric trends over time
@@ -21,7 +21,7 @@ A haunted virtual factory dashboard where AI ghost agents autonomously manage er
   - Manager account: manager@ghostfactory.com / ghost123
   - Admin account: admin@ghostfactory.com / admin123
   - Operator account: operator@ghostfactory.com / operator123
-- **Dashboard** (`/`): Main factory control center with machine list, details, and ghost chat
+- **Dashboard** (`/`): Main factory control center with machine list, sticky details panel with scrollable content, and ghost chat
 - **AI Lab** (`/ai-lab`): Advanced AI agent monitoring and visual intelligence panels
 - **Simulation Room** (`/simulation-room`): Interactive 3D-style machine orb visualization with responsive grid layout
 - **Analytics** (`/analytics`): Detailed performance graphs and data analysis
@@ -30,6 +30,8 @@ A haunted virtual factory dashboard where AI ghost agents autonomously manage er
   - Visual preferences (animations, sound effects)
   - Session management (new session, clear data)
   - About information
+
+**Note**: The AI Chat Assistant (🪄) is globally available on all protected pages via the MainLayout component.
 
 ## Getting Started
 
@@ -68,10 +70,11 @@ src/
 │   ├── analytics/         # Analytics page
 │   └── settings/          # Settings page
 ├── components/            # React components
+│   ├── ai-chat/          # AI Chat Assistant (global)
 │   ├── ghost/            # Ghost agent UI
 │   ├── machine/          # Machine components
 │   ├── simulation/       # Simulation controls
-│   ├── layout/           # Layout components
+│   ├── layout/           # Layout components (includes FloatingAIChat)
 │   └── ui/               # Reusable UI primitives
 ├── lib/                   # Core logic
 │   ├── context/          # React Context providers (Auth, Factory, Simulation, Sound)

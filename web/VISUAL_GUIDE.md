@@ -155,6 +155,24 @@ Border: 1px solid #00FFB2/20
 Border Radius: 16px (rounded-2xl)
 Padding: 24px (p-6)
 
+Layout:
+- Sticky header with backdrop blur
+- Scrollable content area (max-height: 600px)
+- Custom scrollbar styling
+- Fade-in animation on appearance
+
+Header (Sticky):
+- Position: sticky top-0 z-10
+- Background: #111111/95 (semi-transparent)
+- Backdrop Filter: blur(sm)
+- Padding Bottom: 12px md:16px
+
+Content Area:
+- Max Height: 600px
+- Overflow: auto (vertical scroll)
+- Padding Right: 8px (for scrollbar)
+- Custom scrollbar class
+
 Sections:
 - Header: border-b border-[#00FFB2]/20
 - Metrics Grid: 2x2 or 4 columns
@@ -164,6 +182,11 @@ Metric Cards:
 - Background: #141414
 - Border: #00FFB2/10
 - Value Color: Dynamic (#00FFB2, #ffaa00, #ff3366)
+
+Animation:
+- initial: { opacity: 0, y: 20 }
+- animate: { opacity: 1, y: 0 }
+- duration: 0.3s
 ```
 
 ### 💀 Buttons
@@ -368,6 +391,28 @@ Desktop: gap-6 (24px)
 Cards: rounded-2xl (16px)
 Buttons: rounded-lg (8px)
 Small Elements: rounded-md (6px)
+```
+
+### Scrollbars
+```css
+/* Custom scrollbar for details panel */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #0F0F0F;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #00FFB2;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #00dd99;
+}
 ```
 
 ## Responsive Breakpoints

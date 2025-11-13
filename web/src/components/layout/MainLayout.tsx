@@ -9,6 +9,7 @@ import { useState, type ReactNode } from 'react';
 import { Navbar } from './Navbar';
 import { Sidebar } from './Sidebar';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
+import { FloatingAIChat } from '@/components/ai-chat';
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -33,10 +34,13 @@ export function MainLayout({ children }: MainLayoutProps) {
           <Sidebar collapsed={sidebarCollapsed} onToggle={handleToggleSidebar} />
 
           {/* Main content */}
-          <main className="flex-1 overflow-auto">
+          <main className="flex-1 overflow-auto relative">
             {children}
           </main>
         </div>
+
+        {/* Floating AI Chat - Available on all pages */}
+        <FloatingAIChat />
       </div>
     </ProtectedRoute>
   );

@@ -14,7 +14,6 @@ import { MainLayout } from '@/components/layout/MainLayout';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
 import { FactoryControlPanel, MachineOrb, MachineModal, AILinkIndicator } from '@/components/simulation-room';
-import { FloatingAIChat } from '@/components/ai-chat';
 
 export default function SimulationRoomPage() {
   const { state, selectedMachineId, selectMachine } = useFactory();
@@ -134,9 +133,6 @@ export default function SimulationRoomPage() {
             )}
           </AnimatePresence>
         </div>
-
-        {/* Floating AI Chat */}
-        <FloatingAIChat />
       </div>
     </MainLayout>
   );
