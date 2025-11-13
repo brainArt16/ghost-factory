@@ -15,6 +15,7 @@ import { GhostChatPanel } from '@/components/ghost/GhostChatPanel';
 import SimulationControlButtons from '@/components/simulation/SimulationControlButtons';
 import SimulationControls from '@/components/simulation/SimulationControls';
 import { MetricsGraph } from '@/components/metrics/MetricsGraph';
+import { GhostlyWelcome } from '@/components/dashboard/GhostlyWelcome';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
 
@@ -70,7 +71,7 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">⚙️</span>
+                  <span className="text-lg">🌕</span>
                   <span className="text-xs text-gray-400">Total Machines</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-white">{machinesArray.length}</p>
@@ -84,7 +85,7 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">✅</span>
+                  <span className="text-lg">🕯️</span>
                   <span className="text-xs text-gray-400">Running</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-[#00FFB2]">
@@ -100,7 +101,7 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">⚠️</span>
+                  <span className="text-lg">☠️</span>
                   <span className="text-xs text-gray-400">Failed</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-[#ff3366]">
@@ -116,7 +117,7 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">💚</span>
+                  <span className="text-lg">🖤</span>
                   <span className="text-xs text-gray-400">Avg Health</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-white">
@@ -133,8 +134,8 @@ export default function DashboardPage() {
             {/* Left column - Machine list and details */}
             <div className="lg:col-span-2 space-y-4 md:space-y-6 overflow-auto">
               {/* Machine List */}
-              <div>
-                <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-4 font-[family-name:var(--font-orbitron)]">
+              <div className="md:mb-10">
+                <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-8 font-[family-name:var(--font-orbitron)]">
                   Factory Machines
                 </h2>
                 {machinesArray.length > 0 ? (
@@ -157,8 +158,8 @@ export default function DashboardPage() {
                 )}
               </div>
 
-              {/* Machine Details Panel */}
-              {selectedMachine && (
+              {/* Machine Details Panel or Ghostly Welcome */}
+              {selectedMachine ? (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -196,6 +197,8 @@ export default function DashboardPage() {
                     </MachineDetailsPanel>
                   </div>
                 </motion.div>
+              ) : (
+                <GhostlyWelcome />
               )}
             </div>
 
