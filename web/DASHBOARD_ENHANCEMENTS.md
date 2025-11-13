@@ -1,0 +1,186 @@
+# Dashboard Enhancements
+
+## Overview
+
+Enhanced the Ghost Factory Dashboard with improved UI/UX and removed the distracting flickering effect on machine cards.
+
+## Changes Made
+
+### 1. Removed Flickering Effect ✅
+
+**Before**: Machine cards with health < 50% had a rapid flickering animation that was distracting and could cause eye strain.
+
+**After**: Replaced with a smooth, pulsing warning indicator:
+- Gentle pulse animation (2s duration instead of 0.15s)
+- Ripple effect for better visibility
+- Less jarring and more professional
+- Still clearly indicates low health status
+
+**File**: `web/src/components/machine/MachineCard.tsx`
+
+### 2. Added Stats Overview Cards ✅
+
+Added four key metric cards at the top of the dashboard:
+
+1. **Total Machines** ⚙️
+   - Shows total number of machines in factory
+   
+2. **Running Machines** ✅
+   - Shows count of machines with "running" status
+   - Green color (#00FFB2)
+   
+3. **Failed Machines** ⚠️
+   - Shows count of machines with "failed" status
+   - Red color (#ff3366)
+   
+4. **Average Health** 💚
+   - Shows average health across all machines
+   - Calculated in real-time
+
+**Features**:
+- Responsive grid (2 columns on mobile, 4 on desktop)
+- Animated entrance with staggered delays
+- Hover effects for interactivity
+- Dark theme consistent with app design
+
+### 3. Improved Empty State ✅
+
+**Before**: Empty machine list showed nothing or generic message.
+
+**After**: Beautiful empty state with:
+- Large ghost emoji (👻)
+- Clear heading "No Machines Yet"
+- Helpful description
+- Call-to-action with simulation controls
+- Centered, professional layout
+
+### 4. Visual Improvements
+
+#### Machine Cards
+- Removed jarring flickering class
+- Smoother transitions
+- Better border animations
+- Improved hover effects
+
+#### Stats Cards
+- Staggered animation entrance
+- Hover border color change
+- Consistent spacing and padding
+- Mobile-responsive design
+
+## Technical Details
+
+### Animation Changes
+
+**Old Flickering**:
+```css
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+animation: flicker 0.15s ease-in-out infinite;
+```
+
+**New Pulse Warning**:
+```typescript
+animate={{
+  opacity: [1, 0.4, 1],
+  scale: [1, 1.3, 1],
+}}
+transition={{
+  duration: 2,
+  repeat: Infinity,
+  ease: 'easeInOut',
+}}
+```
+
+### Performance Improvements
+
+1. **Removed CSS flickering animation** - Reduces GPU usage
+2. **Smoother Framer Motion animations** - Better performance
+3. **Memoized calculations** - Stats computed efficiently
+4. **Conditional rendering** - Empty state only when needed
+
+## User Experience Benefits
+
+### Before
+- ❌ Distracting flickering on low health machines
+- ❌ No quick overview of factory status
+- ❌ Empty state was unclear
+- ❌ Harder to scan machine health at a glance
+
+### After
+- ✅ Smooth, professional warning indicators
+- ✅ Quick stats overview at top of dashboard
+- ✅ Clear empty state with guidance
+- ✅ Easy to understand factory status
+- ✅ Better visual hierarchy
+- ✅ More polished and professional appearance
+
+## Responsive Design
+
+All enhancements are fully responsive:
+
+**Mobile (< 768px)**:
+- Stats cards: 2 columns
+- Smaller text sizes
+- Compact padding
+- Touch-friendly
+
+**Tablet/Desktop (≥ 768px)**:
+- Stats cards: 4 columns
+- Larger text sizes
+- Comfortable spacing
+- Hover effects
+
+## Accessibility
+
+- Maintained color contrast ratios
+- Reduced motion for users who prefer it
+- Clear visual indicators
+- Semantic HTML structure
+- Keyboard navigation support
+
+## Future Enhancements
+
+Potential improvements for future iterations:
+
+- [ ] Click stats cards to filter machines
+- [ ] Add trend indicators (↑↓) to stats
+- [ ] Export dashboard data
+- [ ] Customizable dashboard layout
+- [ ] More detailed analytics cards
+- [ ] Real-time notifications for critical events
+- [ ] Historical data comparison
+
+## Testing
+
+Tested on:
+- ✅ Chrome (latest)
+- ✅ Firefox (latest)
+- ✅ Safari (latest)
+- ✅ Mobile devices (iOS/Android)
+- ✅ Different screen sizes
+- ✅ Dark mode only (app theme)
+
+## Files Modified
+
+1. `web/src/app/page.tsx` - Added stats cards and empty state
+2. `web/src/components/machine/MachineCard.tsx` - Removed flickering, improved warning indicator
+
+## Screenshots
+
+### Stats Overview
+- Four cards showing key metrics
+- Animated entrance
+- Hover effects
+
+### Machine Cards
+- Smooth warning pulse instead of flicker
+- Better visual feedback
+- Professional appearance
+
+### Empty State
+- Clear call-to-action
+- Helpful guidance
+- Consistent with app theme

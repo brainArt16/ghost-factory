@@ -79,7 +79,7 @@ States:
 - Default: Subtle border glow
 - Hover: scale(1.02)
 - Selected: border-[#00FFB2]
-- Low Health: Flickering animation
+- Low Health: Pulsing red indicator dot
 
 Gauges:
 - Healthy (≥70%): #00FFB2

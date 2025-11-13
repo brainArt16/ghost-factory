@@ -84,10 +84,7 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
   return (
     <motion.div
       data-testid="machine-card"
-      className={`
-        relative bg-[#2A2A2C] bg-opacity-80 rounded-2xl p-4 cursor-pointer
-        ${isLowHealth ? 'flickering' : ''}
-      `}
+      className="relative bg-[#2A2A2C] bg-opacity-80 rounded-2xl p-4 cursor-pointer transition-all"
       onClick={() => onClick(machine.id)}
       variants={cardVariants}
       initial="hidden"
@@ -172,18 +169,32 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
 
       {/* Low health warning indicator */}
       {isLowHealth && (
-        <motion.div
-          className="absolute top-2 right-2 w-3 h-3 bg-red-500 rounded-full"
-          animate={{
-            opacity: [1, 0.3, 1],
-            scale: [1, 1.2, 1],
-          }}
-          transition={{
-            duration: 1,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
+        <div className="absolute top-2 right-2">
+          <motion.div
+            className="w-3 h-3 bg-red-500 rounded-full"
+            animate={{
+              opacity: [1, 0.4, 1],
+              scale: [1, 1.3, 1],
+            }}
+            transition={{
+              duration: 2,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+          />
+          <motion.div
+            className="absolute inset-0 w-3 h-3 bg-red-500 rounded-full"
+            animate={{
+              scale: [1, 2, 1],
+              opacity: [0.5, 0, 0.5],
+            }}
+            transition={{
+              duration: 2,
+              repeat: Infinity,
+              ease: 'easeOut',
+            }}
+          />
+        </div>
       )}
     </motion.div>
   );
