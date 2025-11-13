@@ -111,7 +111,9 @@ pnpm lint
 ## Documentation
 
 - `AUTHENTICATION.md` - Authentication system and login flow documentation
+- `LAYOUT_ARCHITECTURE.md` - Layout system and component hierarchy
 - `VISUAL_GUIDE.md` - UI/UX design system and component specifications
+- `AI_CHAT_ASSISTANT.md` - AI Chat Assistant feature and integration
 - `AI_LAB_DOCUMENTATION.md` - AI Lab feature documentation
 - `SIMULATION_ROOM_SUMMARY.md` - Simulation Room implementation details
 - `ANALYTICS_SUMMARY.md` - Analytics dashboard documentation
