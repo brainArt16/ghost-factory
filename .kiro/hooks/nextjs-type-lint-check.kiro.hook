@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "name": "Next.js Type & Lint Check",
+  "description": "Automatically runs Next.js build type checking and ESLint to catch typing errors and lint issues when TypeScript files, configuration files, or source code changes",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "web/src/**/*.ts",
+      "web/src/**/*.tsx",
+      "web/tsconfig.json",
+      "web/eslint.config.mjs",
+      "web/next.config.ts",
+      "web/package.json"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run the following commands in the web directory to check for typing and lint errors:\n\n1. First run `pnpm lint` to check for ESLint errors\n2. Then run `pnpm exec tsc --noEmit` to check for TypeScript type errors\n\nReport any errors found with clear descriptions. If no errors are found, confirm that the code passes both type checking and linting."
+  }
+}

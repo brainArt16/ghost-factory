@@ -1,0 +1,90 @@
+/**
+ * AILinkIndicator - Shows AI connection status at bottom of screen
+ */
+
+'use client';
+
+import { motion } from 'framer-motion';
+
+interface AILinkIndicatorProps {
+  isRunning: boolean;
+}
+
+export function AILinkIndicator({ isRunning }: AILinkIndicatorProps) {
+  return (
+    <motion.div
+      className="fixed bottom-6 left-1/2 transform -translate-x-1/2 
+                 flex items-center gap-3 px-6 py-3 
+                 bg-black/70 backdrop-blur-md border border-[#5CE1E6]/30 rounded-full
+                 shadow-lg"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.5 }}
+    >
+      {/* AI Brain Icon */}
+      <motion.div
+        animate={{
+          rotate: isRunning ? 360 : 0,
+          scale: isRunning ? [1, 1.1, 1] : 1,
+        }}
+        transition={{
+          rotate: {
+            repeat: isRunning ? Infinity : 0,
+            duration: 3,
+            ease: 'linear',
+          },
+          scale: {
+            repeat: isRunning ? Infinity : 0,
+            duration: 2,
+            ease: 'easeInOut',
+          },
+        }}
+        className="text-2xl"
+      >
+        🧠
+      </motion.div>
+
+      {/* Status Text */}
+      <div className="text-sm">
+        <motion.span
+          className="text-gray-400"
+          animate={{ opacity: [0.6, 1, 0.6] }}
+          transition={{ repeat: Infinity, duration: 3 }}
+        >
+          {isRunning ? 'Linked to' : 'Standby •'}
+        </motion.span>{' '}
+        <motion.span
+          className="font-semibold"
+          style={{
+            color: isRunning ? '#5CE1E6' : '#666666',
+          }}
+          animate={{
+            opacity: isRunning ? [0.7, 1, 0.7] : 1,
+          }}
+          transition={{
+            repeat: isRunning ? Infinity : 0,
+            duration: 2,
+          }}
+        >
+          Ghost Brain
+        </motion.span>
+      </div>
+
+      {/* Connection Indicator */}
+      <motion.div
+        className="w-2 h-2 rounded-full"
+        style={{
+          backgroundColor: isRunning ? '#00FFB2' : '#666666',
+        }}
+        animate={{
+          scale: isRunning ? [1, 1.3, 1] : 1,
+          opacity: isRunning ? [0.5, 1, 0.5] : 0.5,
+        }}
+        transition={{
+          repeat: isRunning ? Infinity : 0,
+          duration: 1.5,
+        }}
+      />
+    </motion.div>
+  );
+}

@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "name": "Documentation Sync",
+  "description": "Monitors TypeScript source files, components, types, and configuration files. When changes are detected, triggers documentation updates in README.md and markdown documentation files.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "web/src/**/*.ts",
+      "web/src/**/*.tsx",
+      "web/src/**/*.css",
+      "web/*.config.ts",
+      "web/*.config.mjs",
+      "web/tsconfig.json",
+      "web/package.json"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Source code files have been modified. Review the changes and update the relevant documentation:\n- If component structure or architecture changed, update README.md and any relevant .md files in the web/ directory\n- If new features were added, document them in the appropriate markdown files\n- If types or interfaces changed significantly, update technical documentation\n- If configuration files changed, update setup/installation documentation\n- Ensure all documentation accurately reflects the current codebase state\n- Keep documentation clear, concise, and helpful for developers\n\nFocus on keeping documentation synchronized with the actual implementation."
+  }
+}
