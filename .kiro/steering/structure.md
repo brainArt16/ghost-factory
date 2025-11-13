@@ -11,6 +11,7 @@ web/src/
 │   │   └── page.tsx      # Authentication UI
 │   └── globals.css        # Global styles
 ├── components/            # React components
+│   ├── ai-chat/          # AI chat assistant component
 │   ├── ghost/            # Ghost agent UI components
 │   ├── layout/           # Layout components (Navbar, Sidebar, MainLayout)
 │   ├── machine/          # Machine-related components
@@ -39,6 +40,11 @@ web/src/
 **Layout Components** (`components/layout/`)
 - Application structure (navbar, sidebar, main layout)
 - Navigation and routing
+
+**AI Chat Components** (`components/ai-chat/`)
+- Floating AI assistant with chat interface
+- Natural language query processing
+- Real-time factory insights
 
 **Feature Components** (`components/ghost/`, `components/machine/`, etc.)
 - Domain-specific UI components

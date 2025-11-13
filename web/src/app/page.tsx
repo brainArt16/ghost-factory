@@ -17,6 +17,7 @@ import SimulationControls from '@/components/simulation/SimulationControls';
 import { MetricsGraph } from '@/components/metrics/MetricsGraph';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
+import { FloatingAIChat } from '@/components/ai-chat';
 
 export default function DashboardPage() {
   const { state, selectedMachineId, selectMachine } = useFactory();
@@ -204,6 +205,9 @@ export default function DashboardPage() {
             </div>
           </div>
         </div>
+
+        {/* Floating AI Chat */}
+        <FloatingAIChat />
       </div>
       </SimulationErrorBoundary>
     </MainLayout>

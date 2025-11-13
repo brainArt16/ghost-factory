@@ -6,6 +6,7 @@ A haunted virtual factory dashboard where AI ghost agents autonomously manage er
 
 - **Real-time Machine Monitoring**: Track speed, power, temperature, and health metrics with animated gauges
 - **Autonomous Ghost Agents**: AI-powered agents with distinct personalities (helpful, mischievous, mysterious)
+- **AI Chat Assistant**: Floating ghost button with intelligent chat interface for factory insights and recommendations
 - **Interactive Simulation Controls**: Adjust machine parameters and watch the factory respond
 - **Performance Analytics**: Live graphs showing metric trends over time
 - **Session Management**: Persistent state saved to browser localStorage
