@@ -5,6 +5,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { RiBrainLine } from '@/components/ui/icons';
 
 interface DataSyncIndicatorProps {
   isRunning: boolean;
@@ -31,9 +32,9 @@ export function DataSyncIndicator({ isRunning }: DataSyncIndicatorProps) {
           duration: 2,
           ease: 'easeInOut',
         }}
-        className="text-xl"
+        className="flex"
       >
-        🧠
+        <RiBrainLine size={20} className="shrink-0 text-[#5CE1E6]" aria-hidden />
       </motion.div>
 
       {/* Status Text */}

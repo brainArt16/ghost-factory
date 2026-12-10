@@ -7,6 +7,7 @@
 import React, { useEffect, useRef } from 'react';
 import type { AssistantMessage, EnergyAssistant } from '@/types/ghost';
 import { GhostMessage } from './GhostMessage';
+import { RiFlashlightLine, RiSunLine } from '@/components/ui/icons';
 
 interface GhostChatPanelProps {
   messages: AssistantMessage[];
@@ -35,7 +36,7 @@ export function GhostChatPanel({ messages, assistants }: GhostChatPanelProps) {
     <div className="flex flex-col h-full bg-[#2A2A2C] bg-opacity-80 border border-[#00FFB2]/20 rounded-2xl">
       <div className="px-4 py-3 border-b border-[#00FFB2]/20">
         <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-          <span>⚡</span>
+          <RiFlashlightLine size={20} className="shrink-0 text-[#00FFB2]" aria-hidden />
           <span>Energy Assistant Feed</span>
         </h2>
         <p className="text-xs text-gray-500 mt-1">
@@ -50,7 +51,7 @@ export function GhostChatPanel({ messages, assistants }: GhostChatPanelProps) {
       >
         {recentMessages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center">
-            <div className="text-4xl mb-3 opacity-30">☀️</div>
+            <RiSunLine size={48} className="mb-3 opacity-30 text-[#00FFB2]" aria-hidden />
             <p className="text-gray-500 text-sm">No assistant messages yet...</p>
             <p className="text-gray-600 text-xs mt-1">
               Start monitoring to hear from your energy assistants

@@ -9,34 +9,49 @@ import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
+import type { RemixIcon } from '@/components/ui/icons';
+import {
+  RiSunLine,
+  RiBaseStationLine,
+  RiFlashlightLine,
+  RiMap2Line,
+  RiRobot2Line,
+  RiLayoutGridLine,
+  RiCompassLine,
+} from '@/components/ui/icons';
 
-const welcomeTips = [
+const welcomeTips: {
+  icon: RemixIcon;
+  title: string;
+  message: string;
+  color: string;
+}[] = [
   {
-    icon: '☀️',
+    icon: RiSunLine,
     title: 'Welcome to Ghoslar',
     message: 'Your solar plant at a glance. Click any inverter card to open controls and live metrics.',
     color: '#00FFB2',
   },
   {
-    icon: '📡',
+    icon: RiBaseStationLine,
     title: 'Live Telemetry',
     message: 'Hover inverter cards for status highlights. Selected inverters move to the top of the grid for quick access.',
     color: '#2dd4bf',
   },
   {
-    icon: '⚡',
+    icon: RiFlashlightLine,
     title: 'Energy Assistants',
     message: 'Start monitoring to activate energy assistants. They flag faults, suggest recovery, and log alerts in the feed.',
     color: '#5CE1E6',
   },
   {
-    icon: '🗺️',
+    icon: RiMap2Line,
     title: 'Plant Map',
     message: 'Open Plant Map for a spatial view of every inverter on site — ideal for walkthroughs and O&M checks.',
     color: '#ffaa00',
   },
   {
-    icon: '🤖',
+    icon: RiRobot2Line,
     title: 'Ask Anything',
     message: 'Use the floating Energy Assistant to ask about output, faults, or optimization for your plant.',
     color: '#ff6b35',
@@ -56,6 +71,7 @@ export function GhostlyWelcome() {
   }, []);
 
   const tip = welcomeTips[currentTip];
+  const TipIcon = tip.icon;
   const inverterCount = state.inverters.size;
 
   const handleAction = (action: string) => {
@@ -84,32 +100,14 @@ export function GhostlyWelcome() {
       className="relative"
     >
       <div className="bg-gradient-to-br from-[#1A1A1A] via-[#1A1A1A] to-[#0F0F0F] border-2 border-[#00FFB2]/30 rounded-2xl p-8 relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {[...Array(16)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-1 h-1 bg-[#00FFB2] rounded-full"
-              style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
-              animate={{ y: [0, -24, 0], opacity: [0, 1, 0], scale: [0, 1.2, 0] }}
-              transition={{ duration: 3 + Math.random() * 2, repeat: Infinity, delay: Math.random() * 2 }}
-            />
-          ))}
-        </div>
-
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-r from-[#00FFB2]/10 via-[#2dd4bf]/10 to-[#5CE1E6]/10"
-          animate={{ opacity: [0.3, 0.55, 0.3] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        />
-
         <div className="relative z-10">
           <div className="text-center mb-8">
             <motion.div
-              className="text-6xl mb-4"
+              className="mb-4 flex justify-center"
               animate={{ rotate: [0, 8, -8, 0], scale: [1, 1.05, 1] }}
               transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
             >
-              {tip.icon}
+              <TipIcon size={56} className="shrink-0" style={{ color: tip.color }} aria-hidden />
             </motion.div>
             <motion.h2
               key={currentTip}
@@ -135,7 +133,7 @@ export function GhostlyWelcome() {
 
           <div className="space-y-4 mb-8">
             <FeatureBlock
-              icon="🎴"
+              icon={RiLayoutGridLine}
               title="Inverter Cards"
               borderColor="#00FFB2"
               delay={0.2}
@@ -147,7 +145,7 @@ export function GhostlyWelcome() {
               }
             />
             <FeatureBlock
-              icon="⚡"
+              icon={RiFlashlightLine}
               title="Energy Assistant Feed"
               borderColor="#2dd4bf"
               delay={0.3}
@@ -159,7 +157,7 @@ export function GhostlyWelcome() {
               }
             />
             <FeatureBlock
-              icon="🧭"
+              icon={RiCompassLine}
               title="Navigate Ghoslar"
               borderColor="#ffaa00"
               delay={0.4}
@@ -179,9 +177,9 @@ export function GhostlyWelcome() {
               Getting Started
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <StepCard step="1️⃣" title="Start Monitoring" hint="Activate live plant simulation" onClick={() => handleAction('start')} />
-              <StepCard step="2️⃣" title="Open Plant Map" hint="View inverters on the site grid" onClick={() => handleAction('plant')} />
-              <StepCard step="3️⃣" title="Review Analytics" hint="Track output and fault trends" onClick={() => handleAction('analytics')} />
+              <StepCard step="1" title="Start Monitoring" hint="Activate live plant simulation" onClick={() => handleAction('start')} />
+              <StepCard step="2" title="Open Plant Map" hint="View inverters on the site grid" onClick={() => handleAction('plant')} />
+              <StepCard step="3" title="Review Analytics" hint="Track output and fault trends" onClick={() => handleAction('analytics')} />
             </div>
           </div>
 
@@ -204,13 +202,13 @@ export function GhostlyWelcome() {
 }
 
 function FeatureBlock({
-  icon,
+  icon: Icon,
   title,
   borderColor,
   delay,
   body,
 }: {
-  icon: string;
+  icon: RemixIcon;
   title: string;
   borderColor: string;
   delay: number;
@@ -226,7 +224,7 @@ function FeatureBlock({
       whileHover={{ x: 4 }}
     >
       <div className="flex items-start gap-4">
-        <div className="text-3xl flex-shrink-0">{icon}</div>
+        <Icon size={28} className="shrink-0 flex-shrink-0" style={{ color: borderColor }} aria-hidden />
         <div>
           <h3
             className="text-lg font-semibold mb-2 font-[family-name:var(--font-outfit)]"
@@ -259,7 +257,9 @@ function StepCard({
       className="bg-gradient-to-br from-[#00FFB2]/10 to-transparent border border-[#00FFB2]/30 rounded-lg p-4 text-center w-full"
       whileHover={{ scale: 1.03, y: -4 }}
     >
-      <div className="text-3xl mb-2">{step}</div>
+      <div className="w-10 h-10 mx-auto mb-2 rounded-full border border-[#00FFB2]/40 flex items-center justify-center font-semibold text-[#00FFB2]">
+        {step}
+      </div>
       <div className="text-sm font-semibold text-white mb-1">{title}</div>
       <div className="text-xs text-gray-400">{hint}</div>
     </motion.button>

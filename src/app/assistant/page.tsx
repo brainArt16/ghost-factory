@@ -13,6 +13,7 @@ import { GhostBrainConsole } from '@/components/ai-lab/GhostBrainConsole';
 import { SimulationFeedPanel } from '@/components/ai-lab/SimulationFeedPanel';
 import { VisualIntelligencePanel } from '@/components/ai-lab/VisualIntelligencePanel';
 import { FactoryMoodBar } from '@/components/ai-lab/FactoryMoodBar';
+import { RiSunLine } from '@/components/ui/icons';
 
 export default function EnergyAssistantPage() {
   const { state } = useFactory();
@@ -48,8 +49,9 @@ export default function EnergyAssistantPage() {
           transition={{ duration: 0.5 }}
           className="mb-6"
         >
-          <h1 className="text-2xl md:text-3xl font-bold text-[#00FFB2] mb-2 text-center font-[family-name:var(--font-outfit)]">
-            ☀️ Energy Assistant
+          <h1 className="text-2xl md:text-3xl font-bold text-[#00FFB2] mb-2 text-center font-[family-name:var(--font-outfit)] flex items-center justify-center gap-2">
+            <RiSunLine size={28} className="shrink-0" aria-hidden />
+            Energy Assistant
           </h1>
           <p className="text-center text-gray-400 text-sm">
             AI-powered plant intelligence and real-time energy analytics

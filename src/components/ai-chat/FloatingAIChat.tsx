@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useRef, useEffect } from 'react';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSound } from '@/lib/context/SoundContext';
+import { RiSunLine } from '@/components/ui/icons';
 
 interface Message {
   id: string;
@@ -36,7 +37,7 @@ export function FloatingAIChat() {
       const greeting: Message = {
         id: Date.now().toString(),
         role: 'ai',
-        content: "☀️ Hello! I'm your Energy Assistant. Ask about inverter status, plant output, faults, or optimization tips.",
+        content: "Hello! I'm your Energy Assistant. Ask about inverter status, plant output, faults, or optimization tips.",
         timestamp: Date.now(),
       };
       setMessages([greeting]);
@@ -56,10 +57,10 @@ export function FloatingAIChat() {
         ? Math.round(machines.reduce((sum, m) => sum + m.metrics.health, 0) / machines.length)
         : 0;
 
-      return `📊 Plant Status:\n• ${machines.length} inverters\n• ${running} online\n• ${failed} offline / need attention\n• Average health: ${avgHealth}%\n\n${
-        avgHealth > 80 ? '✨ Everything looks great!' :
-        avgHealth > 50 ? '⚠️ Some machines need monitoring.' :
-        '🚨 Critical: Multiple machines need immediate attention!'
+      return `Plant Status:\n• ${machines.length} inverters\n• ${running} online\n• ${failed} offline / need attention\n• Average health: ${avgHealth}%\n\n${
+        avgHealth > 80 ? 'Everything looks great!' :
+        avgHealth > 50 ? 'Some machines need monitoring.' :
+        'Critical: Multiple machines need immediate attention!'
       }`;
     }
 
@@ -67,9 +68,9 @@ export function FloatingAIChat() {
     if (lowerMessage.includes('health') || lowerMessage.includes('condition')) {
       const lowHealth = machines.filter(m => m.metrics.health < 50);
       if (lowHealth.length === 0) {
-        return '💚 All machines are in good health! Keep up the great work.';
+        return 'All machines are in good health! Keep up the great work.';
       }
-      return `⚠️ ${lowHealth.length} machine(s) have low health:\n${
+      return `${lowHealth.length} machine(s) have low health:\n${
         lowHealth.map(m => `• ${m.name}: ${Math.round(m.metrics.health)}%`).join('\n')
       }\n\nRecommendation: Reduce load or perform maintenance.`;
     }
@@ -83,10 +84,10 @@ export function FloatingAIChat() {
         ? Math.round(machines.reduce((sum, m) => sum + m.metrics.temperature, 0) / machines.length)
         : 0;
 
-      return `⚡ Performance Metrics:\n• Average power: ${avgPower} kW\n• Average temperature: ${avgTemp}°C\n\n${
-        avgTemp > 80 ? '🔥 Warning: High temperatures detected. Consider cooling.' :
-        avgTemp > 60 ? '⚠️ Temperatures are elevated but manageable.' :
-        '❄️ Temperatures are optimal.'
+      return `Performance Metrics:\n• Average power: ${avgPower} kW\n• Average temperature: ${avgTemp}°C\n\n${
+        avgTemp > 80 ? 'Warning: High temperatures detected. Consider cooling.' :
+        avgTemp > 60 ? 'Temperatures are elevated but manageable.' :
+        'Temperatures are optimal.'
       }`;
     }
 
@@ -97,15 +98,15 @@ export function FloatingAIChat() {
       const highTemp = machines.filter(m => m.metrics.temperature > 80);
 
       const suggestions = [];
-      if (failed.length > 0) suggestions.push(`🔧 Repair ${failed.length} failed machine(s)`);
-      if (lowHealth.length > 0) suggestions.push(`💊 Perform maintenance on ${lowHealth.length} machine(s)`);
-      if (highTemp.length > 0) suggestions.push(`❄️ Cool down ${highTemp.length} overheating machine(s)`);
+      if (failed.length > 0) suggestions.push(`Repair ${failed.length} failed machine(s)`);
+      if (lowHealth.length > 0) suggestions.push(`Perform maintenance on ${lowHealth.length} machine(s)`);
+      if (highTemp.length > 0) suggestions.push(`Cool down ${highTemp.length} overheating machine(s)`);
 
       if (suggestions.length === 0) {
-        return '✨ Your plant is running smoothly! No immediate actions needed. Keep monitoring for changes.';
+        return 'Your plant is running smoothly! No immediate actions needed. Keep monitoring for changes.';
       }
 
-      return `💡 Recommendations:\n${suggestions.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\nPriority: ${
+      return `Recommendations:\n${suggestions.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\nPriority: ${
         failed.length > 0 ? 'High' : lowHealth.length > 0 ? 'Medium' : 'Low'
       }`;
     }
@@ -114,23 +115,23 @@ export function FloatingAIChat() {
     if (lowerMessage.includes('fail') || lowerMessage.includes('broken') || lowerMessage.includes('error')) {
       const failed = machines.filter(m => m.status === 'offline' || m.status === 'fault');
       if (failed.length === 0) {
-        return '✅ No failed machines! Everything is operational.';
+        return 'No failed machines! Everything is operational.';
       }
-      return `🚨 ${failed.length} machine(s) need attention:\n${
+      return `${failed.length} machine(s) need attention:\n${
         failed.map(m => `• ${m.name} (${m.status})`).join('\n')
       }\n\nAction: Open inverter details and run recovery steps.`;
     }
 
     // Help
     if (lowerMessage.includes('help') || lowerMessage.includes('what can')) {
-      return `🤖 I can help with:\n\n• Inverter status and health\n• Output and power metrics\n• Fault detection\n• Optimization suggestions\n• Plant insights\n\nAsk anything about your site!`;
+      return `I can help with:\n\n• Inverter status and health\n• Output and power metrics\n• Fault detection\n• Optimization suggestions\n• Plant insights\n\nAsk anything about your site!`;
     }
 
     // Default response
     const responses = [
-      "🤔 Interesting question! Let me analyze the factory data...\n\nBased on current metrics, everything seems to be running smoothly. Is there something specific you'd like to know?",
-      "☀️ I'm monitoring your plant 24/7. No critical issues right now — what would you like to know?",
-      "💭 Hmm, I'm not sure I understood that. Try asking about:\n• Machine status\n• Health conditions\n• Performance metrics\n• Suggestions",
+      "Interesting question! Let me analyze the factory data...\n\nBased on current metrics, everything seems to be running smoothly. Is there something specific you'd like to know?",
+      "I'm monitoring your plant 24/7. No critical issues right now — what would you like to know?",
+      "Hmm, I'm not sure I understood that. Try asking about:\n• Machine status\n• Health conditions\n• Performance metrics\n• Suggestions",
     ];
     return responses[Math.floor(Math.random() * responses.length)];
   };
@@ -176,7 +177,7 @@ export function FloatingAIChat() {
       {/* Floating Energy Assistant button */}
       <motion.button
         className="fixed bottom-6 right-6 z-40 w-16 h-16 rounded-full bg-gradient-to-br from-[#00FFB2] to-[#5CE1E6] 
-                   flex items-center justify-center text-3xl shadow-lg cursor-pointer"
+                   flex items-center justify-center shadow-lg cursor-pointer text-black"
         onClick={() => setIsOpen(!isOpen)}
         animate={{
           y: [0, -10, 0],
@@ -195,7 +196,7 @@ export function FloatingAIChat() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
       >
-        ☀️
+        <RiSunLine size={32} className="shrink-0" aria-hidden />
       </motion.button>
 
       {/* Chat Panel */}
@@ -214,11 +215,11 @@ export function FloatingAIChat() {
             <div className="bg-gradient-to-r from-[#00FFB2]/20 to-[#5CE1E6]/20 border-b border-[#00FFB2]/30 p-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <motion.span
-                  className="text-2xl"
+                  className="flex"
                   animate={{ rotate: [0, 10, -10, 0] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
-                  ☀️
+                  <RiSunLine size={24} className="shrink-0 text-[#00FFB2]" aria-hidden />
                 </motion.span>
                 <div>
                   <h3 className="text-sm font-bold text-[#00FFB2] font-[family-name:var(--font-outfit)]">

@@ -12,6 +12,28 @@ import Button from '@/components/ui/Button';
 import { useSimulation } from '@/lib/context/SimulationContext';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSound } from '@/lib/context/SoundContext';
+import type { RemixIcon } from '@/components/ui/icons';
+import {
+  RiSettings3Line,
+  RiUserLine,
+  RiPaletteLine,
+  RiBankCardLine,
+  RiBox3Line,
+  RiSaveLine,
+  RiInformationLine,
+  RiLockLine,
+  RiShieldKeyholeLine,
+  RiSmartphoneLine,
+  RiAlertLine,
+  RiVolumeUpLine,
+  RiSparklingLine,
+  RiDeleteBinLine,
+  RiAddLine,
+  RiLightbulbLine,
+  RiPhoneLine,
+  RiCheckLine,
+  RiCloseLine,
+} from '@/components/ui/icons';
 
 type SettingsCategory = 'account' | 'simulation' | 'visual' | 'billing' | 'plans' | 'session' | 'about';
 
@@ -67,14 +89,14 @@ export default function SettingsPage() {
     newSession();
   };
 
-  const categories = [
-    { id: 'account' as const, label: '👤 Account', icon: '👤' },
-    { id: 'simulation' as const, label: '⚙️ Simulation', icon: '⚙️' },
-    { id: 'visual' as const, label: '🎨 Visual', icon: '🎨' },
-    { id: 'billing' as const, label: '💳 Billing', icon: '💳' },
-    { id: 'plans' as const, label: '📦 Plans', icon: '📦' },
-    { id: 'session' as const, label: '💾 Session', icon: '💾' },
-    { id: 'about' as const, label: 'ℹ️ About', icon: 'ℹ️' },
+  const categories: { id: SettingsCategory; label: string; icon: RemixIcon }[] = [
+    { id: 'account', label: 'Account', icon: RiUserLine },
+    { id: 'simulation', label: 'Simulation', icon: RiSettings3Line },
+    { id: 'visual', label: 'Visual', icon: RiPaletteLine },
+    { id: 'billing', label: 'Billing', icon: RiBankCardLine },
+    { id: 'plans', label: 'Plans', icon: RiBox3Line },
+    { id: 'session', label: 'Session', icon: RiSaveLine },
+    { id: 'about', label: 'About', icon: RiInformationLine },
   ];
 
   return (
@@ -87,8 +109,9 @@ export default function SettingsPage() {
           transition={{ duration: 0.5 }}
           className="mb-6"
         >
-          <h1 className="text-2xl md:text-3xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-outfit)]">
-            ⚙️ Settings & Configuration
+          <h1 className="text-2xl md:text-3xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-outfit)] flex items-center gap-2">
+            <RiSettings3Line size={28} className="shrink-0" aria-hidden />
+            Settings & Configuration
           </h1>
           <p className="text-gray-400 text-sm">
             Customize your Ghoslar plant portal
@@ -105,8 +128,9 @@ export default function SettingsPage() {
           >
             {/* Account Settings */}
             <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-4 mb-4">
-              <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">
-                👤 Account
+              <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                <RiUserLine size={16} className="shrink-0" aria-hidden />
+                Account
               </h2>
               <div className="space-y-2">
                 <button
@@ -117,7 +141,7 @@ export default function SettingsPage() {
                       : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
                   }`}
                 >
-                  <span className="text-lg mr-2">👤</span>
+                  <RiUserLine size={18} className="shrink-0 mr-2 inline" aria-hidden />
                   Profile & Security
                 </button>
               </div>
@@ -125,8 +149,9 @@ export default function SettingsPage() {
 
             {/* App Settings */}
             <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-4 mb-4">
-              <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">
-                ⚙️ Application
+              <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                <RiSettings3Line size={16} className="shrink-0" aria-hidden />
+                Application
               </h2>
               <div className="space-y-2">
                 <button
@@ -137,7 +162,7 @@ export default function SettingsPage() {
                       : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
                   }`}
                 >
-                  <span className="text-lg mr-2">⚙️</span>
+                  <RiSettings3Line size={18} className="shrink-0 mr-2 inline" aria-hidden />
                   Simulation
                 </button>
                 <button
@@ -148,7 +173,7 @@ export default function SettingsPage() {
                       : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
                   }`}
                 >
-                  <span className="text-lg mr-2">🎨</span>
+                  <RiPaletteLine size={18} className="shrink-0 mr-2 inline" aria-hidden />
                   Visual & Sound
                 </button>
                 <button
@@ -159,7 +184,7 @@ export default function SettingsPage() {
                       : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
                   }`}
                 >
-                  <span className="text-lg mr-2">💾</span>
+                  <RiSaveLine size={18} className="shrink-0 mr-2 inline" aria-hidden />
                   Session Data
                 </button>
               </div>
@@ -167,8 +192,9 @@ export default function SettingsPage() {
 
             {/* Billing & Plans */}
             <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-4 mb-4">
-              <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">
-                💳 Billing
+              <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                <RiBankCardLine size={16} className="shrink-0" aria-hidden />
+                Billing
               </h2>
               <div className="space-y-2">
                 <button
@@ -179,7 +205,7 @@ export default function SettingsPage() {
                       : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
                   }`}
                 >
-                  <span className="text-lg mr-2">💳</span>
+                  <RiBankCardLine size={18} className="shrink-0 mr-2 inline" aria-hidden />
                   Invoices & Usage
                 </button>
                 <button
@@ -190,7 +216,7 @@ export default function SettingsPage() {
                       : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
                   }`}
                 >
-                  <span className="text-lg mr-2">📦</span>
+                  <RiBox3Line size={18} className="shrink-0 mr-2 inline" aria-hidden />
                   Plans & Pricing
                 </button>
               </div>
@@ -198,8 +224,9 @@ export default function SettingsPage() {
 
             {/* About */}
             <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-4">
-              <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">
-                ℹ️ Information
+              <h2 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                <RiInformationLine size={16} className="shrink-0" aria-hidden />
+                Information
               </h2>
               <div className="space-y-2">
                 <button
@@ -210,7 +237,7 @@ export default function SettingsPage() {
                       : 'bg-[#0F0F0F] border border-transparent text-gray-400 hover:bg-[#151515] hover:text-gray-300'
                   }`}
                 >
-                  <span className="text-lg mr-2">ℹ️</span>
+                  <RiInformationLine size={18} className="shrink-0 mr-2 inline" aria-hidden />
                   About
                 </button>
               </div>
@@ -276,13 +303,22 @@ export default function SettingsPage() {
                     </h3>
                     <div className="space-y-3">
                       <Button variant="secondary" className="w-full">
-                        🔒 Change Password
+                        <span className="flex items-center justify-center gap-2">
+                          <RiLockLine size={18} className="shrink-0" aria-hidden />
+                          Change Password
+                        </span>
                       </Button>
                       <Button variant="secondary" className="w-full">
-                        🔐 Enable Two-Factor Authentication
+                        <span className="flex items-center justify-center gap-2">
+                          <RiShieldKeyholeLine size={18} className="shrink-0" aria-hidden />
+                          Enable Two-Factor Authentication
+                        </span>
                       </Button>
                       <Button variant="secondary" className="w-full">
-                        📱 Manage Connected Devices
+                        <span className="flex items-center justify-center gap-2">
+                          <RiSmartphoneLine size={18} className="shrink-0" aria-hidden />
+                          Manage Connected Devices
+                        </span>
                       </Button>
                     </div>
                   </div>
@@ -315,7 +351,10 @@ export default function SettingsPage() {
                   </div>
 
                   <Button variant="primary" className="w-full">
-                    💾 Save Changes
+                    <span className="flex items-center justify-center gap-2">
+                      <RiSaveLine size={18} className="shrink-0" aria-hidden />
+                      Save Changes
+                    </span>
                   </Button>
                 </div>
               )}
@@ -383,8 +422,9 @@ export default function SettingsPage() {
                   </div>
 
                   <div className="pt-4 border-t border-gray-700">
-                    <p className="text-sm text-yellow-400">
-                      ⚠️ Note: Changes will apply to new sessions
+                    <p className="text-sm text-yellow-400 flex items-center gap-2">
+                      <RiAlertLine size={18} className="shrink-0" aria-hidden />
+                      Note: Changes will apply to new sessions
                     </p>
                   </div>
                 </div>
@@ -465,14 +505,20 @@ export default function SettingsPage() {
                           variant="secondary"
                           className="text-xs"
                         >
-                          🔊 Test Click
+                          <span className="flex items-center gap-1.5">
+                            <RiVolumeUpLine size={16} className="shrink-0" aria-hidden />
+                            Test Click
+                          </span>
                         </Button>
                         <Button
                           onClick={playSuccess}
                           variant="secondary"
                           className="text-xs"
                         >
-                          ✨ Test Success
+                          <span className="flex items-center gap-1.5">
+                            <RiSparklingLine size={16} className="shrink-0" aria-hidden />
+                            Test Success
+                          </span>
                         </Button>
                       </div>
                     </div>
@@ -532,7 +578,10 @@ export default function SettingsPage() {
                       variant="primary"
                       className="w-full"
                     >
-                      🆕 Start New Session
+                      <span className="flex items-center justify-center gap-2">
+                        <RiAddLine size={18} className="shrink-0" aria-hidden />
+                        Start New Session
+                      </span>
                     </Button>
                     
                     {!showConfirmClear ? (
@@ -541,7 +590,10 @@ export default function SettingsPage() {
                         variant="secondary"
                         className="w-full"
                       >
-                        🗑️ Clear Session Data
+                        <span className="flex items-center justify-center gap-2">
+                          <RiDeleteBinLine size={18} className="shrink-0" aria-hidden />
+                          Clear Session Data
+                        </span>
                       </Button>
                     ) : (
                       <div className="p-4 bg-red-900/20 border border-red-500/30 rounded-lg">
@@ -595,10 +647,16 @@ export default function SettingsPage() {
                     </div>
                     <div className="flex gap-2">
                       <Button variant="primary" className="flex-1">
-                        💳 Update Payment Method
+                        <span className="flex items-center justify-center gap-2">
+                          <RiBankCardLine size={18} className="shrink-0" aria-hidden />
+                          Update Payment Method
+                        </span>
                       </Button>
                       <Button variant="secondary" className="flex-1">
-                        📦 Change Plan
+                        <span className="flex items-center justify-center gap-2">
+                          <RiBox3Line size={18} className="shrink-0" aria-hidden />
+                          Change Plan
+                        </span>
                       </Button>
                     </div>
                   </div>
@@ -609,7 +667,7 @@ export default function SettingsPage() {
                       Payment Method
                     </h3>
                     <div className="flex items-center gap-4 p-3 bg-[#1A1A1A] rounded-lg">
-                      <div className="text-3xl">💳</div>
+                      <RiBankCardLine size={32} className="shrink-0 text-[#00FFB2]" aria-hidden />
                       <div className="flex-1">
                         <div className="text-sm text-white font-medium">Visa ending in 4242</div>
                         <div className="text-xs text-gray-400">Expires 12/2025</div>
@@ -691,19 +749,19 @@ export default function SettingsPage() {
                       </div>
                       <ul className="space-y-2 mb-6">
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> Up to 10 machines
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> Up to 10 machines
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> 2 energy assistants
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> 2 energy assistants
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> Basic analytics
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> Basic analytics
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> Email support
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> Email support
                         </li>
                         <li className="text-sm text-gray-500 flex items-center gap-2">
-                          <span className="text-gray-600">✗</span> AI assistant
+                          <RiCloseLine size={16} className="shrink-0 text-gray-600" aria-hidden /> AI assistant
                         </li>
                       </ul>
                       <Button variant="secondary" className="w-full">
@@ -723,19 +781,19 @@ export default function SettingsPage() {
                       </div>
                       <ul className="space-y-2 mb-6">
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> Up to 50 machines
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> Up to 50 machines
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> 5 energy assistants
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> 5 energy assistants
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> Advanced analytics
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> Advanced analytics
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> Priority support
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> Priority support
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> AI assistant
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> AI assistant
                         </li>
                       </ul>
                       <Button variant="primary" className="w-full" disabled>
@@ -752,19 +810,19 @@ export default function SettingsPage() {
                       </div>
                       <ul className="space-y-2 mb-6">
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> Unlimited machines
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> Unlimited machines
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> Unlimited agents
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> Unlimited agents
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> Custom analytics
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> Custom analytics
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> 24/7 support
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> 24/7 support
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> Advanced AI
+                          <RiCheckLine size={16} className="shrink-0 text-green-400" aria-hidden /> Advanced AI
                         </li>
                       </ul>
                       <Button variant="primary" className="w-full">
@@ -775,14 +833,18 @@ export default function SettingsPage() {
 
                   {/* Plan Comparison */}
                   <div className="p-4 bg-[#0F0F0F] rounded-lg border border-[#00FFB2]/10">
-                    <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wide">
-                      💡 Need Help Choosing?
+                    <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wide flex items-center gap-2">
+                      <RiLightbulbLine size={16} className="shrink-0" aria-hidden />
+                      Need Help Choosing?
                     </h3>
                     <p className="text-sm text-gray-300 mb-3">
                       Not sure which plan is right for you? Our team can help you find the perfect fit for your factory needs.
                     </p>
                     <Button variant="secondary" className="w-full">
-                      📞 Contact Sales
+                      <span className="flex items-center justify-center gap-2">
+                        <RiPhoneLine size={18} className="shrink-0" aria-hidden />
+                        Contact Sales
+                      </span>
                     </Button>
                   </div>
                 </div>

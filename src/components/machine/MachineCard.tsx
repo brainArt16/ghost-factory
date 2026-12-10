@@ -17,18 +17,13 @@ import { Machine } from '@/types/machine';
 import MachineGauge from './MachineGauge';
 import MachineStatusBadge from './MachineStatusBadge';
 import { useSound } from '@/lib/context/SoundContext';
+import { machineTypeIcons } from '@/components/ui/icons';
 
 interface MachineCardProps {
   machine: Machine;
   onClick: (id: string) => void;
   isSelected?: boolean;
 }
-
-const machineIcons: Record<string, string> = {
-  motor: '⚙️',
-  conveyor: '📦',
-  lamp: '💡',
-};
 
 // Status-based colors for glow effects
 const statusColors: Record<string, string> = {
@@ -62,6 +57,8 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
   }, [isSelected, playSuccess]);
   
   // Memoize computed values
+  const TypeIcon = machineTypeIcons[machine.type] ?? machineTypeIcons.string;
+
   const isLowHealth = useMemo(() => machine.metrics.health < 50, [machine.metrics.health]);
   const statusColor = useMemo(() => statusColors[machine.status] || '#00FFB2', [machine.status]);
   
@@ -161,14 +158,14 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 500, damping: 15 }}
         >
-          🎃 SELECTED
+          SELECTED
         </motion.div>
       )}
 
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <span className="text-2xl">{machineIcons[machine.type]}</span>
+          <TypeIcon size={24} className="shrink-0 text-[#00FFB2]" aria-hidden />
           <div>
             <h3 className="text-lg font-bold text-white">{machine.name}</h3>
             <p className="text-xs text-gray-400 capitalize">{machine.type}</p>

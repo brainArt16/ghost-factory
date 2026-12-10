@@ -2,9 +2,9 @@
  * Shared Remix Icon re-exports for Ghoslar UI
  */
 
-import type { ComponentType, SVGProps } from 'react';
+import type { RemixiconComponentType } from '@remixicon/react';
 
-export type RemixIcon = ComponentType<SVGProps<SVGSVGElement> & { size?: number | string }>;
+export type RemixIcon = RemixiconComponentType;
 
 export {
   RiSunLine,
@@ -20,6 +20,8 @@ export {
   RiAlertLine,
   RiAlarmWarningLine,
   RiArrowDownSLine,
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
   RiPlayFill,
   RiPauseFill,
   RiStopFill,

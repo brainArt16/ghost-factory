@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useRef, useEffect } from 'react';
 import Button from '@/components/ui/Button';
 import { useFactory } from '@/lib/context/FactoryContext';
+import { RiSunLine } from '@/components/ui/icons';
 
 interface Message {
   id: string;
@@ -22,7 +23,7 @@ export function GhostBrainConsole() {
     {
       id: '1',
       type: 'assistant',
-      content: '☀️ Energy Assistant online. Ask me about plant health, output, or fault recovery...',
+      content: 'Energy Assistant online. Ask me about plant health, output, or fault recovery...',
       timestamp: Date.now(),
     },
   ]);
@@ -47,39 +48,39 @@ export function GhostBrainConsole() {
 
     if (lowerInput.includes('health') || lowerInput.includes('status')) {
       if (avgHealth > 80) {
-        return `☀️ Plant health is strong at ${avgHealth.toFixed(1)}%. Output is stable across inverters.`;
+        return `Plant health is strong at ${avgHealth.toFixed(1)}%. Output is stable across inverters.`;
       }
       if (avgHealth > 50) {
-        return `⚠️ Plant health is ${avgHealth.toFixed(1)}%. ${fault.length} inverter(s) reporting faults.`;
+        return `Plant health is ${avgHealth.toFixed(1)}%. ${fault.length} inverter(s) reporting faults.`;
       }
-      return `🚨 Critical plant health at ${avgHealth.toFixed(1)}%. ${offline.length} inverter(s) offline.`;
+      return `Critical plant health at ${avgHealth.toFixed(1)}%. ${offline.length} inverter(s) offline.`;
     }
 
     if (lowerInput.includes('optimize') || lowerInput.includes('improve')) {
-      return '☀️ Recommendations: 1) Derate inverters below 30% health, 2) Balance PV capacity across strings, 3) Review recovery settings. Estimated yield gain: 12–18%.';
+      return 'Recommendations: 1) Derate inverters below 30% health, 2) Balance PV capacity across strings, 3) Review recovery settings. Estimated yield gain: 12–18%.';
     }
 
     if (lowerInput.includes('predict') || lowerInput.includes('future')) {
       const critical = inverters.filter(m => m.metrics.health < 40);
       if (critical.length > 0) {
-        return `⚠️ ${critical.length} inverter(s) may go offline within the next hour without recovery action.`;
+        return `${critical.length} inverter(s) may go offline within the next hour without recovery action.`;
       }
-      return '☀️ Forecast is stable. No imminent faults detected on the plant map.';
+      return 'Forecast is stable. No imminent faults detected on the plant map.';
     }
 
     if (lowerInput.includes('assistant') || lowerInput.includes('agent')) {
-      return `☀️ ${state.assistants.size} energy assistant(s) are monitoring your plant and coordinating recovery.`;
+      return `${state.assistants.size} energy assistant(s) are monitoring your plant and coordinating recovery.`;
     }
 
     if (lowerInput.includes('help') || lowerInput.includes('what can')) {
-      return '☀️ I can help with:\n• Plant health & inverter status\n• Output optimization\n• Fault predictions\n• Assistant activity\n• Live diagnostics\n\nAsk anything about your site.';
+      return 'I can help with:\n• Plant health & inverter status\n• Output optimization\n• Fault predictions\n• Assistant activity\n• Live diagnostics\n\nAsk anything about your site.';
     }
 
     const responses = [
-      `☀️ Tracking ${inverters.length} inverters across your plant.`,
-      `☀️ Average plant health is ${avgHealth.toFixed(0)}%.`,
-      `☀️ Monitoring is ${state.status === 'running' ? 'active' : 'paused'}. ${state.messages.length} assistant messages logged.`,
-      `☀️ ${state.inverters.size} inverters on the map — ${offline.length === 0 ? 'all reachable' : 'some need attention'}.`,
+      `Tracking ${inverters.length} inverters across your plant.`,
+      `Average plant health is ${avgHealth.toFixed(0)}%.`,
+      `Monitoring is ${state.status === 'running' ? 'active' : 'paused'}. ${state.messages.length} assistant messages logged.`,
+      `${state.inverters.size} inverters on the map — ${offline.length === 0 ? 'all reachable' : 'some need attention'}.`,
     ];
 
     return responses[Math.floor(Math.random() * responses.length)];
@@ -127,8 +128,9 @@ export function GhostBrainConsole() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, delay: 0.1 }}
     >
-      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-outfit)]">
-        ☀️ Energy Assistant Console
+      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-outfit)] flex items-center gap-2">
+        <RiSunLine size={22} className="shrink-0" aria-hidden />
+        Energy Assistant Console
       </h2>
 
       <div
@@ -185,7 +187,11 @@ export function GhostBrainConsole() {
           disabled={thinking}
         />
         <Button onClick={handleAsk} disabled={!input.trim() || thinking} className="px-6" variant="primary">
-          {thinking ? '☀️' : 'Ask'}
+          {thinking ? (
+            <RiSunLine size={18} className="shrink-0 animate-pulse" aria-hidden />
+          ) : (
+            'Ask'
+          )}
         </Button>
       </div>
 

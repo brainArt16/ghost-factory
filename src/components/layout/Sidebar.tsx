@@ -18,6 +18,8 @@ import {
   RiLineChartLine,
   RiSettings3Line,
   RiLogoutBoxRLine,
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
 } from '@/components/ui/icons';
 
 interface SidebarProps {
@@ -77,7 +79,11 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
           className="p-2 hover:bg-[#2A2A2C] rounded-md transition-colors text-[#a0a0a0] hover:text-[#00FFB2]"
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
-          {collapsed ? '→' : '←'}
+          {collapsed ? (
+            <RiArrowRightSLine size={18} aria-hidden />
+          ) : (
+            <RiArrowLeftSLine size={18} aria-hidden />
+          )}
         </button>
       </div>
 

@@ -6,6 +6,7 @@
 
 import { motion } from 'framer-motion';
 import type { Machine } from '@/types/machine';
+import { machineTypeIcons } from '@/components/ui/icons';
 
 interface MachineOrbProps {
   machine: Machine;
@@ -16,12 +17,6 @@ interface MachineOrbProps {
   onHover: (id: string) => void;
   onLeave: () => void;
 }
-
-const machineIcons: Record<string, string> = {
-  motor: '⚙️',
-  conveyor: '📦',
-  lamp: '💡',
-};
 
 export function MachineOrb({
   machine,
@@ -42,6 +37,7 @@ export function MachineOrb({
 
   const orbColor = getOrbColor();
   const loadIntensity = machine.metrics.power / 100;
+  const TypeIcon = machineTypeIcons[machine.type] ?? machineTypeIcons.string;
 
   return (
     <motion.div
@@ -104,31 +100,13 @@ export function MachineOrb({
 
         {/* Machine icon */}
         <div className="relative z-10 text-center">
-          <div className="text-3xl mb-1">{machineIcons[machine.type]}</div>
+          <div className="mb-1 flex justify-center">
+            <TypeIcon size={28} className="shrink-0 text-white" aria-hidden />
+          </div>
           <div className="text-xs text-white font-semibold">
             #{machine.id.slice(-4)}
           </div>
         </div>
-
-        {/* Ghostly smoke trail for high load */}
-        {machine.metrics.power > 70 && (
-          <motion.div
-            className="absolute top-0 left-1/2 w-1 h-full"
-            style={{
-              background: `linear-gradient(to top, ${orbColor}00, ${orbColor}40)`,
-              filter: 'blur(8px)',
-            }}
-            animate={{
-              opacity: [0.3, 0.6, 0.3],
-              scaleY: [0.8, 1.2, 0.8],
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 3,
-              ease: 'easeInOut',
-            }}
-          />
-        )}
 
         {/* Alert indicator */}
         {(machine.status === 'offline' || machine.status === 'fault') && (

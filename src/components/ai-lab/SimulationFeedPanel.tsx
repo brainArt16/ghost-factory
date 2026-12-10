@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
 import Button from '@/components/ui/Button';
+import { RiFlashlightLine, RiPlayFill, RiPauseFill, RiStopFill } from '@/components/ui/icons';
 import { useMemo } from 'react';
 
 export function SimulationFeedPanel() {
@@ -49,8 +50,9 @@ export function SimulationFeedPanel() {
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-outfit)]">
-        ⚡ Plant Telemetry
+      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-outfit)] flex items-center gap-2">
+        <RiFlashlightLine size={22} className="shrink-0" aria-hidden />
+        Plant Telemetry
       </h2>
 
       <div className="space-y-3 mb-6">
@@ -97,15 +99,33 @@ export function SimulationFeedPanel() {
       <div className="space-y-2">
         {!isRunning ? (
           <Button variant="primary" onClick={start} className="w-full">
-            ▶️ Start Monitoring
+            <span className="flex items-center justify-center gap-2">
+              <RiPlayFill size={18} className="shrink-0" aria-hidden />
+              Start Monitoring
+            </span>
           </Button>
         ) : (
           <>
             <Button variant="secondary" onClick={isPaused ? resume : pause} className="w-full">
-              {isPaused ? '▶️ Resume' : '⏸️ Pause'}
+              <span className="flex items-center justify-center gap-2">
+                {isPaused ? (
+                  <>
+                    <RiPlayFill size={18} className="shrink-0" aria-hidden />
+                    Resume
+                  </>
+                ) : (
+                  <>
+                    <RiPauseFill size={18} className="shrink-0" aria-hidden />
+                    Pause
+                  </>
+                )}
+              </span>
             </Button>
             <Button variant="danger" onClick={stop} className="w-full">
-              ⏹️ Stop Monitoring
+              <span className="flex items-center justify-center gap-2">
+                <RiStopFill size={18} className="shrink-0" aria-hidden />
+                Stop Monitoring
+              </span>
             </Button>
           </>
         )}

@@ -5,6 +5,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { RiBrainLine } from '@/components/ui/icons';
 
 interface AILinkIndicatorProps {
   isRunning: boolean;
@@ -39,9 +40,9 @@ export function AILinkIndicator({ isRunning }: AILinkIndicatorProps) {
             ease: 'easeInOut',
           },
         }}
-        className="text-2xl"
+        className="flex"
       >
-        🧠
+        <RiBrainLine size={24} className="shrink-0 text-[#5CE1E6]" aria-hidden />
       </motion.div>
 
       {/* Status Text */}

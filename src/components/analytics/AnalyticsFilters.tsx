@@ -7,6 +7,15 @@
 import { motion } from 'framer-motion';
 import type { Machine } from '@/types/machine';
 import type { TimeRange, MetricType } from '@/app/analytics/page';
+import {
+  RiDashboardLine,
+  RiCalendarLine,
+  RiSunLine,
+  RiPuzzleLine,
+  RiLightbulbLine,
+  RiFilePdfLine,
+  RiCameraLine,
+} from '@/components/ui/icons';
 
 interface AnalyticsFiltersProps {
   timeRange: TimeRange;
@@ -37,15 +46,19 @@ export function AnalyticsFilters({
       transition={{ duration: 0.5 }}
     >
       {/* Header */}
-      <h2 className="text-2xl font-bold text-[#00FFB2] mb-6 font-[family-name:var(--font-outfit)]">
-        📊 Analytics Filters
+      <h2 className="text-2xl font-bold text-[#00FFB2] mb-6 font-[family-name:var(--font-outfit)] flex items-center gap-2">
+        <RiDashboardLine size={26} className="shrink-0" aria-hidden />
+        Analytics Filters
       </h2>
 
       {/* Filters */}
       <div className="space-y-4 mb-6">
         {/* Date Range */}
         <div>
-          <label className="block text-sm text-gray-400 mb-2">📆 Date Range</label>
+          <label className="block text-sm text-gray-400 mb-2 flex items-center gap-2">
+            <RiCalendarLine size={16} className="shrink-0" aria-hidden />
+            Date Range
+          </label>
           <select
             value={timeRange}
             onChange={(e) => onTimeRangeChange(e.target.value as TimeRange)}
@@ -60,7 +73,10 @@ export function AnalyticsFilters({
 
         {/* Machine Selection */}
         <div>
-          <label className="block text-sm text-gray-400 mb-2">☀️ Inverter</label>
+          <label className="block text-sm text-gray-400 mb-2 flex items-center gap-2">
+            <RiSunLine size={16} className="shrink-0" aria-hidden />
+            Inverter
+          </label>
           <select
             value={selectedMachine}
             onChange={(e) => onMachineChange(e.target.value)}
@@ -77,7 +93,10 @@ export function AnalyticsFilters({
 
         {/* Metric Type */}
         <div>
-          <label className="block text-sm text-gray-400 mb-2">🧩 Metric Type</label>
+          <label className="block text-sm text-gray-400 mb-2 flex items-center gap-2">
+            <RiPuzzleLine size={16} className="shrink-0" aria-hidden />
+            Metric Type
+          </label>
           <select
             value={metricType}
             onChange={(e) => onMetricTypeChange(e.target.value as MetricType)}
@@ -95,7 +114,8 @@ export function AnalyticsFilters({
       {/* AI Recommendations */}
       <div className="mb-6 p-4 bg-gradient-to-br from-[#00FFB2]/10 to-[#5CE1E6]/10 rounded-lg border border-[#00FFB2]/20">
         <h3 className="text-sm font-semibold text-[#5CE1E6] mb-3 uppercase tracking-wide flex items-center gap-2">
-          💡 AI Recommendations
+          <RiLightbulbLine size={16} className="shrink-0" aria-hidden />
+          AI Recommendations
         </h3>
         <ul className="space-y-2">
           {recommendations.map((rec, index) => (
@@ -119,13 +139,19 @@ export function AnalyticsFilters({
           className="w-full bg-[#00FFB2]/20 hover:bg-[#00FFB2]/30 text-[#00FFB2] py-2 px-4 rounded-lg text-sm font-medium transition-all border border-[#00FFB2]/30"
           onClick={() => alert('Export PDF feature coming soon!')}
         >
-          📄 Export PDF
+          <span className="flex items-center justify-center gap-2">
+            <RiFilePdfLine size={16} className="shrink-0" aria-hidden />
+            Export PDF
+          </span>
         </button>
         <button
           className="w-full bg-[#5CE1E6]/20 hover:bg-[#5CE1E6]/30 text-[#5CE1E6] py-2 px-4 rounded-lg text-sm font-medium transition-all border border-[#5CE1E6]/30"
           onClick={() => alert('Share Snapshot feature coming soon!')}
         >
-          📸 Share Snapshot
+          <span className="flex items-center justify-center gap-2">
+            <RiCameraLine size={16} className="shrink-0" aria-hidden />
+            Share Snapshot
+          </span>
         </button>
       </div>
 

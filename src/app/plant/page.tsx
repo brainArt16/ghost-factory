@@ -10,6 +10,7 @@ import { MainLayout } from '@/components/layout/MainLayout';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
 import { FactoryControlPanel, MachineOrb, MachineModal, AILinkIndicator } from '@/components/simulation-room';
+import { RiSunLine } from '@/components/ui/icons';
 
 export default function PlantMapPage() {
   const { state, selectedMachineId, selectMachine } = useFactory();
@@ -65,8 +66,9 @@ export default function PlantMapPage() {
             animate={{ opacity: 1, y: 0 }}
             className="p-6 pb-4 border-b border-[#00FFB2]/10"
           >
-            <h1 className="text-2xl md:text-3xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-outfit)]">
-              ☀️ Plant Map
+            <h1 className="text-2xl md:text-3xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-outfit)] flex items-center gap-2">
+              <RiSunLine size={28} className="shrink-0" aria-hidden />
+              Plant Map
             </h1>
             <p className="text-sm text-gray-400">
               Live inverter grid • Click to inspect • Hover for details
@@ -81,7 +83,7 @@ export default function PlantMapPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-12"
                 >
-                  <div className="text-6xl mb-4">☀️</div>
+                  <RiSunLine size={64} className="mx-auto mb-4 text-[#00FFB2] opacity-80" aria-hidden />
                   <h3 className="text-xl font-semibold text-white mb-2">No Inverters Yet</h3>
                   <p className="text-gray-400 mb-4">Start monitoring to initialize your plant</p>
                   <p className="text-sm text-gray-500">Inverters will appear in this map view</p>

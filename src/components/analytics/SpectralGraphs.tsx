@@ -5,6 +5,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { RiRobot2Line, RiFlashlightLine } from '@/components/ui/icons';
 import {
   LineChart,
   Line,
@@ -112,8 +113,9 @@ export function SpectralGraphs({ data, metricType, isRunning }: SpectralGraphsPr
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <h3 className="text-sm font-semibold text-[#9b5de5] mb-4 font-[family-name:var(--font-outfit)]">
-            🤖 AI Confidence Timeline
+          <h3 className="text-sm font-semibold text-[#9b5de5] mb-4 font-[family-name:var(--font-outfit)] flex items-center gap-2">
+            <RiRobot2Line size={18} className="shrink-0" aria-hidden />
+            AI Confidence Timeline
           </h3>
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={data}>
@@ -154,8 +156,9 @@ export function SpectralGraphs({ data, metricType, isRunning }: SpectralGraphsPr
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <h3 className="text-sm font-semibold text-[#5CE1E6] mb-4 font-[family-name:var(--font-outfit)]">
-            ⚡ Efficiency Curve
+          <h3 className="text-sm font-semibold text-[#5CE1E6] mb-4 font-[family-name:var(--font-outfit)] flex items-center gap-2">
+            <RiFlashlightLine size={18} className="shrink-0" aria-hidden />
+            Efficiency Curve
           </h3>
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={data}>

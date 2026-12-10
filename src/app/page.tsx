@@ -7,7 +7,6 @@
 
 import { motion } from 'framer-motion';
 import { MainLayout } from '@/components/layout/MainLayout';
-import SpectralOverlay from '@/components/ui/SpectralOverlay';
 import { SimulationErrorBoundary } from '@/components/ui/SimulationErrorBoundary';
 import MachineList from '@/components/machine/MachineList';
 import MachineDetailsPanel from '@/components/machine/MachineDetailsPanel';
@@ -18,6 +17,12 @@ import { MetricsGraph } from '@/components/metrics/MetricsGraph';
 import { GhostlyWelcome } from '@/components/dashboard/GhostlyWelcome';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
+import {
+  RiSunLine,
+  RiFlashlightLine,
+  RiAlarmWarningLine,
+  RiHeartPulseLine,
+} from '@/components/ui/icons';
 
 export default function DashboardPage() {
   const { state, selectedMachineId, selectMachine } = useFactory();
@@ -39,18 +44,15 @@ export default function DashboardPage() {
   return (
     <MainLayout>
       <SimulationErrorBoundary>
-        {/* Spectral overlay for haunted atmosphere */}
         <div className="relative h-full bg-gradient-to-b from-[#111111] to-[#0B0B0C]">
-          <SpectralOverlay />
-          
-          {/* Main dashboard content */}
           <div className="relative z-10 h-full p-6 overflow-auto">
           {/* Header with simulation controls - Responsive */}
           <div className="mb-4 md:mb-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold text-white font-[family-name:var(--font-outfit)]">
-                  ☀️ Ghoslar Overview
+                <h1 className="text-2xl md:text-3xl font-bold text-white font-[family-name:var(--font-outfit)] flex items-center gap-2">
+                  <RiSunLine size={28} className="shrink-0 text-[#00FFB2]" aria-hidden />
+                  Ghoslar Overview
                 </h1>
                 <p className="text-sm md:text-base text-gray-400 mt-1">
                   Monitor live solar plant operations
@@ -71,7 +73,7 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">☀️</span>
+                  <RiSunLine size={18} className="shrink-0 text-[#00FFB2]" aria-hidden />
                   <span className="text-xs text-gray-400">Total Inverters</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-white">{machinesArray.length}</p>
@@ -85,7 +87,7 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">⚡</span>
+                  <RiFlashlightLine size={18} className="shrink-0 text-[#00FFB2]" aria-hidden />
                   <span className="text-xs text-gray-400">Online</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-[#00FFB2]">
@@ -101,7 +103,7 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">🚨</span>
+                  <RiAlarmWarningLine size={18} className="shrink-0 text-[#ff3366]" aria-hidden />
                   <span className="text-xs text-gray-400">Offline</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-[#ff3366]">
@@ -117,7 +119,7 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">💚</span>
+                  <RiHeartPulseLine size={18} className="shrink-0 text-[#00FFB2]" aria-hidden />
                   <span className="text-xs text-gray-400">Avg Health</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-white">
@@ -146,7 +148,7 @@ export default function DashboardPage() {
                   />
                 ) : (
                   <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-8 text-center">
-                    <div className="text-6xl mb-4">☀️</div>
+                    <RiSunLine size={64} className="mx-auto mb-4 text-[#00FFB2] opacity-80" aria-hidden />
                     <h3 className="text-xl font-semibold text-white mb-2">No Inverters Yet</h3>
                     <p className="text-gray-400 mb-4">
                       Start monitoring to initialize your plant inverters

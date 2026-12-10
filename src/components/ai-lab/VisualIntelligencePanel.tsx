@@ -7,6 +7,7 @@
 import { motion } from 'framer-motion';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useMemo, useState } from 'react';
+import { RiDashboardLine, RiBubbleChartLine, RiBrainLine } from '@/components/ui/icons';
 
 export function VisualIntelligencePanel() {
   const { state } = useFactory();
@@ -74,8 +75,9 @@ export function VisualIntelligencePanel() {
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5, delay: 0.2 }}
     >
-      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-outfit)]">
-        📊 Visual Intelligence
+      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-outfit)] flex items-center gap-2">
+        <RiDashboardLine size={22} className="shrink-0" aria-hidden />
+        Visual Intelligence
       </h2>
 
       {/* Plant intelligence visualizer */}
@@ -220,7 +222,7 @@ export function VisualIntelligencePanel() {
       {/* AI Insights Console */}
       <div className="p-4 bg-gradient-to-br from-[#00FFB2]/10 to-[#5CE1E6]/10 rounded-lg border border-[#00FFB2]/20">
         <div className="flex items-start gap-2 mb-2">
-          <span className="text-2xl">🔮</span>
+          <RiBubbleChartLine size={24} className="shrink-0 text-[#5CE1E6]" aria-hidden />
           <div className="flex-1">
             <p className="text-xs text-gray-400 mb-1">Energy Assistant Prediction</p>
             <motion.p
@@ -257,7 +259,10 @@ export function VisualIntelligencePanel() {
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ repeat: Infinity, duration: 2 }}
         >
-          🧠 Neural network active • Learning rate: 0.0025
+          <span className="inline-flex items-center justify-center gap-2">
+            <RiBrainLine size={14} className="shrink-0" aria-hidden />
+            Neural network active • Learning rate: 0.0025
+          </span>
         </motion.div>
       </div>
     </motion.div>

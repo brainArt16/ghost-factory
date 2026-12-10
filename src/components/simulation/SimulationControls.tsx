@@ -6,6 +6,7 @@
 
 import { useState, useEffect } from 'react';
 import Slider from '@/components/ui/Slider';
+import { RiAlertLine } from '@/components/ui/icons';
 import Dial from '@/components/ui/Dial';
 import type { MachineParameters, MachineMode } from '@/types/machine';
 
@@ -137,7 +138,7 @@ const SimulationControls: React.FC<SimulationControlsProps> = ({
             />
             {outputError && (
               <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
-                <span>⚠️</span>
+                <RiAlertLine size={14} className="shrink-0" aria-hidden />
                 {outputError}
               </p>
             )}
@@ -165,7 +166,7 @@ const SimulationControls: React.FC<SimulationControlsProps> = ({
             </div>
             {pvCapacityError && (
               <p className="text-xs text-red-500 flex items-center gap-1">
-                <span>⚠️</span>
+                <RiAlertLine size={14} className="shrink-0" aria-hidden />
                 {pvCapacityError}
               </p>
             )}
@@ -198,7 +199,7 @@ const SimulationControls: React.FC<SimulationControlsProps> = ({
           />
           {powerError && (
             <p className="text-xs text-red-500 flex items-center gap-1">
-              <span>⚠️</span>
+              <RiAlertLine size={14} className="shrink-0" aria-hidden />
               {powerError}
             </p>
           )}

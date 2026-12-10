@@ -13,7 +13,8 @@ import { useMemo, useState } from 'react';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
-import { AnalyticsFilters, SpectralGraphs, GhostVisionOverlay, DataSyncIndicator } from '@/components/analytics';
+import { AnalyticsFilters, SpectralGraphs, DataSyncIndicator } from '@/components/analytics';
+import { RiLineChartLine } from '@/components/ui/icons';
 
 export type TimeRange = 'today' | '24h' | 'week' | 'month';
 export type MetricType = 'power' | 'speed' | 'health' | 'temperature' | 'faults';
@@ -124,17 +125,15 @@ export default function AnalyticsPage() {
 
         {/* Main View - Graphs & Visualizations */}
         <div className="flex-1 relative flex flex-col items-center justify-center p-6 overflow-auto">
-          {/* Ghost Vision Overlay */}
-          <GhostVisionOverlay isActive={isRunning} />
-
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             className="mb-8 text-center z-10"
           >
-            <h1 className="text-3xl font-bold text-[#5CE1E6] mb-2 font-[family-name:var(--font-outfit)]">
-              📈 Plant Analytics
+            <h1 className="text-3xl font-bold text-[#5CE1E6] mb-2 font-[family-name:var(--font-outfit)] flex items-center justify-center gap-2">
+              <RiLineChartLine size={30} className="shrink-0" aria-hidden />
+              Plant Analytics
             </h1>
             <p className="text-sm text-gray-400">
               AI-powered insights • Real-time data streaming • Predictive analytics

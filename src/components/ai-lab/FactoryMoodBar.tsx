@@ -6,47 +6,69 @@
 
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import type { RemixIcon } from '@/components/ui/icons';
+import {
+  RiSparklingLine,
+  RiCheckboxBlankCircleFill,
+  RiAlertLine,
+  RiFireLine,
+  RiAlarmWarningLine,
+  RiMoonLine,
+  RiBarChart2Line,
+  RiBrainLine,
+  RiFlashlightLine,
+} from '@/components/ui/icons';
 
 interface FactoryMoodBarProps {
   mood: 'optimal' | 'stable' | 'unstable' | 'chaotic' | 'critical' | 'dormant';
   isRunning: boolean;
 }
 
-const moodConfig = {
+const moodConfig: Record<
+  FactoryMoodBarProps['mood'],
+  {
+    label: string;
+    color: string;
+    icon: RemixIcon;
+    iconClassName?: string;
+    description: string;
+  }
+> = {
   optimal: {
     label: 'Optimal',
     color: '#00FFB2',
-    icon: '✨',
+    icon: RiSparklingLine,
     description: 'All systems performing excellently',
   },
   stable: {
     label: 'Stable',
     color: '#5CE1E6',
-    icon: '🟢',
+    icon: RiCheckboxBlankCircleFill,
+    iconClassName: 'text-[#00FFB2]',
     description: 'Normal operations',
   },
   unstable: {
     label: 'Unstable',
     color: '#ffaa00',
-    icon: '⚠️',
+    icon: RiAlertLine,
     description: 'Some inverters need attention',
   },
   chaotic: {
     label: 'Chaotic',
     color: '#ff6b35',
-    icon: '🔥',
+    icon: RiFireLine,
     description: 'Multiple issues detected',
   },
   critical: {
     label: 'Critical',
     color: '#ff3366',
-    icon: '🚨',
+    icon: RiAlarmWarningLine,
     description: 'Immediate action required',
   },
   dormant: {
     label: 'Dormant',
     color: '#666666',
-    icon: '💤',
+    icon: RiMoonLine,
     description: 'Simulation not running',
   },
 };
@@ -68,6 +90,7 @@ export function FactoryMoodBar({ mood, isRunning }: FactoryMoodBarProps) {
   }, [isRunning]);
 
   const currentMood = moodConfig[mood];
+  const MoodIcon = currentMood.icon;
 
   return (
     <motion.div
@@ -95,7 +118,12 @@ export function FactoryMoodBar({ mood, isRunning }: FactoryMoodBarProps) {
             }}
             transition={{ repeat: Infinity, duration: 2 }}
           >
-            <span className="text-lg">{currentMood.icon}</span>
+            <MoodIcon
+              size={18}
+              className={`shrink-0 ${currentMood.iconClassName ?? ''}`}
+              style={currentMood.iconClassName ? undefined : { color: currentMood.color }}
+              aria-hidden
+            />
             <span
               className="font-semibold text-sm"
               style={{ color: currentMood.color }}
@@ -129,7 +157,7 @@ export function FactoryMoodBar({ mood, isRunning }: FactoryMoodBarProps) {
           {/* Data Points */}
           {isRunning && (
             <div className="flex items-center gap-2">
-              <span>📊</span>
+              <RiBarChart2Line size={14} className="shrink-0" aria-hidden />
               <span>Data Points: {dataPoints}</span>
             </div>
           )}
@@ -137,6 +165,7 @@ export function FactoryMoodBar({ mood, isRunning }: FactoryMoodBarProps) {
           {/* AI Status */}
           <div className="flex items-center gap-2">
             <motion.span
+              className="flex"
               animate={{ rotate: isRunning ? 360 : 0 }}
               transition={{
                 repeat: isRunning ? Infinity : 0,
@@ -144,13 +173,13 @@ export function FactoryMoodBar({ mood, isRunning }: FactoryMoodBarProps) {
                 ease: 'linear',
               }}
             >
-              🧠
+              <RiBrainLine size={14} className="shrink-0" aria-hidden />
             </motion.span>
             <span>AI: {isRunning ? 'Active' : 'Standby'}</span>
           </div>
 
           <div className="flex items-center gap-2">
-            <span>⚡</span>
+            <RiFlashlightLine size={14} className="shrink-0" aria-hidden />
             <span>Assistants: Online</span>
           </div>
         </div>
@@ -164,7 +193,10 @@ export function FactoryMoodBar({ mood, isRunning }: FactoryMoodBarProps) {
           className="mt-3 pt-3 border-t border-[#00FFB2]/10"
         >
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <span>⚡ System Recovery:</span>
+            <span className="flex items-center gap-1.5">
+              <RiFlashlightLine size={14} className="shrink-0" aria-hidden />
+              System Recovery:
+            </span>
             <div className="flex-1 h-1.5 bg-[#0a0a0a] rounded-full overflow-hidden">
               <motion.div
                 className="h-full bg-gradient-to-r from-[#ff3366] to-[#00FFB2]"

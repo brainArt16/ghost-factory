@@ -7,6 +7,7 @@
 import { motion } from 'framer-motion';
 import type { Machine, MetricHistory } from '@/types/machine';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { machineTypeIcons, RiRobot2Line } from '@/components/ui/icons';
 
 interface MachineModalProps {
   machine: Machine;
@@ -14,13 +15,8 @@ interface MachineModalProps {
   metricsHistory: MetricHistory[];
 }
 
-const machineIcons: Record<string, string> = {
-  string: '☀️',
-  hybrid: '🔋',
-  storage: '⚡',
-};
-
 export function MachineModal({ machine, onClose, metricsHistory }: MachineModalProps) {
+  const TypeIcon = machineTypeIcons[machine.type] ?? machineTypeIcons.string;
   // Format chart data
   const chartData = metricsHistory.slice(-12).map((point) => ({
     time: new Date(point.timestamp).toLocaleTimeString('en-US', {
@@ -51,7 +47,7 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
         {/* Header */}
         <div className="flex items-start justify-between mb-6">
           <div className="flex items-center gap-3">
-            <div className="text-4xl">{machineIcons[machine.type]}</div>
+            <TypeIcon size={40} className="shrink-0 text-[#00FFB2]" aria-hidden />
             <div>
               <h3 className="text-xl font-bold text-[#00FFB2] font-[family-name:var(--font-outfit)]">
                 {machine.name}
@@ -199,7 +195,7 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
         {/* AI Analysis */}
         <div className="p-4 bg-gradient-to-br from-[#00FFB2]/10 to-[#5CE1E6]/10 rounded-lg border border-[#00FFB2]/20">
           <div className="flex items-start gap-2">
-            <span className="text-xl">🤖</span>
+            <RiRobot2Line size={22} className="shrink-0 text-[#5CE1E6]" aria-hidden />
             <div>
               <p className="text-xs text-gray-400 mb-1">AI Analysis</p>
               <p className="text-sm text-gray-200">

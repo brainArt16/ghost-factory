@@ -13,17 +13,12 @@
 import { Machine } from '@/types/machine';
 import MachineStatusBadge from './MachineStatusBadge';
 import { motion } from 'framer-motion';
+import { machineTypeIcons } from '@/components/ui/icons';
 
 interface MachineDetailsPanelProps {
   machine: Machine | null;
   children?: React.ReactNode;
 }
-
-const machineIcons: Record<string, string> = {
-  motor: '⚙️',
-  conveyor: '📦',
-  lamp: '💡',
-};
 
 export default function MachineDetailsPanel({ machine, children }: MachineDetailsPanelProps) {
   if (!machine) {
@@ -36,6 +31,8 @@ export default function MachineDetailsPanel({ machine, children }: MachineDetail
     );
   }
 
+  const TypeIcon = machineTypeIcons[machine.type] ?? machineTypeIcons.string;
+
   return (
     <motion.div
       className="bg-[#2A2A2C] bg-opacity-80 border border-[#00FFB2]/20 rounded-2xl p-6 space-y-6"
@@ -47,7 +44,7 @@ export default function MachineDetailsPanel({ machine, children }: MachineDetail
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#00FFB2]/20 pb-4">
         <div className="flex items-center gap-3">
-          <span className="text-4xl">{machineIcons[machine.type]}</span>
+          <TypeIcon size={36} className="shrink-0 text-[#00FFB2]" aria-hidden />
           <div>
             <h2 className="text-2xl font-bold text-white">{machine.name}</h2>
             <p className="text-sm text-gray-400 capitalize">{machine.type} Machine</p>

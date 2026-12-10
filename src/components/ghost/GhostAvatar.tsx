@@ -6,6 +6,7 @@
 
 import React from 'react';
 import type { AssistantPersonality } from '@/types/ghost';
+import { RiSunLine } from '@/components/ui/icons';
 
 interface GhostAvatarProps {
   personality: AssistantPersonality;
@@ -20,10 +21,12 @@ export function GhostAvatar({ personality, size = 'md' }: GhostAvatarProps) {
   };
 
   const sizeClasses = {
-    sm: 'w-8 h-8 text-lg',
-    md: 'w-10 h-10 text-xl',
-    lg: 'w-12 h-12 text-2xl',
+    sm: 'w-8 h-8',
+    md: 'w-10 h-10',
+    lg: 'w-12 h-12',
   };
+
+  const iconSizes = { sm: 18, md: 22, lg: 26 } as const;
 
   return (
     <div
@@ -38,7 +41,7 @@ export function GhostAvatar({ personality, size = 'md' }: GhostAvatarProps) {
         flex-shrink-0
       `}
     >
-      ☀️
+      <RiSunLine size={iconSizes[size]} className="shrink-0" aria-hidden />
     </div>
   );
 }
