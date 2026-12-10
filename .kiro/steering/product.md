@@ -1,6 +1,6 @@
 # Product Overview
 
-Ghost Factory Simulator is a haunted virtual factory dashboard where AI ghost agents autonomously manage erratic simulated machines. The platform combines factory simulation with narrative storytelling in a supernatural industrial setting.
+Ghoslar Simulator is a haunted virtual factory dashboard where AI ghost agents autonomously manage erratic simulated machines. The platform combines factory simulation with narrative storytelling in a supernatural industrial setting.
 
 ## Core Concept
 

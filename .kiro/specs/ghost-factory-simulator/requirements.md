@@ -2,11 +2,11 @@
 
 ## Introduction
 
-Ghost Factory Simulator is a SaaS platform that provides a haunted virtual factory dashboard where AI ghost agents autonomously manage erratic simulated machines. The system consists of a dark-themed web interface built with Next.js and Tailwind CSS, and a simulation engine backend. Users manage a supernatural factory where machines behave unpredictably, ghost agents provide personality-driven assistance and interference, and the overall experience combines factory simulation with narrative storytelling. The factory setting is a haunted industrial facility where AI agents manifest as ghosts that repair, sabotage, and communicate with the user.
+Ghoslar Simulator is a SaaS platform that provides a haunted virtual factory dashboard where AI ghost agents autonomously manage erratic simulated machines. The system consists of a dark-themed web interface built with Next.js and Tailwind CSS, and a simulation engine backend. Users manage a supernatural factory where machines behave unpredictably, ghost agents provide personality-driven assistance and interference, and the overall experience combines factory simulation with narrative storytelling. The factory setting is a haunted industrial facility where AI agents manifest as ghosts that repair, sabotage, and communicate with the user.
 
 ## Glossary
 
-- **Ghost Factory Simulator**: The complete haunted factory simulation platform
+- **Ghoslar Simulator**: The complete haunted factory simulation platform
 - **Factory Control Dashboard**: The dark-themed web interface displaying factory status with spooky aesthetics
 - **Ghost Agent**: An autonomous AI entity with personality that manages machines and communicates with users
 - **Machine**: A simulated factory equipment unit (motor, conveyor, lamp, etc.) that exhibits erratic behavior

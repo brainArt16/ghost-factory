@@ -1,4 +1,4 @@
-# Ghost Factory Test Results
+# Ghoslar Test Results
 
 ## Test Run Summary
 

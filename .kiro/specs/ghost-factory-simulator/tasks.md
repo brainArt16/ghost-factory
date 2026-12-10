@@ -77,7 +77,7 @@
 - [x] 6. Build layout components
 - [x] 6.1 Create Navbar component
   - Write Navbar component with logo, system status indicator, and account menu
-  - Display "Ghost Factory" branding with ghost emoji
+  - Display "Ghoslar" branding with ghost emoji
   - Add alerts notification area
   - Style with dark theme and proper spacing
   - _Requirements: 7.1_

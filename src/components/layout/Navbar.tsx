@@ -9,6 +9,13 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useAuth } from '@/lib/context/AuthContext';
+import {
+  RiSunLine,
+  RiAlertLine,
+  RiArrowDownSLine,
+  RiSettings3Line,
+  RiLogoutBoxRLine,
+} from '@/components/ui/icons';
 
 export function Navbar() {
   const { state } = useFactory();
@@ -43,7 +50,7 @@ export function Navbar() {
     <nav className="h-16 bg-[#121212] border-b-2 border-[#00FFB2] flex items-center justify-between px-6">
       {/* Logo and Branding */}
       <div className="flex items-center gap-3">
-        <span className="text-3xl">☀️</span>
+        <RiSunLine size={28} className="shrink-0 text-[#00FFB2]" aria-hidden />
         <h1 className="text-xl font-bold text-white">Ghoslar</h1>
       </div>
 
@@ -67,8 +74,9 @@ export function Navbar() {
         {/* Alerts Notification Area */}
         {alertCount > 0 && (
           <div className="flex items-center gap-2 px-3 py-1.5 bg-[#ff3366]/10 border border-[#ff3366]/30 rounded-md">
-            <span className="text-[#ff3366] text-sm font-medium">
-              ⚠️ {alertCount} Alert{alertCount !== 1 ? 's' : ''}
+            <span className="text-[#ff3366] text-sm font-medium flex items-center gap-1.5">
+              <RiAlertLine size={16} className="shrink-0" />
+              {alertCount} Alert{alertCount !== 1 ? 's' : ''}
             </span>
           </div>
         )}
@@ -84,7 +92,7 @@ export function Navbar() {
                 {user.avatar}
               </div>
               <span className="text-sm text-white hidden sm:inline">{user.name}</span>
-              <span className="text-gray-400 text-xs">▼</span>
+              <RiArrowDownSLine size={14} className="shrink-0 text-gray-400" aria-hidden />
             </button>
 
             {/* Dropdown Menu */}
@@ -100,18 +108,20 @@ export function Navbar() {
                     router.push('/settings');
                     setShowUserMenu(false);
                   }}
-                  className="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-[#2A2A2C] transition-colors"
+                  className="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-[#2A2A2C] transition-colors flex items-center gap-2"
                 >
-                  ⚙️ Settings
+                  <RiSettings3Line size={16} className="shrink-0" />
+                  Settings
                 </button>
                 <button
                   onClick={() => {
                     setShowUserMenu(false);
                     logout();
                   }}
-                  className="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-[#2A2A2C] transition-colors"
+                  className="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-[#2A2A2C] transition-colors flex items-center gap-2"
                 >
-                  🚪 Logout
+                  <RiLogoutBoxRLine size={16} className="shrink-0" />
+                  Logout
                 </button>
               </div>
             )}

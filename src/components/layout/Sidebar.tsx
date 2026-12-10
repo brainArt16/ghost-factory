@@ -10,6 +10,15 @@ import Link from 'next/link';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useAuth } from '@/lib/context/AuthContext';
 import type { MachineStatus } from '@/types/machine';
+import type { RemixIcon } from '@/components/ui/icons';
+import {
+  RiDashboardLine,
+  RiMap2Line,
+  RiBrainLine,
+  RiLineChartLine,
+  RiSettings3Line,
+  RiLogoutBoxRLine,
+} from '@/components/ui/icons';
 
 interface SidebarProps {
   collapsed: boolean;
@@ -19,15 +28,15 @@ interface SidebarProps {
 interface NavItem {
   label: string;
   href: string;
-  icon: string;
+  icon: RemixIcon;
 }
 
 const navItems: NavItem[] = [
-  { label: 'Overview', href: '/', icon: '📊' },
-  { label: 'Plant Map', href: '/plant', icon: '🗺️' },
-  { label: 'Energy Assistant', href: '/assistant', icon: '🧠' },
-  { label: 'Analytics', href: '/analytics', icon: '📈' },
-  { label: 'Settings', href: '/settings', icon: '⚙️' },
+  { label: 'Overview', href: '/', icon: RiDashboardLine },
+  { label: 'Plant Map', href: '/plant', icon: RiMap2Line },
+  { label: 'Energy Assistant', href: '/assistant', icon: RiBrainLine },
+  { label: 'Analytics', href: '/analytics', icon: RiLineChartLine },
+  { label: 'Settings', href: '/settings', icon: RiSettings3Line },
 ];
 
 function getStatusColor(status: MachineStatus): string {
@@ -77,6 +86,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
         <ul className="space-y-1 px-2">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
+            const Icon = item.icon;
             return (
               <li key={item.href}>
                 <Link
@@ -89,7 +99,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
                   }`}
                   title={collapsed ? item.label : undefined}
                 >
-                  <span className="text-lg">{item.icon}</span>
+                  <Icon size={18} className="shrink-0" aria-hidden />
                   {!collapsed && (
                     <span className="text-sm font-medium">{item.label}</span>
                   )}
@@ -105,8 +115,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md transition-all text-[#a0a0a0] hover:bg-[#2A2A2C] hover:text-[#ff3366]"
               title={collapsed ? 'Logout' : undefined}
             >
-              <span className="text-lg">🚪</span>
-              
+              <RiLogoutBoxRLine size={18} className="shrink-0" aria-hidden />
               {!collapsed && (
                 <span className="text-sm font-medium">Logout</span>
               )}

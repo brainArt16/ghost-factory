@@ -2,7 +2,7 @@
 
 ## Overview
 
-Enhanced the Ghost Factory Dashboard with improved UI/UX and removed the distracting flickering effect on machine cards.
+Enhanced the Ghoslar Dashboard with improved UI/UX and removed the distracting flickering effect on machine cards.
 
 ## Changes Made
 

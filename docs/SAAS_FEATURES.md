@@ -1,8 +1,8 @@
-# SaaS Features - Ghost Factory
+# SaaS Features - Ghoslar
 
 ## Overview
 
-Ghost Factory now includes comprehensive SaaS features including account management, billing, subscription plans, and usage tracking for a complete software-as-a-service experience.
+Ghoslar now includes comprehensive SaaS features including account management, billing, subscription plans, and usage tracking for a complete software-as-a-service experience.
 
 ## New Settings Categories
 
@@ -102,7 +102,7 @@ interface User {
 1. **Factory Manager**
    - Email: manager@ghostfactory.com
    - Plan: Professional
-   - Company: Ghost Factory Inc.
+   - Company: Ghoslar Inc.
 
 2. **System Admin**
    - Email: admin@ghostfactory.com

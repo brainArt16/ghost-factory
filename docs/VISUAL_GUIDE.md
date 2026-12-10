@@ -1,4 +1,4 @@
-# Ghost Factory Simulator - Visual Style Guide
+# Ghoslar Simulator - Visual Style Guide
 
 ## 🎨 Color-Coded Component Map
 
@@ -91,7 +91,7 @@ Height: 64px (h-16)
 Padding: 24px (px-6)
 
 Elements:
-- Logo: 👻 + "Ghost Factory"
+- Logo: 👻 + "Ghoslar"
 - Status Indicator: Dot with glow (#00FFB2)
 - Alerts: Red badge (#ff3366)
 - Account: Card (#2A2A2C)

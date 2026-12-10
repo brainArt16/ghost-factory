@@ -1,5 +1,5 @@
 /**
- * Utility functions index for Ghost Factory Simulator
+ * Utility functions index for Ghoslar Simulator
  */
 
 export * from './metrics';

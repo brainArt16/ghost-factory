@@ -2,7 +2,7 @@
 
 ## Overview
 
-Ghost Factory Simulator is a client-side web application built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, and Framer Motion. The application simulates a haunted factory environment where AI ghost agents manage erratic machines. The architecture follows a component-based design with local state management, eliminating the need for a separate backend initially. The simulation engine runs entirely in the browser using JavaScript timers and state management.
+Ghoslar Simulator is a client-side web application built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, and Framer Motion. The application simulates a haunted factory environment where AI ghost agents manage erratic machines. The architecture follows a component-based design with local state management, eliminating the need for a separate backend initially. The simulation engine runs entirely in the browser using JavaScript timers and state management.
 
 ### Technology Stack
 

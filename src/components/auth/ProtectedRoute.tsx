@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/context/AuthContext';
 import { motion } from 'framer-motion';
+import { RiSunLine } from '@/components/ui/icons';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -41,9 +42,9 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
               rotate: { duration: 2, repeat: Infinity, ease: "linear" },
               scale: { duration: 1, repeat: Infinity, ease: "easeInOut" }
             }}
-            className="text-6xl mb-4"
+            className="mb-4 flex justify-center"
           >
-            ☀️
+            <RiSunLine size={64} className="text-[#00FFB2]" aria-hidden />
           </motion.div>
           <p className="text-gray-400 text-sm">Loading...</p>
         </motion.div>

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Ghost Factory includes a procedural sound system using Web Audio API. All sounds are generated in real-time—no audio files required.
+Ghoslar includes a procedural sound system using Web Audio API. All sounds are generated in real-time—no audio files required.
 
 ## SoundContext API
 

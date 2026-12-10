@@ -141,7 +141,7 @@
 
 ## Result
 
-The Ghost Factory Simulator now features a cohesive, ghostly color scheme with:
+The Ghoslar Simulator now features a cohesive, ghostly color scheme with:
 - **Neon green (#00FFB2)** as the primary accent
 - **Dark, layered backgrounds** for depth
 - **Soft glows** on interactive elements

@@ -1,10 +1,10 @@
-# Ghost Factory Orchestration
+# Ghoslar Orchestration
 
-AI agent collaboration system for the haunted industrial simulator. This steering file defines the multi-agent architecture that powers the Ghost Factory Simulator's autonomous behavior.
+AI agent collaboration system for the haunted industrial simulator. This steering file defines the multi-agent architecture that powers the Ghoslar Simulator's autonomous behavior.
 
 ## System Architecture
 
-The Ghost Factory uses a distributed agent system where specialized AI agents collaborate to manage factory operations, machine simulations, and ghost behaviors.
+The Ghoslar uses a distributed agent system where specialized AI agents collaborate to manage factory operations, machine simulations, and ghost behaviors.
 
 ## Agent Definitions
 
@@ -227,7 +227,7 @@ If agents disagree on an action:
 
 ## Development Guidelines
 
-When working with the Ghost Factory agent system:
+When working with the Ghoslar agent system:
 
 1. **Always route through Spectra** - Don't bypass the orchestrator
 2. **Respect agent boundaries** - Each agent has specific responsibilities

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Ghost Factory includes a simple authentication system for demo purposes. Users must log in to access the factory dashboard and other features. Authentication state is persisted to localStorage for convenience.
+Ghoslar includes a simple authentication system for demo purposes. Users must log in to access the factory dashboard and other features. Authentication state is persisted to localStorage for convenience.
 
 ## Login Page
 
@@ -175,7 +175,7 @@ Sounds respect the global sound settings (enabled/disabled, volume).
 
 ## Styling & Design
 
-The login page follows the Ghost Factory design system:
+The login page follows the Ghoslar design system:
 
 **Colors**:
 - Background: Gradient from `#111111` to `#0B0B0C`

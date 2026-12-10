@@ -5,6 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 dependencies:
+  '@remixicon/react':
+    specifier: ^4.9.0
+    version: 4.9.0(react@19.2.0)
   framer-motion:
     specifier: ^12.23.24
     version: 12.43.0(react-dom@19.2.0)(react@19.2.0)
@@ -697,6 +700,14 @@ packages:
       redux: 5.0.1
       redux-thunk: 3.1.0(redux@5.0.1)
       reselect: 5.2.0
+    dev: false
+
+  /@remixicon/react@4.9.0(react@19.2.0):
+    resolution: {integrity: sha512-5/jLDD4DtKxH2B4QVXTobvV1C2uL8ab9D5yAYNtFt+w80O0Ys1xFOrspqROL3fjrZi+7ElFUWE37hBfaAl6U+Q==}
+    peerDependencies:
+      react: '>=18.2.0'
+    dependencies:
+      react: 19.2.0
     dev: false
 
   /@rtsao/scc@1.1.0:

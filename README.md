@@ -1,4 +1,4 @@
-# Ghoslar
+# GhoGhoslar
 
 Solar plant monitoring portal for simulated inverters and energy assistants. GoodWe-inspired core portal: live power, generation, analytics, alerts, and settings — no real inverter APIs in v1.
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Settings page (`/settings`) provides a comprehensive configuration interface for customizing the Ghost Factory Simulator experience. Users can adjust simulation parameters, visual preferences, manage sessions, and view application information.
+The Settings page (`/settings`) provides a comprehensive configuration interface for customizing the Ghoslar Simulator experience. Users can adjust simulation parameters, visual preferences, manage sessions, and view application information.
 
 ## Page Structure
 
@@ -172,7 +172,7 @@ Uses Framer Motion for smooth transitions:
 
 ## Sound System
 
-The Ghost Factory includes a comprehensive sound system powered by the Web Audio API:
+The Ghoslar includes a comprehensive sound system powered by the Web Audio API:
 
 **Available Sound Effects**:
 - Machine start (rising tone)

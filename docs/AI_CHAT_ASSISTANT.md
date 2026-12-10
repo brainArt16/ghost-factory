@@ -353,7 +353,7 @@ if (lowerMessage.includes('your-keyword')) {
 
 ## Credits
 
-- Design: Ghost Factory Team
+- Design: Ghoslar Team
 - Icons: Emoji
 - Animations: Framer Motion
 - Sound: Web Audio API

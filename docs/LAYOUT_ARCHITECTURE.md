@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Ghost Factory Simulator uses a hierarchical layout system with the MainLayout component serving as the primary wrapper for all protected pages.
+The Ghoslar Simulator uses a hierarchical layout system with the MainLayout component serving as the primary wrapper for all protected pages.
 
 ## Component Hierarchy
 
@@ -87,7 +87,7 @@ The AI Chat Assistant is globally integrated into MainLayout, making it accessib
 **Location**: `src/components/layout/Navbar.tsx`
 **Height**: 64px (h-16)
 **Features**:
-- Ghost Factory branding
+- Ghoslar branding
 - System status indicator
 - Alert notifications
 - User account menu with logout

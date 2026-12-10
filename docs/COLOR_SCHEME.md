@@ -1,4 +1,4 @@
-# Ghost Factory Simulator - Color Scheme Reference
+# Ghoslar Simulator - Color Scheme Reference
 
 ## 🎨 Updated Color Palette
 

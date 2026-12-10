@@ -1,8 +1,8 @@
-# Ghost Factory Authentication System
+# Ghoslar Authentication System
 
 ## Overview
 
-The Ghost Factory Simulator includes a simple authentication system with login/logout functionality and protected routes.
+The Ghoslar Simulator includes a simple authentication system with login/logout functionality and protected routes.
 
 ## Features
 

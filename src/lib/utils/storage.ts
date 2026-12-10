@@ -398,7 +398,7 @@ export function clearStaleSessionData(): boolean {
 
 
 /**
- * Clear legacy Ghost Factory localStorage keys so haunted state does not leak
+ * Clear legacy Ghoslar localStorage keys so haunted state does not leak
  */
 export function clearLegacyGhostFactoryKeys(): void {
   try {

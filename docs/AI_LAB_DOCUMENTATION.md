@@ -2,7 +2,7 @@
 
 ## Overview
 
-The AI Lab is an advanced interface for interacting with the Ghost Factory's artificial intelligence system. It provides real-time visualization, predictive analytics, and direct communication with the "Ghost Brain" - the AI orchestrator managing the factory simulation.
+The AI Lab is an advanced interface for interacting with the Ghoslar's artificial intelligence system. It provides real-time visualization, predictive analytics, and direct communication with the "Ghost Brain" - the AI orchestrator managing the factory simulation.
 
 ## Page Structure
 
@@ -206,7 +206,7 @@ else → unstable
    - Values: Scale pulse on update
    - Progress bars: Smooth width transition
 
-## Integration with Ghost Factory
+## Integration with Ghoslar
 
 ### Context Usage
 
@@ -340,7 +340,7 @@ http://localhost:3000/ai-lab
 
 ## Credits
 
-Designed and implemented for the Ghost Factory Simulator project.
+Designed and implemented for the Ghoslar Simulator project.
 Built with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion.
 
 ---

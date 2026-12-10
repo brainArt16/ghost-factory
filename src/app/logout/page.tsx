@@ -7,6 +7,7 @@
 import { useEffect } from 'react';
 import { useAuth } from '@/lib/context/AuthContext';
 import { motion } from 'framer-motion';
+import { RiSunLine } from '@/components/ui/icons';
 
 export default function LogoutPage() {
   const { logout } = useAuth();
@@ -37,9 +38,9 @@ export default function LogoutPage() {
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="text-6xl mb-4"
+          className="mb-4 flex justify-center"
         >
-          ☀️
+          <RiSunLine size={64} className="text-[#00FFB2]" aria-hidden />
         </motion.div>
         <h1 className="text-2xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-outfit)]">
           Logging Out...

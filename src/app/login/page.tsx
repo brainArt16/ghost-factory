@@ -10,6 +10,7 @@ import { motion } from 'framer-motion';
 import Button from '@/components/ui/Button';
 import { useAuth } from '@/lib/context/AuthContext';
 import { useSound } from '@/lib/context/SoundContext';
+import { RiSunLine, RiAlertLine } from '@/components/ui/icons';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -74,9 +75,9 @@ export default function LoginPage() {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-            className="text-6xl mb-4"
+            className="mb-4 flex justify-center"
           >
-            ☀️
+            <RiSunLine size={64} className="text-[#00FFB2]" aria-hidden />
           </motion.div>
           <h1 className="text-3xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-outfit)]">
             Ghoslar
@@ -122,9 +123,10 @@ export default function LoginPage() {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-3 bg-red-900/20 border border-red-500/30 rounded-lg text-red-400 text-sm"
+                className="p-3 bg-red-900/20 border border-red-500/30 rounded-lg text-red-400 text-sm flex items-center gap-2"
               >
-                ⚠️ {error}
+                <RiAlertLine size={18} className="shrink-0" aria-hidden />
+                {error}
               </motion.div>
             )}
 

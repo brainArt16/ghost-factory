@@ -1,5 +1,5 @@
 /**
- * SoundContext - Audio management for Ghost Factory
+ * SoundContext - Audio management for Ghoslar
  * Provides sound effects for various events and actions
  */
 

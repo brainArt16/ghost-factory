@@ -2,7 +2,7 @@
 
 ## ✨ What Was Built
 
-The **Ghost Brain Control Room** - A complete AI interaction interface for the Ghost Factory Simulator featuring real-time visualization, predictive analytics, and intelligent chat capabilities.
+The **Ghost Brain Control Room** - A complete AI interaction interface for the Ghoslar Simulator featuring real-time visualization, predictive analytics, and intelligent chat capabilities.
 
 ## 📁 Files Created
 
@@ -90,7 +90,7 @@ The **Ghost Brain Control Room** - A complete AI interaction interface for the G
 
 ### Context Integration
 ```typescript
-// Uses existing Ghost Factory contexts
+// Uses existing Ghoslar contexts
 useFactory() - Access machine state, ghost agents, messages
 useSimulation() - Control simulation (start/stop/pause)
 ```
