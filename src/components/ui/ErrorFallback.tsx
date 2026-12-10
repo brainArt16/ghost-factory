@@ -11,12 +11,12 @@ export function ErrorFallback({ error, onReset }: ErrorFallbackProps) {
   return (
     <div className="flex items-center justify-center min-h-[400px] p-8">
       <div className="max-w-md w-full bg-surface border border-red-500/30 rounded-lg p-6 text-center">
-        <div className="text-6xl mb-4">👻</div>
+        <div className="text-6xl mb-4">☀️</div>
         <h2 className="text-2xl font-bold text-danger mb-2">
-          Simulation Haunted!
+          Plant Simulation Error
         </h2>
         <p className="text-textSecondary mb-4">
-          The ghost factory encountered a supernatural disturbance.
+          Ghoslar encountered an issue while updating plant telemetry.
         </p>
         {error && (
           <div className="bg-background/50 rounded p-3 mb-4 text-left">

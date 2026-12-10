@@ -1,110 +1,81 @@
 /**
- * FactoryContext - Global state management for factory machines and ghost agents
- * Requirements: 7.3, 7.5, 11.1, 3.5
+ * PlantContext - Global state for plant inverters and energy assistants
  */
 
 'use client';
 
 import React, { createContext, useContext, useReducer, useCallback, useEffect } from 'react';
 import type { SimulationState } from '@/types/simulation';
-import type { MachineType, MachineParameters } from '@/types/machine';
+import type { InverterType, InverterParameters } from '@/types/machine';
 import { saveSimulationState, updateSessionMetadata } from '@/lib/utils/storage';
 
-interface FactoryContextValue {
+interface PlantContextValue {
   state: SimulationState;
+  selectedInverterId: string | null;
+  selectInverter: (id: string | null) => void;
+  addInverter: (type: InverterType) => void;
+  removeInverter: (id: string) => void;
+  updateInverterParameters: (id: string, params: Partial<InverterParameters>) => void;
+  updateSimulationState: (state: SimulationState) => void;
+  /** @deprecated aliases */
   selectedMachineId: string | null;
   selectMachine: (id: string | null) => void;
-  addMachine: (type: MachineType) => void;
+  addMachine: (type: InverterType) => void;
   removeMachine: (id: string) => void;
-  updateMachineParameters: (id: string, params: Partial<MachineParameters>) => void;
-  updateSimulationState: (state: SimulationState) => void;
+  updateMachineParameters: (id: string, params: Partial<InverterParameters>) => void;
 }
 
-type FactoryAction =
-  | { type: 'SELECT_MACHINE'; payload: string | null }
-  | { type: 'ADD_MACHINE'; payload: MachineType }
-  | { type: 'REMOVE_MACHINE'; payload: string }
-  | { type: 'UPDATE_MACHINE_PARAMETERS'; payload: { id: string; params: Partial<MachineParameters> } }
+type PlantAction =
+  | { type: 'SELECT_INVERTER'; payload: string | null }
   | { type: 'UPDATE_SIMULATION_STATE'; payload: SimulationState };
 
-interface FactoryState {
+interface PlantState {
   simulationState: SimulationState;
-  selectedMachineId: string | null;
+  selectedInverterId: string | null;
 }
 
-const FactoryContext = createContext<FactoryContextValue | undefined>(undefined);
+const PlantContext = createContext<PlantContextValue | undefined>(undefined);
 
-/**
- * Initial factory state
- */
-const initialState: FactoryState = {
+const initialState: PlantState = {
   simulationState: {
     sessionId: '',
     status: 'stopped',
-    machines: new Map(),
-    ghostAgents: new Map(),
+    inverters: new Map(),
+    assistants: new Map(),
     messages: [],
     metricsHistory: new Map(),
     startTime: null,
     elapsedTime: 0,
   },
-  selectedMachineId: null,
+  selectedInverterId: null,
 };
 
-/**
- * Factory reducer to handle state updates
- */
-function factoryReducer(state: FactoryState, action: FactoryAction): FactoryState {
+function plantReducer(state: PlantState, action: PlantAction): PlantState {
   switch (action.type) {
-    case 'SELECT_MACHINE':
-      return {
-        ...state,
-        selectedMachineId: action.payload,
-      };
-
+    case 'SELECT_INVERTER':
+      return { ...state, selectedInverterId: action.payload };
     case 'UPDATE_SIMULATION_STATE':
-      return {
-        ...state,
-        simulationState: action.payload,
-      };
-
-    case 'ADD_MACHINE':
-    case 'REMOVE_MACHINE':
-    case 'UPDATE_MACHINE_PARAMETERS':
-      // These actions are handled by SimulationEngine
-      // State will be updated via UPDATE_SIMULATION_STATE
-      return state;
-
+      return { ...state, simulationState: action.payload };
     default:
       return state;
   }
 }
 
-/**
- * FactoryProvider component
- */
-export function FactoryProvider({ children }: { children: React.ReactNode }) {
-  const [state, dispatch] = useReducer(factoryReducer, initialState);
+export function PlantProvider({ children }: { children: React.ReactNode }) {
+  const [state, dispatch] = useReducer(plantReducer, initialState);
 
-  const selectMachine = useCallback((id: string | null) => {
-    dispatch({ type: 'SELECT_MACHINE', payload: id });
+  const selectInverter = useCallback((id: string | null) => {
+    dispatch({ type: 'SELECT_INVERTER', payload: id });
   }, []);
 
-  const addMachine = useCallback((type: MachineType) => {
-    dispatch({ type: 'ADD_MACHINE', payload: type });
+  const addInverter = useCallback((_type: InverterType) => {
+    // Handled by SimulationEngine via SimulationContext
   }, []);
 
-  const removeMachine = useCallback((id: string) => {
-    dispatch({ type: 'REMOVE_MACHINE', payload: id });
-  }, []);
+  const removeInverter = useCallback((_id: string) => {}, []);
 
-  const updateMachineParameters = useCallback(
-    (id: string, params: Partial<MachineParameters>) => {
-      dispatch({
-        type: 'UPDATE_MACHINE_PARAMETERS',
-        payload: { id, params },
-      });
-    },
+  const updateInverterParameters = useCallback(
+    (_id: string, _params: Partial<InverterParameters>) => {},
     []
   );
 
@@ -112,13 +83,10 @@ export function FactoryProvider({ children }: { children: React.ReactNode }) {
     dispatch({ type: 'UPDATE_SIMULATION_STATE', payload: newState });
   }, []);
 
-  // Save state to LocalStorage whenever simulation state changes
   useEffect(() => {
-    // Only save if we have a valid session ID (simulation has been initialized)
     if (state.simulationState.sessionId) {
       const saved = saveSimulationState(state.simulationState);
       if (saved) {
-        // Also update session metadata
         updateSessionMetadata(state.simulationState);
       } else {
         console.warn('Failed to persist simulation state to LocalStorage');
@@ -126,30 +94,36 @@ export function FactoryProvider({ children }: { children: React.ReactNode }) {
     }
   }, [state.simulationState]);
 
-  const value: FactoryContextValue = {
+  const value: PlantContextValue = {
     state: state.simulationState,
-    selectedMachineId: state.selectedMachineId,
-    selectMachine,
-    addMachine,
-    removeMachine,
-    updateMachineParameters,
+    selectedInverterId: state.selectedInverterId,
+    selectInverter,
+    addInverter,
+    removeInverter,
+    updateInverterParameters,
     updateSimulationState,
+    selectedMachineId: state.selectedInverterId,
+    selectMachine: selectInverter,
+    addMachine: addInverter,
+    removeMachine: removeInverter,
+    updateMachineParameters: updateInverterParameters,
   };
 
-  return (
-    <FactoryContext.Provider value={value}>
-      {children}
-    </FactoryContext.Provider>
-  );
+  return <PlantContext.Provider value={value}>{children}</PlantContext.Provider>;
 }
 
-/**
- * Hook to use FactoryContext
- */
-export function useFactory(): FactoryContextValue {
-  const context = useContext(FactoryContext);
+/** @deprecated Use PlantProvider */
+export const FactoryProvider = PlantProvider;
+
+export function usePlant(): PlantContextValue {
+  const context = useContext(PlantContext);
   if (context === undefined) {
-    throw new Error('useFactory must be used within a FactoryProvider');
+    throw new Error('usePlant must be used within a PlantProvider');
   }
   return context;
+}
+
+/** @deprecated Use usePlant */
+export function useFactory(): PlantContextValue {
+  return usePlant();
 }

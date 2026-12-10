@@ -1,12 +1,12 @@
 /**
- * Storage utility functions for Ghost Factory Simulator
+ * Storage utility functions for Ghoslar
  * Requirements: 3.5
  */
 
 import type { SimulationState } from '@/types';
 
-const STORAGE_KEY = 'ghost-factory-simulation-state';
-const STORAGE_VERSION = '1.0';
+const STORAGE_KEY = 'ghoslar-simulation-state';
+const STORAGE_VERSION = '2.0';
 
 /**
  * Serializable version of SimulationState (Maps converted to objects)
@@ -16,7 +16,7 @@ interface SerializableState {
   sessionId: string;
   status: string;
   machines: Record<string, any>;
-  ghostAgents: Record<string, any>;
+  assistants: Record<string, any>;
   messages: any[];
   metricsHistory: Record<string, any[]>;
   startTime: number | null;
@@ -54,8 +54,8 @@ function serializeState(state: SimulationState): SerializableState {
     version: STORAGE_VERSION,
     sessionId: state.sessionId,
     status: state.status,
-    machines: mapToObject(state.machines),
-    ghostAgents: mapToObject(state.ghostAgents),
+    machines: mapToObject(state.inverters),
+    assistants: mapToObject(state.assistants),
     messages: state.messages,
     metricsHistory: mapToObject(state.metricsHistory),
     startTime: state.startTime,
@@ -67,12 +67,19 @@ function serializeState(state: SimulationState): SerializableState {
 /**
  * Deserializes a SerializableState back to SimulationState
  */
-function deserializeState(serialized: SerializableState): SimulationState {
+function deserializeState(
+  serialized: SerializableState & {
+    inverters?: Record<string, unknown>;
+    ghostAgents?: Record<string, unknown>;
+  }
+): SimulationState {
+  const inverterRecord = serialized.machines ?? serialized.inverters ?? {};
+  const assistantRecord = serialized.assistants ?? serialized.ghostAgents ?? {};
   return {
     sessionId: serialized.sessionId,
-    status: serialized.status as any,
-    machines: objectToMap(serialized.machines),
-    ghostAgents: objectToMap(serialized.ghostAgents),
+    status: serialized.status as SimulationState['status'],
+    inverters: objectToMap(inverterRecord as Record<string, import('@/types/machine').Inverter>),
+    assistants: objectToMap(assistantRecord as Record<string, import('@/types/ghost').EnergyAssistant>),
     messages: serialized.messages,
     metricsHistory: objectToMap(serialized.metricsHistory),
     startTime: serialized.startTime,
@@ -253,7 +260,7 @@ export function importSimulationState(json: string): SimulationState | null {
  * Requirements: 3.1, 3.5
  */
 
-const SESSION_METADATA_KEY = 'ghost-factory-session-metadata';
+const SESSION_METADATA_KEY = 'ghoslar-session-metadata';
 
 export interface SessionMetadata {
   sessionId: string;
@@ -261,6 +268,7 @@ export interface SessionMetadata {
   lastSaved: number;
   elapsedTime: number;
   machineCount: number;
+  inverterCount: number;
   status: string;
 }
 
@@ -323,7 +331,8 @@ export function updateSessionMetadata(state: SimulationState): boolean {
     startTime: state.startTime || Date.now(),
     lastSaved: Date.now(),
     elapsedTime: state.elapsedTime,
-    machineCount: state.machines.size,
+    machineCount: state.inverters.size,
+    inverterCount: state.inverters.size,
     status: state.status,
   };
 
@@ -385,4 +394,24 @@ export function clearStaleSessionData(): boolean {
   }
 
   return false;
+}
+
+
+/**
+ * Clear legacy Ghost Factory localStorage keys so haunted state does not leak
+ */
+export function clearLegacyGhostFactoryKeys(): void {
+  try {
+    const legacy = [
+      'ghost-factory-simulation-state',
+      'ghost-factory-session-metadata',
+      'ghost-factory-settings',
+      'ghost-factory-user',
+    ];
+    for (const key of legacy) {
+      localStorage.removeItem(key);
+    }
+  } catch (error) {
+    console.error('Failed to clear legacy keys:', error);
+  }
 }

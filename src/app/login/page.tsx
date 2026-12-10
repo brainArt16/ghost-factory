@@ -1,5 +1,5 @@
 /**
- * Login Page - User authentication
+ * Login Page - Ghoslar portal authentication
  */
 
 'use client';
@@ -20,7 +20,6 @@ export default function LoginPage() {
   const { playSuccess, playWarning } = useSound();
   const router = useRouter();
 
-  // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
       router.push('/');
@@ -34,7 +33,7 @@ export default function LoginPage() {
 
     try {
       const success = await login(email, password);
-      
+
       if (success) {
         playSuccess();
         router.push('/');
@@ -51,14 +50,14 @@ export default function LoginPage() {
   };
 
   const demoAccounts = [
-    { email: 'manager@ghostfactory.com', password: 'ghost123', role: 'Manager' },
-    { email: 'admin@ghostfactory.com', password: 'admin123', role: 'Admin' },
-    { email: 'operator@ghostfactory.com', password: 'operator123', role: 'Operator' },
+    { email: 'owner@ghoslar.com', password: 'solar123', role: 'Owner' },
+    { email: 'installer@ghoslar.com', password: 'admin123', role: 'Installer' },
+    { email: 'operator@ghoslar.com', password: 'operator123', role: 'Operator' },
   ];
 
-  const fillDemoAccount = (email: string, password: string) => {
-    setEmail(email);
-    setPassword(password);
+  const fillDemoAccount = (demoEmail: string, demoPassword: string) => {
+    setEmail(demoEmail);
+    setPassword(demoPassword);
     setError('');
   };
 
@@ -70,7 +69,6 @@ export default function LoginPage() {
         transition={{ duration: 0.5 }}
         className="w-full max-w-md"
       >
-        {/* Logo and Title */}
         <div className="text-center mb-8">
           <motion.div
             initial={{ scale: 0 }}
@@ -78,22 +76,20 @@ export default function LoginPage() {
             transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
             className="text-6xl mb-4"
           >
-            👻
+            ☀️
           </motion.div>
-          <h1 className="text-3xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-orbitron)]">
-            Ghost Factory
+          <h1 className="text-3xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-outfit)]">
+            Ghoslar
           </h1>
           <p className="text-gray-400 text-sm">
-            Haunted Industrial Simulation System
+            Solar plant monitoring portal
           </p>
         </div>
 
-        {/* Login Form */}
         <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-6 shadow-[0_0_30px_rgba(0,255,178,0.1)]">
           <h2 className="text-xl font-semibold text-white mb-6">Sign In</h2>
-          
+
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Email Input */}
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
                 Email Address
@@ -108,7 +104,6 @@ export default function LoginPage() {
               />
             </div>
 
-            {/* Password Input */}
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
                 Password
@@ -123,7 +118,6 @@ export default function LoginPage() {
               />
             </div>
 
-            {/* Error Message */}
             {error && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
@@ -134,7 +128,6 @@ export default function LoginPage() {
               </motion.div>
             )}
 
-            {/* Submit Button */}
             <Button
               type="submit"
               variant="primary"
@@ -145,7 +138,6 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          {/* Demo Accounts */}
           <div className="mt-6 pt-6 border-t border-gray-700">
             <p className="text-xs text-gray-500 mb-3 text-center">
               Demo Accounts (Click to fill)
@@ -172,10 +164,9 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Footer */}
         <div className="mt-6 text-center text-xs text-gray-600">
-          <p>Ghost Factory Simulator v1.0.0</p>
-          <p className="mt-1">Supernatural Industrial Management System</p>
+          <p>Ghoslar Solar Portal v1.0.0</p>
+          <p className="mt-1">Real-time energy intelligence for your plant</p>
         </div>
       </motion.div>
     </div>

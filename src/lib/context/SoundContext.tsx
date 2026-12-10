@@ -284,7 +284,7 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
 
   // Load settings from localStorage
   useEffect(() => {
-    const savedSettings = localStorage.getItem('ghost-factory-settings');
+    const savedSettings = localStorage.getItem('ghoslar-settings');
     if (savedSettings) {
       try {
         const settings = JSON.parse(savedSettings);
@@ -298,18 +298,18 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
 
   const setEnabled = useCallback((newEnabled: boolean) => {
     setEnabledState(newEnabled);
-    const savedSettings = localStorage.getItem('ghost-factory-settings');
+    const savedSettings = localStorage.getItem('ghoslar-settings');
     const settings = savedSettings ? JSON.parse(savedSettings) : {};
     settings.soundEnabled = newEnabled;
-    localStorage.setItem('ghost-factory-settings', JSON.stringify(settings));
+    localStorage.setItem('ghoslar-settings', JSON.stringify(settings));
   }, []);
 
   const setVolume = useCallback((newVolume: number) => {
     setVolumeState(newVolume);
-    const savedSettings = localStorage.getItem('ghost-factory-settings');
+    const savedSettings = localStorage.getItem('ghoslar-settings');
     const settings = savedSettings ? JSON.parse(savedSettings) : {};
     settings.soundVolume = newVolume;
-    localStorage.setItem('ghost-factory-settings', JSON.stringify(settings));
+    localStorage.setItem('ghoslar-settings', JSON.stringify(settings));
   }, []);
 
   const playMachineStart = useCallback(() => {

@@ -3,5 +3,5 @@
  */
 
 export { SimulationEngine } from './SimulationEngine';
-export { MachineSimulator } from './MachineSimulator';
-export { GhostAgentSimulator } from './GhostAgentSimulator';
+export { InverterSimulator, MachineSimulator, solarIrradianceFactor } from './MachineSimulator';
+export { EnergyAssistantSimulator, GhostAgentSimulator } from './GhostAgentSimulator';

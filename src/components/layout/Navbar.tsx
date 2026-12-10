@@ -35,16 +35,16 @@ export function Navbar() {
   }, [showUserMenu]);
   
   // Count alerts (machines with health < 30% or failed status)
-  const alertCount = Array.from(state.machines.values()).filter(
-    machine => machine.metrics.health < 30 || machine.status === 'failed'
+  const alertCount = Array.from(state.inverters.values()).filter(
+    machine => machine.metrics.health < 30 || machine.status === 'offline'
   ).length;
 
   return (
     <nav className="h-16 bg-[#121212] border-b-2 border-[#00FFB2] flex items-center justify-between px-6">
       {/* Logo and Branding */}
       <div className="flex items-center gap-3">
-        <span className="text-3xl">👻</span>
-        <h1 className="text-xl font-bold text-white">Ghost Factory</h1>
+        <span className="text-3xl">☀️</span>
+        <h1 className="text-xl font-bold text-white">Ghoslar</h1>
       </div>
 
       {/* System Status Indicator */}
@@ -80,7 +80,7 @@ export function Navbar() {
               onClick={() => setShowUserMenu(!showUserMenu)}
               className="flex items-center gap-2 px-3 py-1.5 bg-[#2A2A2C] rounded-md hover:bg-[#333333] transition-colors"
             >
-              <div className="w-8 h-8 rounded-full bg-[#8b5cf6] flex items-center justify-center text-white text-sm font-medium">
+              <div className="w-8 h-8 rounded-full bg-[#2dd4bf] flex items-center justify-center text-white text-sm font-medium">
                 {user.avatar}
               </div>
               <span className="text-sm text-white hidden sm:inline">{user.name}</span>

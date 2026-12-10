@@ -1,5 +1,5 @@
 /**
- * SimulationFeedPanel - Left panel showing live simulation metrics
+ * SimulationFeedPanel - Live plant metrics feed
  */
 
 'use client';
@@ -14,32 +14,31 @@ export function SimulationFeedPanel() {
   const { state } = useFactory();
   const { isRunning, isPaused, start, stop, pause, resume } = useSimulation();
 
-  // Calculate aggregate metrics
   const aggregateMetrics = useMemo(() => {
-    const machines = Array.from(state.machines.values());
+    const machines = Array.from(state.inverters.values());
     if (machines.length === 0) {
-      return { avgSpeed: 0, avgPower: 0, avgTemp: 0, avgHealth: 0, totalErrors: 0 };
+      return { avgOutput: 0, avgPower: 0, avgTemp: 0, avgHealth: 0, totalFaults: 0 };
     }
 
     const sum = machines.reduce(
       (acc, m) => ({
-        speed: acc.speed + m.metrics.speed,
+        output: acc.output + m.metrics.output,
         power: acc.power + m.metrics.power,
         temp: acc.temp + m.metrics.temperature,
         health: acc.health + m.metrics.health,
-        errors: acc.errors + m.metrics.errorCount,
+        faults: acc.faults + m.metrics.faultCount,
       }),
-      { speed: 0, power: 0, temp: 0, health: 0, errors: 0 }
+      { output: 0, power: 0, temp: 0, health: 0, faults: 0 }
     );
 
     return {
-      avgSpeed: Math.round(sum.speed / machines.length),
+      avgOutput: Math.round(sum.output / machines.length),
       avgPower: Math.round(sum.power / machines.length),
       avgTemp: Math.round(sum.temp / machines.length),
       avgHealth: Math.round(sum.health / machines.length),
-      totalErrors: sum.errors,
+      totalFaults: sum.faults,
     };
-  }, [state.machines]);
+  }, [state.inverters]);
 
   const mode = isRunning ? (isPaused ? 'Paused' : 'Auto') : 'Manual';
 
@@ -50,24 +49,13 @@ export function SimulationFeedPanel() {
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-orbitron)]">
-        ⚙️ Simulation Feed
+      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-outfit)]">
+        ⚡ Plant Telemetry
       </h2>
 
-      {/* Metrics Display */}
       <div className="space-y-3 mb-6">
-        <MetricRow
-          label="Avg Speed"
-          value={aggregateMetrics.avgSpeed}
-          unit="RPM"
-          color="#00FFB2"
-        />
-        <MetricRow
-          label="Avg Power"
-          value={aggregateMetrics.avgPower}
-          unit="kW"
-          color="#00FFB2"
-        />
+        <MetricRow label="Avg Output" value={aggregateMetrics.avgOutput} unit="%" color="#00FFB2" />
+        <MetricRow label="Avg Power" value={aggregateMetrics.avgPower} unit="kW" color="#00FFB2" />
         <MetricRow
           label="Avg Temp"
           value={aggregateMetrics.avgTemp}
@@ -87,61 +75,44 @@ export function SimulationFeedPanel() {
           }
         />
         <MetricRow
-          label="Total Errors"
-          value={aggregateMetrics.totalErrors}
+          label="Total Faults"
+          value={aggregateMetrics.totalFaults}
           unit=""
-          color={aggregateMetrics.totalErrors > 5 ? '#ff3366' : '#666666'}
+          color={aggregateMetrics.totalFaults > 5 ? '#ff3366' : '#666666'}
         />
       </div>
 
-      {/* Mode Indicator */}
       <div className="mb-4 p-3 bg-[#141414] rounded-lg border border-[#00FFB2]/10">
         <div className="flex items-center justify-between">
           <span className="text-sm text-gray-400">Mode:</span>
           <motion.span
             className="text-sm font-semibold"
-            animate={{
-              color: isRunning ? '#00FFB2' : '#666666',
-            }}
+            animate={{ color: isRunning ? '#00FFB2' : '#666666' }}
           >
             {mode}
           </motion.span>
         </div>
       </div>
 
-      {/* Control Buttons */}
       <div className="space-y-2">
         {!isRunning ? (
-          <Button
-            variant="primary"
-            onClick={start}
-            className="w-full"
-          >
-            ▶️ Start Simulation
+          <Button variant="primary" onClick={start} className="w-full">
+            ▶️ Start Monitoring
           </Button>
         ) : (
           <>
-            <Button
-              variant="secondary"
-              onClick={isPaused ? resume : pause}
-              className="w-full"
-            >
+            <Button variant="secondary" onClick={isPaused ? resume : pause} className="w-full">
               {isPaused ? '▶️ Resume' : '⏸️ Pause'}
             </Button>
-            <Button
-              variant="danger"
-              onClick={stop}
-              className="w-full"
-            >
-              ⏹️ Stop Simulation
+            <Button variant="danger" onClick={stop} className="w-full">
+              ⏹️ Stop Monitoring
             </Button>
           </>
         )}
       </div>
 
-      {/* Machine Count */}
       <div className="mt-4 text-center text-xs text-gray-500">
-        {state.machines.size} machine{state.machines.size !== 1 ? 's' : ''} active
+        {state.inverters.size} inverter{state.inverters.size !== 1 ? 's' : ''} online
       </div>
     </motion.div>
   );

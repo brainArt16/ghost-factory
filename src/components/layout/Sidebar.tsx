@@ -23,22 +23,22 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: 'Dashboard', href: '/', icon: '📊' },
-  { label: 'AI Lab', href: '/ai-lab', icon: '🧠' },
-  { label: 'Simulation Room', href: '/simulation-room', icon: '⚙️' },
+  { label: 'Overview', href: '/', icon: '📊' },
+  { label: 'Plant Map', href: '/plant', icon: '🗺️' },
+  { label: 'Energy Assistant', href: '/assistant', icon: '🧠' },
   { label: 'Analytics', href: '/analytics', icon: '📈' },
   { label: 'Settings', href: '/settings', icon: '⚙️' },
 ];
 
 function getStatusColor(status: MachineStatus): string {
   switch (status) {
-    case 'running':
+    case 'online':
       return 'bg-[#00FFB2]';
     case 'idle':
       return 'bg-[#666666]';
-    case 'error':
+    case 'fault':
       return 'bg-[#ffaa00]';
-    case 'failed':
+    case 'offline':
       return 'bg-[#ff3366]';
     default:
       return 'bg-[#666666]';
@@ -50,7 +50,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
   const { state, selectedMachineId, selectMachine } = useFactory();
   const { logout } = useAuth();
   
-  const machines = Array.from(state.machines.values());
+  const machines = Array.from(state.inverters.values());
 
   return (
     <aside
@@ -119,7 +119,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
           <div className="mt-6 px-2">
             <div className="px-3 py-2">
               <h3 className="text-xs font-semibold text-[#666666] uppercase tracking-wider">
-                Machines
+                Inverters
               </h3>
             </div>
             <ul className="space-y-1">
@@ -138,7 +138,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
                       className={`w-2 h-2 rounded-full ${getStatusColor(
                         machine.status
                       )} ${
-                        machine.status === 'running'
+                        machine.status === 'online'
                           ? 'shadow-[0_0_6px_rgba(0,255,178,0.6)]'
                           : ''
                       }`}

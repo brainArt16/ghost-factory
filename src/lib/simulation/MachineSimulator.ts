@@ -1,184 +1,161 @@
 /**
- * MachineSimulator - Simulates individual machine behavior and metric generation
- * Requirements: 4.1, 4.3, 6.1, 6.2, 6.3, 6.5
+ * InverterSimulator - Simulates inverter behavior and solar generation
  */
 
-import type { 
-  Machine, 
-  MachineMetrics, 
-  MachineParameters,
-  MachineStatus 
+import type {
+  Inverter,
+  InverterMetrics,
+  InverterParameters,
 } from '@/types/machine';
 
-export class MachineSimulator {
-  private machine: Machine;
+/** Day-curve irradiance factor (0–1), peaks near solar noon */
+export function solarIrradianceFactor(now: number = Date.now()): number {
+  const d = new Date(now);
+  const hour = d.getHours() + d.getMinutes() / 60;
+  if (hour < 5.5 || hour > 19) return 0.02 + Math.random() * 0.03;
+  const x = (hour - 5.5) / 13.5;
+  return Math.max(0.05, Math.sin(x * Math.PI));
+}
 
-  constructor(machine: Machine) {
-    this.machine = { ...machine };
+export class InverterSimulator {
+  private inverter: Inverter;
+
+  constructor(inverter: Inverter) {
+    this.inverter = { ...inverter, metrics: { ...inverter.metrics }, parameters: { ...inverter.parameters } };
   }
 
-  /**
-   * Update machine state for one simulation tick
-   * @param deltaTime Time elapsed since last update in milliseconds
-   * @returns Updated machine
-   */
-  update(deltaTime: number): Machine {
-    // Calculate new metrics
+  update(deltaTime: number): Inverter {
     this.updateMetrics(deltaTime);
-    
-    // Apply degradation
     this.simulateDegradation();
-    
-    // Check for failure conditions
-    this.checkFailureConditions();
-    
-    // Update timestamp
-    this.machine.updatedAt = Date.now();
-    
-    return { ...this.machine };
+    this.checkFaultConditions();
+    this.inverter.updatedAt = Date.now();
+    return { ...this.inverter, metrics: { ...this.inverter.metrics } };
   }
 
-  /**
-   * Apply machine parameters to adjust behavior
-   */
-  applyParameters(params: MachineParameters): void {
-    this.machine.parameters = { ...params };
+  applyParameters(params: InverterParameters): void {
+    this.inverter.parameters = { ...params };
   }
 
-  /**
-   * Apply damage to the machine
-   * @param amount Damage amount (0-100)
-   */
   applyDamage(amount: number): void {
-    this.machine.metrics.health = Math.max(0, this.machine.metrics.health - amount);
-    this.machine.metrics.errorCount += 1;
-    
-    // Update status based on health
-    if (this.machine.metrics.health === 0) {
-      this.machine.status = 'failed';
-    } else if (this.machine.metrics.health < 30) {
-      this.machine.status = 'error';
+    this.inverter.metrics.health = Math.max(0, this.inverter.metrics.health - amount);
+    this.inverter.metrics.faultCount += 1;
+
+    if (this.inverter.metrics.health === 0) {
+      this.inverter.status = 'offline';
+    } else if (this.inverter.metrics.health < 30) {
+      this.inverter.status = 'fault';
     }
   }
 
-  /**
-   * Apply repair to the machine
-   * @param amount Repair amount (0-100)
-   */
   applyRepair(amount: number): void {
-    this.machine.metrics.health = Math.min(100, this.machine.metrics.health + amount);
-    
-    // Update status based on health
-    if (this.machine.metrics.health > 30) {
-      this.machine.status = 'running';
+    this.inverter.metrics.health = Math.min(100, this.inverter.metrics.health + amount);
+    if (this.inverter.metrics.health > 30) {
+      this.inverter.status = 'online';
     }
   }
 
-  /**
-   * Get current machine state
-   */
-  getMachine(): Machine {
-    return { ...this.machine };
+  getMachine(): Inverter {
+    return this.getInverter();
   }
 
-  /**
-   * Update machine metrics based on parameters and random variations
-   */
+  getInverter(): Inverter {
+    return { ...this.inverter, metrics: { ...this.inverter.metrics } };
+  }
+
   private updateMetrics(deltaTime: number): void {
-    const { parameters, metrics, type } = this.machine;
-    
-    // Calculate time factor (normalized to seconds)
+    const { parameters, metrics, type, status } = this.inverter;
     const timeFactor = deltaTime / 1000;
+    const irradiance = solarIrradianceFactor();
 
-    // Update speed - move towards target with random variation
-    const speedDelta = (parameters.targetSpeed - metrics.speed) * 0.1 + (Math.random() - 0.5) * 5;
-    metrics.speed = this.clamp(metrics.speed + speedDelta * timeFactor, 0, 100);
+    if (status === 'offline') {
+      metrics.output = 0;
+      metrics.power = 0;
+      this.inverter.metrics = metrics;
+      return;
+    }
 
-    // Update power - influenced by speed and load
-    const powerTarget = parameters.targetPower + (metrics.speed / 100) * parameters.load * 0.05;
-    const powerDelta = (powerTarget - metrics.power) * 0.15 + (Math.random() - 0.5) * 2;
+    const capacityFactor =
+      type === 'storage' ? 0.55 + irradiance * 0.35 : irradiance;
+    const outputTarget = Math.min(
+      100,
+      parameters.targetOutput * capacityFactor + (Math.random() - 0.5) * 4
+    );
+    const outputDelta = (outputTarget - metrics.output) * 0.12 + (Math.random() - 0.5) * 3;
+    metrics.output = this.clamp(metrics.output + outputDelta * timeFactor, 0, 100);
+
+    const powerTarget =
+      (parameters.pvCapacity * (metrics.output / 100) * capacityFactor) ||
+      parameters.targetPower * (metrics.output / 100);
+    const powerDelta = (powerTarget - metrics.power) * 0.15 + (Math.random() - 0.5) * 0.4;
     metrics.power = Math.max(0, metrics.power + powerDelta * timeFactor);
 
-    // Update temperature - influenced by power and speed
-    const tempTarget = 20 + (metrics.power * 2) + (metrics.speed * 0.3);
-    const tempDelta = (tempTarget - metrics.temperature) * 0.1 + (Math.random() - 0.5) * 3;
-    metrics.temperature = Math.max(0, metrics.temperature + tempDelta * timeFactor);
+    const tempTarget = 25 + metrics.power * 1.2 + metrics.output * 0.15;
+    const tempDelta = (tempTarget - metrics.temperature) * 0.1 + (Math.random() - 0.5) * 1.5;
+    metrics.temperature = Math.max(15, metrics.temperature + tempDelta * timeFactor);
 
-    // Lamp-specific behavior
-    if (type === 'lamp') {
-      metrics.speed = 0; // Lamps don't have speed
-      metrics.temperature = 30 + metrics.power * 5 + (Math.random() - 0.5) * 5;
+    if (type === 'storage' && irradiance < 0.15) {
+      // Night discharge / standby
+      metrics.output = this.clamp(metrics.output * 0.4 + 8, 0, 40);
+      metrics.power = Math.max(0.2, metrics.power * 0.5);
     }
 
-    this.machine.metrics = metrics;
+    if (metrics.output < 5 && irradiance < 0.1) {
+      this.inverter.status = 'idle';
+    } else if (status === 'idle' && metrics.output >= 5) {
+      this.inverter.status = 'online';
+    }
+
+    this.inverter.metrics = metrics;
   }
 
-  /**
-   * Simulate machine degradation over time
-   * Requirements: 6.2 - Randomly decrease health by 5-20%
-   */
   private simulateDegradation(): void {
-    // Random chance of degradation (higher chance if health is already low)
-    const degradationChance = 0.3 + (1 - this.machine.metrics.health / 100) * 0.3;
-    
+    const degradationChance = 0.08 + (1 - this.inverter.metrics.health / 100) * 0.15;
+
     if (Math.random() < degradationChance) {
-      // Random degradation between 5-20%
-      const degradation = 5 + Math.random() * 15;
+      const degradation = 2 + Math.random() * 8;
       this.applyDamage(degradation);
     }
 
-    // Additional degradation from high temperature
-    if (this.machine.metrics.temperature > 80) {
-      const tempDamage = (this.machine.metrics.temperature - 80) * 0.1;
-      this.applyDamage(tempDamage);
+    if (this.inverter.metrics.temperature > 75) {
+      this.applyDamage((this.inverter.metrics.temperature - 75) * 0.08);
     }
 
-    // Additional degradation from high load
-    if (this.machine.parameters.load > 150) {
-      const loadDamage = (this.machine.parameters.load - 150) * 0.05;
-      this.applyDamage(loadDamage);
+    if (this.inverter.parameters.pvCapacity > 0 && this.inverter.metrics.power > this.inverter.parameters.pvCapacity * 1.05) {
+      this.applyDamage(1.5);
     }
   }
 
-  /**
-   * Check if machine has reached failure conditions
-   * Requirements: 6.5 - Health reaching 0%
-   */
-  private checkFailureConditions(): void {
-    const { metrics } = this.machine;
+  private checkFaultConditions(): void {
+    const { metrics } = this.inverter;
 
-    // Check health
     if (metrics.health <= 0) {
-      this.machine.status = 'failed';
+      this.inverter.status = 'offline';
       metrics.health = 0;
-      metrics.speed = 0;
+      metrics.output = 0;
       metrics.power = 0;
       return;
     }
 
-    // Check critical health
     if (metrics.health < 30) {
-      this.machine.status = 'error';
+      this.inverter.status = 'fault';
       return;
     }
 
-    // Check overheating
-    if (metrics.temperature > 100) {
-      this.machine.status = 'error';
+    if (metrics.temperature > 95) {
+      this.inverter.status = 'fault';
       this.applyDamage(2);
       return;
     }
 
-    // Normal operation
-    if (this.machine.status !== 'failed') {
-      this.machine.status = 'running';
+    if (this.inverter.status !== 'offline' && this.inverter.status !== 'idle') {
+      this.inverter.status = 'online';
     }
   }
 
-  /**
-   * Clamp a value between min and max
-   */
   private clamp(value: number, min: number, max: number): number {
     return Math.min(Math.max(value, min), max);
   }
 }
+
+/** @deprecated Use InverterSimulator */
+export class MachineSimulator extends InverterSimulator {}

@@ -43,7 +43,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
             }}
             className="text-6xl mb-4"
           >
-            👻
+            ☀️
           </motion.div>
           <p className="text-gray-400 text-sm">Loading...</p>
         </motion.div>

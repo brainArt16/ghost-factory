@@ -1,35 +1,47 @@
 /**
- * Ghost Agent type definitions for Ghost Factory Simulator
- * Requirements: 2.1, 5.1
+ * Energy Assistant type definitions for Ghoslar
  */
 
-export type GhostPersonality = 'helpful' | 'mischievous' | 'mysterious';
+export type AssistantPersonality = 'proactive' | 'conservative' | 'analytical';
 
-export type GhostMessageType = 'info' | 'warning' | 'repair' | 'interference';
+export type AssistantMessageType = 'info' | 'warning' | 'recovery' | 'alert';
 
-export type GhostActionType = 'repair' | 'sabotage' | 'monitor' | 'optimize';
+export type AssistantActionType = 'optimize' | 'alert' | 'derate' | 'monitor';
 
-export interface GhostAgent {
+export interface EnergyAssistant {
   id: string;
   name: string;
-  personality: GhostPersonality;
-  machineId: string;
+  personality: AssistantPersonality;
+  inverterId: string;
   active: boolean;
   lastAction: number;
 }
 
-export interface GhostMessage {
+export interface AssistantMessage {
   id: string;
-  ghostId: string;
-  ghostName: string;
+  assistantId: string;
+  assistantName: string;
   content: string;
   timestamp: number;
-  type: GhostMessageType;
+  type: AssistantMessageType;
 }
 
-export interface GhostAction {
-  type: GhostActionType;
-  machineId: string;
+export interface AssistantAction {
+  type: AssistantActionType;
+  inverterId: string;
   impact: number;
   reason: string;
 }
+
+/** @deprecated Use AssistantPersonality */
+export type GhostPersonality = AssistantPersonality;
+/** @deprecated Use AssistantMessageType */
+export type GhostMessageType = AssistantMessageType;
+/** @deprecated Use AssistantActionType */
+export type GhostActionType = AssistantActionType;
+/** @deprecated Use EnergyAssistant */
+export type GhostAgent = EnergyAssistant;
+/** @deprecated Use AssistantMessage */
+export type GhostMessage = AssistantMessage;
+/** @deprecated Use AssistantAction */
+export type GhostAction = AssistantAction;

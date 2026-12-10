@@ -28,7 +28,7 @@ export default function AnalyticsPage() {
 
   // Generate analytics data
   const analyticsData = useMemo(() => {
-    const machines = Array.from(state.machines.values());
+    const machines = Array.from(state.inverters.values());
     
     // Generate time series data
     const timePoints = 12;
@@ -40,10 +40,10 @@ export default function AnalyticsPage() {
         metricValue = machines.reduce((sum, m) => {
           switch (metricType) {
             case 'power': return sum + m.metrics.power;
-            case 'speed': return sum + m.metrics.speed;
+            case 'speed': return sum + m.metrics.output;
             case 'health': return sum + m.metrics.health;
             case 'temperature': return sum + m.metrics.temperature;
-            case 'faults': return sum + m.metrics.errorCount;
+            case 'faults': return sum + m.metrics.faultCount;
             default: return sum;
           }
         }, 0) / (machines.length || 1);
@@ -52,10 +52,10 @@ export default function AnalyticsPage() {
         if (machine) {
           switch (metricType) {
             case 'power': metricValue = machine.metrics.power; break;
-            case 'speed': metricValue = machine.metrics.speed; break;
+            case 'speed': metricValue = machine.metrics.output; break;
             case 'health': metricValue = machine.metrics.health; break;
             case 'temperature': metricValue = machine.metrics.temperature; break;
-            case 'faults': metricValue = machine.metrics.errorCount; break;
+            case 'faults': metricValue = machine.metrics.faultCount; break;
           }
         }
       }
@@ -72,11 +72,11 @@ export default function AnalyticsPage() {
     });
     
     return data;
-  }, [state.machines, selectedMachine, metricType]);
+  }, [state.inverters, selectedMachine, metricType]);
 
   // Generate AI recommendations
   const recommendations = useMemo(() => {
-    const machines = Array.from(state.machines.values());
+    const machines = Array.from(state.inverters.values());
     const recs: string[] = [];
     
     // Check for overloaded machines
@@ -105,7 +105,7 @@ export default function AnalyticsPage() {
     }
     
     return recs;
-  }, [state.machines]);
+  }, [state.inverters]);
 
   return (
     <MainLayout>
@@ -115,7 +115,7 @@ export default function AnalyticsPage() {
           timeRange={timeRange}
           selectedMachine={selectedMachine}
           metricType={metricType}
-          machines={Array.from(state.machines.values())}
+          machines={Array.from(state.inverters.values())}
           recommendations={recommendations}
           onTimeRangeChange={setTimeRange}
           onMachineChange={setSelectedMachine}
@@ -133,8 +133,8 @@ export default function AnalyticsPage() {
             animate={{ opacity: 1, y: 0 }}
             className="mb-8 text-center z-10"
           >
-            <h1 className="text-3xl font-bold text-[#5CE1E6] mb-2 font-[family-name:var(--font-orbitron)]">
-              👁️ Ghost Vision Analytics
+            <h1 className="text-3xl font-bold text-[#5CE1E6] mb-2 font-[family-name:var(--font-outfit)]">
+              📈 Plant Analytics
             </h1>
             <p className="text-sm text-gray-400">
               AI-powered insights • Real-time data streaming • Predictive analytics

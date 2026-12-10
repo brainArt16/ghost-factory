@@ -1,20 +1,20 @@
 /**
- * SimulationContext - Manages simulation engine lifecycle and state
- * Requirements: 3.1, 3.5, 12.1, 12.2
+ * SimulationContext - Plant simulation engine lifecycle
  */
 
 'use client';
 
 import React, { createContext, useContext, useRef, useCallback, useEffect } from 'react';
 import { SimulationEngine } from '@/lib/simulation/SimulationEngine';
-import type { FactoryConfig, SimulationState } from '@/types/simulation';
-import type { MachineType, MachineParameters } from '@/types/machine';
-import { useFactory } from './FactoryContext';
-import { 
-  loadSimulationState, 
-  clearAllSessionData, 
+import type { PlantConfig, SimulationState } from '@/types/simulation';
+import type { InverterType, InverterParameters } from '@/types/machine';
+import { usePlant } from './FactoryContext';
+import {
+  loadSimulationState,
+  clearAllSessionData,
   clearStaleSessionData,
-  loadSessionMetadata 
+  loadSessionMetadata,
+  clearLegacyGhostFactoryKeys,
 } from '@/lib/utils/storage';
 
 interface SimulationContextValue {
@@ -25,74 +25,54 @@ interface SimulationContextValue {
   stop: () => void;
   pause: () => void;
   resume: () => void;
-  addMachine: (type: MachineType) => void;
+  addInverter: (type: InverterType) => void;
+  removeInverter: (id: string) => void;
+  updateInverterParameters: (id: string, params: Partial<InverterParameters>) => void;
+  addMachine: (type: InverterType) => void;
   removeMachine: (id: string) => void;
-  updateMachineParameters: (id: string, params: Partial<MachineParameters>) => void;
+  updateMachineParameters: (id: string, params: Partial<InverterParameters>) => void;
   clearSession: () => void;
   newSession: () => void;
 }
 
 const SimulationContext = createContext<SimulationContextValue | undefined>(undefined);
 
-/**
- * Default factory configuration
- */
-const defaultConfig: FactoryConfig = {
-  initialMachines: 3,
-  machineTypes: ['motor', 'conveyor', 'lamp'],
-  failureRate: 0.3,
-  repairRate: 0.5,
+const defaultConfig: PlantConfig = {
+  initialInverters: 3,
+  inverterTypes: ['string', 'hybrid', 'storage'],
+  faultRate: 0.3,
+  recoveryRate: 0.5,
   updateInterval: 5000,
 };
 
-/**
- * SimulationProvider component
- */
 export function SimulationProvider({ children }: { children: React.ReactNode }) {
-  const { state, updateSimulationState } = useFactory();
+  const { state, updateSimulationState } = usePlant();
   const engineRef = useRef<SimulationEngine | null>(null);
 
-  // Initialize simulation engine
   useEffect(() => {
     if (!engineRef.current) {
-      // Clear stale session data (older than 24 hours)
+      clearLegacyGhostFactoryKeys();
       clearStaleSessionData();
 
-      // Try to load saved state
       const savedState = loadSimulationState();
       const sessionMetadata = loadSessionMetadata();
-      
+
       if (savedState && sessionMetadata) {
-        // Restore from saved state
-        console.log('Restoring simulation from saved state:', savedState.sessionId);
-        console.log('Session metadata:', sessionMetadata);
-        
-        engineRef.current = new SimulationEngine(
-          defaultConfig,
-          (newState: SimulationState) => {
-            updateSimulationState(newState);
-          }
-        );
-        
-        // Restore the saved state into the engine
+        console.log('Restoring plant session:', savedState.sessionId);
+        engineRef.current = new SimulationEngine(defaultConfig, (newState: SimulationState) => {
+          updateSimulationState(newState);
+        });
         engineRef.current.restoreState(savedState);
         updateSimulationState(savedState);
       } else {
-        // Create new simulation
-        console.log('Creating new simulation session');
-        engineRef.current = new SimulationEngine(
-          defaultConfig,
-          (newState: SimulationState) => {
-            updateSimulationState(newState);
-          }
-        );
-
-        // Update initial state
+        console.log('Creating new plant session');
+        engineRef.current = new SimulationEngine(defaultConfig, (newState: SimulationState) => {
+          updateSimulationState(newState);
+        });
         updateSimulationState(engineRef.current.getState());
       }
     }
 
-    // Cleanup on unmount
     return () => {
       if (engineRef.current) {
         engineRef.current.stop();
@@ -101,76 +81,48 @@ export function SimulationProvider({ children }: { children: React.ReactNode }) 
   }, [updateSimulationState]);
 
   const start = useCallback(() => {
-    if (engineRef.current) {
-      engineRef.current.start();
-    }
+    engineRef.current?.start();
   }, []);
 
   const stop = useCallback(() => {
-    if (engineRef.current) {
-      engineRef.current.stop();
-    }
+    engineRef.current?.stop();
   }, []);
 
   const pause = useCallback(() => {
-    if (engineRef.current) {
-      engineRef.current.pause();
-    }
+    engineRef.current?.pause();
   }, []);
 
   const resume = useCallback(() => {
-    if (engineRef.current) {
-      engineRef.current.resume();
-    }
+    engineRef.current?.resume();
   }, []);
 
-  const addMachine = useCallback((type: MachineType) => {
-    if (engineRef.current) {
-      engineRef.current.addMachine(type);
-    }
+  const addInverter = useCallback((type: InverterType) => {
+    engineRef.current?.addInverter(type);
   }, []);
 
-  const removeMachine = useCallback((id: string) => {
-    if (engineRef.current) {
-      engineRef.current.removeMachine(id);
-    }
+  const removeInverter = useCallback((id: string) => {
+    engineRef.current?.removeInverter(id);
   }, []);
 
-  const updateMachineParameters = useCallback(
-    (id: string, params: Partial<MachineParameters>) => {
-      if (engineRef.current) {
-        engineRef.current.updateMachineParameters(id, params);
-      }
+  const updateInverterParameters = useCallback(
+    (id: string, params: Partial<InverterParameters>) => {
+      engineRef.current?.updateInverterParameters(id, params);
     },
     []
   );
 
   const clearSession = useCallback(() => {
-    if (engineRef.current) {
-      engineRef.current.stop();
-    }
+    engineRef.current?.stop();
     clearAllSessionData();
     console.log('Session data cleared');
   }, []);
 
   const newSession = useCallback(() => {
-    // Stop current simulation
-    if (engineRef.current) {
-      engineRef.current.stop();
-    }
-
-    // Clear old session data
+    engineRef.current?.stop();
     clearAllSessionData();
-
-    // Create new engine
-    engineRef.current = new SimulationEngine(
-      defaultConfig,
-      (newState: SimulationState) => {
-        updateSimulationState(newState);
-      }
-    );
-
-    // Update with new state
+    engineRef.current = new SimulationEngine(defaultConfig, (newState: SimulationState) => {
+      updateSimulationState(newState);
+    });
     updateSimulationState(engineRef.current.getState());
     console.log('New session created:', engineRef.current.getState().sessionId);
   }, [updateSimulationState]);
@@ -183,23 +135,21 @@ export function SimulationProvider({ children }: { children: React.ReactNode }) 
     stop,
     pause,
     resume,
-    addMachine,
-    removeMachine,
-    updateMachineParameters,
+    addInverter,
+    removeInverter,
+    updateInverterParameters,
+    addMachine: addInverter,
+    removeMachine: removeInverter,
+    updateMachineParameters: updateInverterParameters,
     clearSession,
     newSession,
   };
 
   return (
-    <SimulationContext.Provider value={value}>
-      {children}
-    </SimulationContext.Provider>
+    <SimulationContext.Provider value={value}>{children}</SimulationContext.Provider>
   );
 }
 
-/**
- * Hook to use SimulationContext
- */
 export function useSimulation(): SimulationContextValue {
   const context = useContext(SimulationContext);
   if (context === undefined) {

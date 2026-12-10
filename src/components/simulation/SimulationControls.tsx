@@ -1,6 +1,5 @@
 /**
- * SimulationControls - Component for adjusting machine parameters
- * Requirements: 11.1, 11.2, 11.3, 11.4, 11.5
+ * SimulationControls - Component for adjusting inverter parameters
  */
 
 'use client';
@@ -23,39 +22,35 @@ const SimulationControls: React.FC<SimulationControlsProps> = ({
   onUpdate,
   className = '',
 }) => {
-  const [speed, setSpeed] = useState(initialParameters.targetSpeed);
+  const [output, setOutput] = useState(initialParameters.targetOutput);
   const [power, setPower] = useState(initialParameters.targetPower);
-  const [load, setLoad] = useState(initialParameters.load);
+  const [pvCapacity, setPvCapacity] = useState(initialParameters.pvCapacity);
   const [mode, setMode] = useState<MachineMode>(initialParameters.mode);
-  
-  // Validation error states
-  const [speedError, setSpeedError] = useState<string>('');
-  const [powerError, setPowerError] = useState<string>('');
-  const [loadError, setLoadError] = useState<string>('');
 
-  // Update local state when initialParameters change
+  const [outputError, setOutputError] = useState<string>('');
+  const [powerError, setPowerError] = useState<string>('');
+  const [pvCapacityError, setPvCapacityError] = useState<string>('');
+
   useEffect(() => {
-    setSpeed(initialParameters.targetSpeed);
+    setOutput(initialParameters.targetOutput);
     setPower(initialParameters.targetPower);
-    setLoad(initialParameters.load);
+    setPvCapacity(initialParameters.pvCapacity);
     setMode(initialParameters.mode);
-    // Clear errors when parameters reset
-    setSpeedError('');
+    setOutputError('');
     setPowerError('');
-    setLoadError('');
+    setPvCapacityError('');
   }, [initialParameters, machineId]);
 
-  // Validation functions
-  const validateSpeed = (value: number): boolean => {
+  const validateOutput = (value: number): boolean => {
     if (isNaN(value)) {
-      setSpeedError('Speed must be a valid number');
+      setOutputError('Output must be a valid number');
       return false;
     }
     if (value < 0 || value > 100) {
-      setSpeedError('Speed must be between 0 and 100');
+      setOutputError('Output must be between 0 and 100');
       return false;
     }
-    setSpeedError('');
+    setOutputError('');
     return true;
   };
 
@@ -72,27 +67,27 @@ const SimulationControls: React.FC<SimulationControlsProps> = ({
     return true;
   };
 
-  const validateLoad = (value: number): boolean => {
+  const validatePvCapacity = (value: number): boolean => {
     if (isNaN(value)) {
-      setLoadError('Load must be a valid number');
+      setPvCapacityError('PV capacity must be a valid number');
       return false;
     }
     if (value < 0) {
-      setLoadError('Load must be a positive number');
+      setPvCapacityError('PV capacity must be a positive number');
       return false;
     }
     if (value > 1000) {
-      setLoadError('Load cannot exceed 1000 kg');
+      setPvCapacityError('PV capacity cannot exceed 1000 kWp');
       return false;
     }
-    setLoadError('');
+    setPvCapacityError('');
     return true;
   };
 
-  const handleSpeedChange = (value: number) => {
-    setSpeed(value);
-    if (validateSpeed(value)) {
-      onUpdate({ targetSpeed: value });
+  const handleOutputChange = (value: number) => {
+    setOutput(value);
+    if (validateOutput(value)) {
+      onUpdate({ targetOutput: value });
     }
   };
 
@@ -103,19 +98,18 @@ const SimulationControls: React.FC<SimulationControlsProps> = ({
     }
   };
 
-  const handleLoadChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePvCapacityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = parseFloat(e.target.value);
-    
-    // Allow empty input for user convenience
+
     if (e.target.value === '') {
-      setLoad(0);
-      setLoadError('');
+      setPvCapacity(0);
+      setPvCapacityError('');
       return;
     }
-    
-    setLoad(value);
-    if (validateLoad(value)) {
-      onUpdate({ load: value });
+
+    setPvCapacity(value);
+    if (validatePvCapacity(value)) {
+      onUpdate({ pvCapacity: value });
     }
   };
 
@@ -127,60 +121,56 @@ const SimulationControls: React.FC<SimulationControlsProps> = ({
 
   return (
     <div className={`bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg p-6 ${className}`}>
-      <h3 className="text-lg font-semibold text-white mb-6">Simulation Controls</h3>
-      
+      <h3 className="text-lg font-semibold text-white mb-6">Plant Controls</h3>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* Left column: Slider and inputs */}
         <div className="space-y-6">
-          {/* Speed Slider */}
           <div>
             <Slider
-              label="Speed"
-              value={speed}
-              onChange={handleSpeedChange}
+              label="Output"
+              value={output}
+              onChange={handleOutputChange}
               min={0}
               max={100}
               step={1}
               unit="%"
             />
-            {speedError && (
+            {outputError && (
               <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
                 <span>⚠️</span>
-                {speedError}
+                {outputError}
               </p>
             )}
           </div>
 
-          {/* Load Input */}
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-white">Load</label>
+            <label className="text-sm font-medium text-white">PV Capacity</label>
             <div className="relative">
               <input
                 type="number"
-                value={load}
-                onChange={handleLoadChange}
+                value={pvCapacity}
+                onChange={handlePvCapacityChange}
                 min={0}
                 max={1000}
-                step={10}
+                step={1}
                 className={`w-full px-4 py-2 bg-[#2a2a2a] border rounded-lg text-white font-mono focus:outline-none transition-colors ${
-                  loadError 
-                    ? 'border-red-500 focus:border-red-500' 
+                  pvCapacityError
+                    ? 'border-red-500 focus:border-red-500'
                     : 'border-[#3a3a3a] focus:border-[#00ff88]'
                 }`}
               />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-[#666666]">
-                kg
+                kWp
               </span>
             </div>
-            {loadError && (
+            {pvCapacityError && (
               <p className="text-xs text-red-500 flex items-center gap-1">
                 <span>⚠️</span>
-                {loadError}
+                {pvCapacityError}
               </p>
             )}
           </div>
 
-          {/* Mode Dropdown */}
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium text-white">Mode</label>
             <select
@@ -190,12 +180,11 @@ const SimulationControls: React.FC<SimulationControlsProps> = ({
             >
               <option value="Auto">Auto</option>
               <option value="Manual">Manual</option>
-              <option value="AI Assist">AI Assist</option>
+              <option value="Assist">Assist</option>
             </select>
           </div>
         </div>
 
-        {/* Right column: Power Dial */}
         <div className="flex flex-col items-center justify-center gap-2">
           <Dial
             label="Power"

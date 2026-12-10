@@ -59,8 +59,8 @@ export default function MachineDetailsPanel({ machine, children }: MachineDetail
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <MetricDisplay
-          label="Speed"
-          value={machine.metrics.speed}
+          label="Output"
+          value={machine.metrics.output}
           unit="%"
           color="#00FFB2"
         />
@@ -91,20 +91,20 @@ export default function MachineDetailsPanel({ machine, children }: MachineDetail
         </h3>
         <div className="grid grid-cols-2 gap-3 text-sm">
           <div>
-            <span className="text-gray-400">Error Count:</span>
-            <span className="ml-2 text-white font-mono">{machine.metrics.errorCount}</span>
+            <span className="text-gray-400">Faults:</span>
+            <span className="ml-2 text-white font-mono">{machine.metrics.faultCount}</span>
           </div>
           <div>
             <span className="text-gray-400">Mode:</span>
             <span className="ml-2 text-white">{machine.parameters.mode}</span>
           </div>
           <div>
-            <span className="text-gray-400">Target Speed:</span>
-            <span className="ml-2 text-white font-mono">{machine.parameters.targetSpeed}%</span>
+            <span className="text-gray-400">Target Output:</span>
+            <span className="ml-2 text-white font-mono">{machine.parameters.targetOutput}%</span>
           </div>
           <div>
-            <span className="text-gray-400">Load:</span>
-            <span className="ml-2 text-white font-mono">{machine.parameters.load} kg</span>
+            <span className="text-gray-400">PV Capacity:</span>
+            <span className="ml-2 text-white font-mono">{machine.parameters.pvCapacity} kWp</span>
           </div>
         </div>
       </div>

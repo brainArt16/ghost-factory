@@ -1,5 +1,5 @@
 /**
- * GhostBrainConsole - Center panel with AI chat terminal
+ * GhostBrainConsole — Energy Assistant chat terminal (legacy component name)
  */
 
 'use client';
@@ -11,7 +11,7 @@ import { useFactory } from '@/lib/context/FactoryContext';
 
 interface Message {
   id: string;
-  type: 'user' | 'ghost';
+  type: 'user' | 'assistant';
   content: string;
   timestamp: number;
 }
@@ -21,8 +21,8 @@ export function GhostBrainConsole() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      type: 'ghost',
-      content: '👻 Ghost Brain initialized. Ask me anything about your factory...',
+      type: 'assistant',
+      content: '☀️ Energy Assistant online. Ask me about plant health, output, or fault recovery...',
       timestamp: Date.now(),
     },
   ]);
@@ -30,61 +30,56 @@ export function GhostBrainConsole() {
   const [thinking, setThinking] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages]);
 
-  const generateGhostResponse = (userInput: string): string => {
-    const machines = Array.from(state.machines.values());
-    const avgHealth = machines.length > 0
-      ? machines.reduce((sum, m) => sum + m.metrics.health, 0) / machines.length
+  const generateAssistantResponse = (userInput: string): string => {
+    const inverters = Array.from(state.inverters.values());
+    const avgHealth = inverters.length > 0
+      ? inverters.reduce((sum, m) => sum + m.metrics.health, 0) / inverters.length
       : 0;
-    const failedMachines = machines.filter(m => m.status === 'failed');
-    const errorMachines = machines.filter(m => m.status === 'error');
-
+    const offline = inverters.filter(m => m.status === 'offline');
+    const fault = inverters.filter(m => m.status === 'fault');
     const lowerInput = userInput.toLowerCase();
 
-    // Context-aware responses
     if (lowerInput.includes('health') || lowerInput.includes('status')) {
       if (avgHealth > 80) {
-        return `👻 All systems are running smoothly! Average health is ${avgHealth.toFixed(1)}%. The spirits are pleased.`;
-      } else if (avgHealth > 50) {
-        return `👻 Factory health is moderate at ${avgHealth.toFixed(1)}%. ${errorMachines.length} machine(s) need attention.`;
-      } else {
-        return `👻 Warning! Factory health is critical at ${avgHealth.toFixed(1)}%. ${failedMachines.length} machine(s) have failed!`;
+        return `☀️ Plant health is strong at ${avgHealth.toFixed(1)}%. Output is stable across inverters.`;
       }
+      if (avgHealth > 50) {
+        return `⚠️ Plant health is ${avgHealth.toFixed(1)}%. ${fault.length} inverter(s) reporting faults.`;
+      }
+      return `🚨 Critical plant health at ${avgHealth.toFixed(1)}%. ${offline.length} inverter(s) offline.`;
     }
 
     if (lowerInput.includes('optimize') || lowerInput.includes('improve')) {
-      return `👻 Analyzing... I recommend: 1) Repair machines below 30% health, 2) Reduce load on overheating units, 3) Balance power distribution. The ethereal energies suggest efficiency gains of 15-20%.`;
+      return '☀️ Recommendations: 1) Derate inverters below 30% health, 2) Balance PV capacity across strings, 3) Review recovery settings. Estimated yield gain: 12–18%.';
     }
 
     if (lowerInput.includes('predict') || lowerInput.includes('future')) {
-      const criticalMachines = machines.filter(m => m.metrics.health < 40);
-      if (criticalMachines.length > 0) {
-        return `👻 The spirits foresee ${criticalMachines.length} machine(s) will fail within the next 60 seconds unless repaired. Act swiftly!`;
+      const critical = inverters.filter(m => m.metrics.health < 40);
+      if (critical.length > 0) {
+        return `⚠️ ${critical.length} inverter(s) may go offline within the next hour without recovery action.`;
       }
-      return `👻 The future looks stable. No imminent failures detected. The ghost realm is calm.`;
+      return '☀️ Forecast is stable. No imminent faults detected on the plant map.';
     }
 
-    if (lowerInput.includes('ghost') || lowerInput.includes('agent')) {
-      const ghostCount = state.ghostAgents.size;
-      return `👻 ${ghostCount} ghost agent(s) are currently haunting your factory. They're working autonomously to maintain balance between chaos and order.`;
+    if (lowerInput.includes('assistant') || lowerInput.includes('agent')) {
+      return `☀️ ${state.assistants.size} energy assistant(s) are monitoring your plant and coordinating recovery.`;
     }
 
     if (lowerInput.includes('help') || lowerInput.includes('what can')) {
-      return `👻 I can help you with:\n• Factory health analysis\n• Performance optimization\n• Failure predictions\n• Ghost agent insights\n• Real-time diagnostics\n\nJust ask me anything!`;
+      return '☀️ I can help with:\n• Plant health & inverter status\n• Output optimization\n• Fault predictions\n• Assistant activity\n• Live diagnostics\n\nAsk anything about your site.';
     }
 
-    // Default responses
     const responses = [
-      `👻 Interesting question... The spectral data suggests ${machines.length} machines are under my watch.`,
-      `👻 From the ghost realm, I see your factory operates at ${avgHealth.toFixed(0)}% efficiency. Not bad for mortals!`,
-      `👻 The ethereal energies are ${state.status === 'running' ? 'flowing' : 'dormant'}. ${state.messages.length} messages have been whispered today.`,
-      `👻 My ghostly sensors detect ${state.machines.size} active machines. All is ${failedMachines.length === 0 ? 'well' : 'concerning'} in the spirit world.`,
+      `☀️ Tracking ${inverters.length} inverters across your plant.`,
+      `☀️ Average plant health is ${avgHealth.toFixed(0)}%.`,
+      `☀️ Monitoring is ${state.status === 'running' ? 'active' : 'paused'}. ${state.messages.length} assistant messages logged.`,
+      `☀️ ${state.inverters.size} inverters on the map — ${offline.length === 0 ? 'all reachable' : 'some need attention'}.`,
     ];
 
     return responses[Math.floor(Math.random() * responses.length)];
@@ -100,20 +95,20 @@ export function GhostBrainConsole() {
       timestamp: Date.now(),
     };
 
-    setMessages(prev => [...prev, userMessage]);
+    setMessages((prev) => [...prev, userMessage]);
+    const question = input;
     setInput('');
     setThinking(true);
 
-    // Simulate AI thinking delay
     setTimeout(() => {
-      const ghostResponse: Message = {
+      const assistantResponse: Message = {
         id: (Date.now() + 1).toString(),
-        type: 'ghost',
-        content: generateGhostResponse(input),
+        type: 'assistant',
+        content: generateAssistantResponse(question),
         timestamp: Date.now(),
       };
 
-      setMessages(prev => [...prev, ghostResponse]);
+      setMessages((prev) => [...prev, assistantResponse]);
       setThinking(false);
     }, 1500 + Math.random() * 1000);
   };
@@ -127,16 +122,15 @@ export function GhostBrainConsole() {
 
   return (
     <motion.div
-      className="bg-[#2A2A2C] bg-opacity-80 p-4 md:p-6 rounded-2xl shadow-lg border border-[#9b5de5]/30 flex flex-col"
+      className="bg-[#2A2A2C] bg-opacity-80 p-4 md:p-6 rounded-2xl shadow-lg border border-[#2dd4bf]/30 flex flex-col"
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, delay: 0.1 }}
     >
-      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-orbitron)]">
-        👻 Ask the Ghost Brain
+      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-outfit)]">
+        ☀️ Energy Assistant Console
       </h2>
 
-      {/* Message Console */}
       <div
         ref={scrollRef}
         className="flex-1 overflow-y-auto space-y-3 bg-black/50 p-3 rounded-lg mb-4 min-h-[300px] max-h-[400px]"
@@ -153,12 +147,10 @@ export function GhostBrainConsole() {
               className={`p-3 rounded-lg ${
                 msg.type === 'user'
                   ? 'bg-[#00FFB2]/10 border border-[#00FFB2]/30 ml-8'
-                  : 'bg-[#9b5de5]/10 border border-[#9b5de5]/30 mr-8'
+                  : 'bg-[#2dd4bf]/10 border border-[#2dd4bf]/30 mr-8'
               }`}
             >
-              <p className="text-sm text-gray-300 whitespace-pre-wrap leading-relaxed">
-                {msg.content}
-              </p>
+              <p className="text-sm text-gray-300 whitespace-pre-wrap leading-relaxed">{msg.content}</p>
               <span className="text-xs text-gray-600 mt-1 block">
                 {new Date(msg.timestamp).toLocaleTimeString()}
               </span>
@@ -166,54 +158,39 @@ export function GhostBrainConsole() {
           ))}
         </AnimatePresence>
 
-        {/* Thinking Indicator */}
         {thinking && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="flex items-center gap-2 p-3 bg-[#9b5de5]/10 border border-[#9b5de5]/30 rounded-lg mr-8"
+            className="flex items-center gap-2 p-3 bg-[#2dd4bf]/10 border border-[#2dd4bf]/30 rounded-lg mr-8"
           >
             <motion.div
-              animate={{
-                scale: [1, 1.2, 1],
-                opacity: [0.5, 1, 0.5],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              className="w-3 h-3 rounded-full bg-[#9b5de5]"
+              animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-3 h-3 rounded-full bg-[#2dd4bf]"
             />
-            <span className="text-sm text-gray-400">Ghost is thinking...</span>
+            <span className="text-sm text-gray-400">Assistant is thinking...</span>
           </motion.div>
         )}
       </div>
 
-      {/* Input Area */}
       <div className="flex gap-2">
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyPress={handleKeyPress}
-          placeholder="Ask about factory health, predictions, optimization..."
+          placeholder="Ask about plant health, output, faults..."
           className="flex-1 px-4 py-2 bg-[#141414] border border-[#00FFB2]/20 rounded-lg text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[#00FFB2] transition-colors"
           disabled={thinking}
         />
-        <Button
-          onClick={handleAsk}
-          disabled={!input.trim() || thinking}
-          className="px-6"
-          variant="primary"
-        >
-          {thinking ? '👻' : 'Ask'}
+        <Button onClick={handleAsk} disabled={!input.trim() || thinking} className="px-6" variant="primary">
+          {thinking ? '☀️' : 'Ask'}
         </Button>
       </div>
 
-      {/* Quick Actions */}
       <div className="mt-3 flex flex-wrap gap-2">
-        {['Check health', 'Optimize', 'Predict failures'].map((action) => (
+        {['Check health', 'Optimize output', 'Predict faults'].map((action) => (
           <button
             key={action}
             onClick={() => setInput(action)}

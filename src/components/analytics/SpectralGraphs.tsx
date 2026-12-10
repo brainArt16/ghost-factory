@@ -31,7 +31,7 @@ interface SpectralGraphsProps {
 
 const metricConfig = {
   power: { label: 'Power', unit: 'kW', color: '#00FFB2' },
-  speed: { label: 'Speed', unit: 'RPM', color: '#5CE1E6' },
+  speed: { label: 'Output', unit: '%', color: '#5CE1E6' },
   health: { label: 'Health', unit: '%', color: '#00FFB2' },
   temperature: { label: 'Temperature', unit: '°C', color: '#ff6b35' },
   faults: { label: 'Faults', unit: '', color: '#ff3366' },
@@ -50,7 +50,7 @@ export function SpectralGraphs({ data, metricType, isRunning }: SpectralGraphsPr
         transition={{ duration: 0.5 }}
       >
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-[#00FFB2] font-[family-name:var(--font-orbitron)]">
+          <h3 className="text-lg font-semibold text-[#00FFB2] font-[family-name:var(--font-outfit)]">
             {config.label} Over Time
           </h3>
           <motion.div
@@ -112,7 +112,7 @@ export function SpectralGraphs({ data, metricType, isRunning }: SpectralGraphsPr
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <h3 className="text-sm font-semibold text-[#9b5de5] mb-4 font-[family-name:var(--font-orbitron)]">
+          <h3 className="text-sm font-semibold text-[#9b5de5] mb-4 font-[family-name:var(--font-outfit)]">
             🤖 AI Confidence Timeline
           </h3>
           <ResponsiveContainer width="100%" height={200}>
@@ -154,7 +154,7 @@ export function SpectralGraphs({ data, metricType, isRunning }: SpectralGraphsPr
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <h3 className="text-sm font-semibold text-[#5CE1E6] mb-4 font-[family-name:var(--font-orbitron)]">
+          <h3 className="text-sm font-semibold text-[#5CE1E6] mb-4 font-[family-name:var(--font-outfit)]">
             ⚡ Efficiency Curve
           </h3>
           <ResponsiveContainer width="100%" height={200}>

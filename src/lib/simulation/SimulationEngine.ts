@@ -1,522 +1,369 @@
 /**
- * SimulationEngine - Core simulation engine for Ghost Factory Simulator
- * Requirements: 3.2, 3.3, 3.4, 6.1
+ * SimulationEngine - Plant / inverter simulation for Ghoslar
  */
 
-import type { 
-  SimulationState, 
-  FactoryConfig 
-} from '@/types/simulation';
-import type { 
-  Machine, 
-  MachineType, 
-  MachineMetrics,
-  MachineParameters 
+import type { SimulationState, PlantConfig } from '@/types/simulation';
+import type {
+  Inverter,
+  InverterType,
+  InverterMetrics,
+  InverterParameters,
 } from '@/types/machine';
-import type { GhostAgent, GhostPersonality } from '@/types/ghost';
-import { MachineSimulator } from './MachineSimulator';
-import { GhostAgentSimulator } from './GhostAgentSimulator';
+import type { EnergyAssistant, AssistantPersonality, AssistantAction } from '@/types/ghost';
+import { InverterSimulator } from './MachineSimulator';
+import { EnergyAssistantSimulator } from './GhostAgentSimulator';
 
 export class SimulationEngine {
-  private config: FactoryConfig;
+  private config: PlantConfig;
   private state: SimulationState;
-  private intervalId: NodeJS.Timeout | null = null;
+  private intervalId: ReturnType<typeof setTimeout> | null = null;
   private updateCallback: (state: SimulationState) => void;
 
-  constructor(
-    config: FactoryConfig,
-    updateCallback: (state: SimulationState) => void
-  ) {
+  constructor(config: PlantConfig, updateCallback: (state: SimulationState) => void) {
     this.config = config;
     this.updateCallback = updateCallback;
-    
-    // Initialize state
+
     this.state = {
       sessionId: this.generateId(),
       status: 'stopped',
-      machines: new Map(),
-      ghostAgents: new Map(),
+      inverters: new Map(),
+      assistants: new Map(),
       messages: [],
       metricsHistory: new Map(),
       startTime: null,
       elapsedTime: 0,
     };
 
-    // Initialize machines based on config
-    this.initializeMachines();
+    this.initializeInverters();
   }
 
-  /**
-   * Start the simulation
-   */
   start(): void {
-    if (this.state.status === 'running') {
-      return;
-    }
+    if (this.state.status === 'running') return;
 
     this.state.status = 'running';
     this.state.startTime = Date.now();
 
-    // Execute first tick immediately to meet 1 second requirement
-    // Then schedule subsequent ticks with random intervals
     setTimeout(() => {
       this.tick();
       this.scheduleTick();
-    }, 100); // Start within 100ms
-    
+    }, 100);
+
     this.notifyStateUpdate();
   }
 
-  /**
-   * Stop the simulation
-   */
   stop(): void {
     if (this.intervalId) {
       clearTimeout(this.intervalId);
       this.intervalId = null;
     }
-
     this.state.status = 'stopped';
     this.state.startTime = null;
     this.state.elapsedTime = 0;
-    
     this.notifyStateUpdate();
   }
 
-  /**
-   * Pause the simulation
-   */
   pause(): void {
-    if (this.state.status !== 'running') {
-      return;
-    }
-
+    if (this.state.status !== 'running') return;
     if (this.intervalId) {
       clearTimeout(this.intervalId);
       this.intervalId = null;
     }
-
     this.state.status = 'paused';
-    
     this.notifyStateUpdate();
   }
 
-  /**
-   * Resume the simulation
-   */
   resume(): void {
-    if (this.state.status !== 'paused') {
-      return;
-    }
-
+    if (this.state.status !== 'paused') return;
     this.state.status = 'running';
     this.scheduleTick();
-    
     this.notifyStateUpdate();
   }
 
-  /**
-   * Add a new machine to the simulation
-   */
-  addMachine(type: MachineType): Machine {
-    const machine = this.createMachine(type);
-    const ghostAgent = this.createGhostAgent(machine.id);
-
-    this.state.machines.set(machine.id, machine);
-    this.state.ghostAgents.set(ghostAgent.id, ghostAgent);
-    this.state.metricsHistory.set(machine.id, []);
-
-    this.notifyStateUpdate();
-    
-    return machine;
+  addMachine(type: InverterType): Inverter {
+    return this.addInverter(type);
   }
 
-  /**
-   * Remove a machine from the simulation
-   */
+  addInverter(type: InverterType): Inverter {
+    const inverter = this.createInverter(type);
+    const assistant = this.createAssistant(inverter.id);
+
+    inverter.assistantId = assistant.id;
+    this.state.inverters.set(inverter.id, inverter);
+    this.state.assistants.set(assistant.id, assistant);
+    this.state.metricsHistory.set(inverter.id, []);
+
+    this.notifyStateUpdate();
+    return inverter;
+  }
+
   removeMachine(id: string): void {
-    const machine = this.state.machines.get(id);
-    if (!machine) {
-      return;
-    }
+    this.removeInverter(id);
+  }
 
-    // Remove associated ghost agent
-    const ghostAgent = Array.from(this.state.ghostAgents.values()).find(
-      (agent) => agent.machineId === id
+  removeInverter(id: string): void {
+    const inverter = this.state.inverters.get(id);
+    if (!inverter) return;
+
+    const assistant = Array.from(this.state.assistants.values()).find(
+      (a) => a.inverterId === id
     );
-    if (ghostAgent) {
-      this.state.ghostAgents.delete(ghostAgent.id);
+    if (assistant) {
+      this.state.assistants.delete(assistant.id);
     }
 
-    this.state.machines.delete(id);
+    this.state.inverters.delete(id);
     this.state.metricsHistory.delete(id);
-
     this.notifyStateUpdate();
   }
 
-  /**
-   * Update machine parameters
-   */
-  updateMachineParameters(
-    id: string,
-    params: Partial<MachineParameters>
-  ): void {
-    const machine = this.state.machines.get(id);
-    if (!machine) {
-      return;
-    }
+  updateMachineParameters(id: string, params: Partial<InverterParameters>): void {
+    this.updateInverterParameters(id, params);
+  }
 
-    machine.parameters = {
-      ...machine.parameters,
-      ...params,
-    };
-    machine.updatedAt = Date.now();
+  updateInverterParameters(id: string, params: Partial<InverterParameters>): void {
+    const inverter = this.state.inverters.get(id);
+    if (!inverter) return;
 
-    this.state.machines.set(id, machine);
+    inverter.parameters = { ...inverter.parameters, ...params };
+    inverter.updatedAt = Date.now();
+    this.state.inverters.set(id, inverter);
     this.notifyStateUpdate();
   }
 
-  /**
-   * Get current simulation state
-   */
   getState(): SimulationState {
     return this.state;
   }
 
-  /**
-   * Restore simulation state from saved data
-   * Requirements: 3.5
-   */
   restoreState(savedState: SimulationState): void {
-    // Stop any running simulation
     if (this.intervalId) {
       clearTimeout(this.intervalId);
       this.intervalId = null;
     }
 
-    // Restore state
+    // Migrate legacy persisted shapes if needed
+    const inverters =
+      savedState.inverters ??
+      (savedState as unknown as { machines?: Map<string, Inverter> }).machines ??
+      new Map();
+    const legacy = savedState as unknown as {
+      machines?: Map<string, Inverter>;
+      ghostAgents?: Map<string, EnergyAssistant>;
+    };
+    const assistants =
+      savedState.assistants ?? legacy.ghostAgents ?? new Map();
+
     this.state = {
       ...savedState,
-      // Ensure status is stopped when restoring
+      inverters,
+      assistants,
       status: 'stopped',
       startTime: null,
     };
 
-    // Notify state update
     this.notifyStateUpdate();
   }
 
-  /**
-   * Initialize machines based on config
-   */
-  private initializeMachines(): void {
-    const { initialMachines, machineTypes } = this.config;
-
-    for (let i = 0; i < initialMachines; i++) {
-      const type = machineTypes[i % machineTypes.length];
-      this.addMachine(type);
+  private initializeInverters(): void {
+    const { initialInverters, inverterTypes } = this.config;
+    for (let i = 0; i < initialInverters; i++) {
+      const type = inverterTypes[i % inverterTypes.length];
+      this.addInverter(type);
     }
   }
 
-  /**
-   * Schedule the next tick with random interval (3-10 seconds)
-   */
   private scheduleTick(): void {
-    if (this.state.status !== 'running') {
-      return;
-    }
-
-    // Random interval between 3000-10000ms (3-10 seconds)
+    if (this.state.status !== 'running') return;
     const interval = Math.floor(Math.random() * 7000) + 3000;
-
     this.intervalId = setTimeout(() => {
       this.tick();
       this.scheduleTick();
     }, interval);
   }
 
-  /**
-   * Execute one simulation tick
-   */
   private tick(): void {
-    if (this.state.status !== 'running') {
-      return;
-    }
+    if (this.state.status !== 'running') return;
 
-    // Performance measurement - start
     const tickStartTime = performance.now();
-
-    // Update elapsed time
     if (this.state.startTime) {
       this.state.elapsedTime = Date.now() - this.state.startTime;
     }
 
-    // Update all machines
-    this.updateMachines();
+    this.updateInverters();
+    this.runAssistants();
 
-    // Run ghost agents
-    this.runGhostAgents();
-
-    // Performance measurement - end
     const tickDuration = performance.now() - tickStartTime;
-    
-    // Log warning if tick takes longer than 16ms (60fps threshold)
     if (tickDuration > 16) {
       console.warn(`Simulation tick took ${tickDuration.toFixed(2)}ms (target: <16ms)`);
     }
 
-    // Notify state update
     this.notifyStateUpdate();
   }
 
-  /**
-   * Update all machines in the simulation
-   */
-  private updateMachines(): void {
-    const deltaTime = 5000; // Approximate time between ticks
+  private updateInverters(): void {
+    const deltaTime = 5000;
 
-    this.state.machines.forEach((machine, id) => {
-      // Skip failed machines
-      if (machine.status === 'failed') {
-        return;
-      }
+    this.state.inverters.forEach((inverter, id) => {
+      if (inverter.status === 'offline') return;
 
-      // Create simulator and update
-      const simulator = new MachineSimulator(machine);
-      const updatedMachine = simulator.update(deltaTime);
-
-      // Update machine in state
-      this.state.machines.set(id, updatedMachine);
-
-      // Update metrics history
-      this.updateMetricsHistory(id, updatedMachine);
+      const simulator = new InverterSimulator(inverter);
+      const updated = simulator.update(deltaTime);
+      this.state.inverters.set(id, updated);
+      this.updateMetricsHistory(id, updated);
     });
   }
 
-  /**
-   * Run ghost agents to evaluate and act on machines
-   */
-  private runGhostAgents(): void {
-    this.state.ghostAgents.forEach((agent) => {
-      const machine = this.state.machines.get(agent.machineId);
-      if (!machine) {
-        return;
-      }
+  private runAssistants(): void {
+    this.state.assistants.forEach((agent) => {
+      const inverter = this.state.inverters.get(agent.inverterId);
+      if (!inverter) return;
 
-      // Create ghost agent simulator
-      const ghostSim = new GhostAgentSimulator(agent);
+      const sim = new EnergyAssistantSimulator(agent);
+      const action = sim.evaluate(inverter);
+      if (!action) return;
 
-      // Evaluate machine and get action
-      const action = ghostSim.evaluate(machine);
-      if (!action) {
-        return;
-      }
-
-      // Apply action to machine
-      this.applyGhostAction(action);
-
-      // Generate and store message
-      const message = ghostSim.generateMessage(action, machine);
+      this.applyAssistantAction(action);
+      const message = sim.generateMessage(action, inverter);
       this.state.messages.push(message);
-
-      // Limit message history to 50 messages
       if (this.state.messages.length > 50) {
         this.state.messages = this.state.messages.slice(-50);
       }
 
-      // Update agent's last action time
-      ghostSim.updateLastAction();
-      this.state.ghostAgents.set(agent.id, ghostSim.getAgent());
+      sim.updateLastAction();
+      this.state.assistants.set(agent.id, sim.getAgent());
     });
   }
 
-  /**
-   * Apply ghost action to a machine
-   */
-  private applyGhostAction(action: import('@/types/ghost').GhostAction): void {
-    const machine = this.state.machines.get(action.machineId);
-    if (!machine) {
-      return;
-    }
+  private applyAssistantAction(action: AssistantAction): void {
+    const inverter = this.state.inverters.get(action.inverterId);
+    if (!inverter) return;
 
-    const simulator = new MachineSimulator(machine);
+    const simulator = new InverterSimulator(inverter);
 
     switch (action.type) {
-      case 'repair':
+      case 'optimize':
         simulator.applyRepair(action.impact);
         break;
-      case 'sabotage':
-        simulator.applyDamage(action.impact);
-        break;
-      case 'optimize':
-        // Optimize by improving health slightly
-        simulator.applyRepair(action.impact * 0.5);
-        break;
+      case 'derate':
+        simulator.applyDamage(action.impact * 0.35);
+        {
+          const current = simulator.getInverter();
+          current.parameters.targetOutput = Math.max(
+            20,
+            current.parameters.targetOutput - action.impact * 0.5
+          );
+          this.state.inverters.set(action.inverterId, current);
+          return;
+        }
+      case 'alert':
       case 'monitor':
-        // No action needed
         break;
     }
 
-    this.state.machines.set(action.machineId, simulator.getMachine());
+    this.state.inverters.set(action.inverterId, simulator.getInverter());
   }
 
-  /**
-   * Update metrics history for a machine
-   */
-  private updateMetricsHistory(machineId: string, machine: Machine): void {
-    const history = this.state.metricsHistory.get(machineId) || [];
-    
-    // Add new data point
+  private updateMetricsHistory(inverterId: string, inverter: Inverter): void {
+    const history = this.state.metricsHistory.get(inverterId) || [];
     history.push({
       timestamp: Date.now(),
-      speed: machine.metrics.speed,
-      temperature: machine.metrics.temperature,
-      errorCount: machine.metrics.errorCount,
+      output: inverter.metrics.output,
+      temperature: inverter.metrics.temperature,
+      faultCount: inverter.metrics.faultCount,
     });
-
-    // Keep only last 12 data points (60 seconds at 5s intervals)
-    if (history.length > 12) {
-      history.shift();
-    }
-
-    this.state.metricsHistory.set(machineId, history);
+    if (history.length > 12) history.shift();
+    this.state.metricsHistory.set(inverterId, history);
   }
 
-  /**
-   * Create a new machine
-   */
-  private createMachine(type: MachineType): Machine {
-    const id = this.generateId();
-    const name = this.generateMachineName(type);
-
+  private createInverter(type: InverterType): Inverter {
     return {
-      id,
-      name,
+      id: this.generateId(),
+      name: this.generateInverterName(type),
       type,
-      status: 'running',
+      status: 'online',
       metrics: this.getInitialMetrics(type),
       parameters: this.getInitialParameters(type),
-      ghostAgentId: '', // Will be set when ghost agent is created
+      assistantId: '',
       createdAt: Date.now(),
       updatedAt: Date.now(),
     };
   }
 
-  /**
-   * Create a ghost agent for a machine
-   */
-  private createGhostAgent(machineId: string): GhostAgent {
-    const personalities: GhostPersonality[] = ['helpful', 'mischievous', 'mysterious'];
+  private createAssistant(inverterId: string): EnergyAssistant {
+    const personalities: AssistantPersonality[] = [
+      'proactive',
+      'conservative',
+      'analytical',
+    ];
     const personality = personalities[Math.floor(Math.random() * personalities.length)];
     const id = this.generateId();
 
-    // Update machine with ghost agent ID
-    const machine = this.state.machines.get(machineId);
-    if (machine) {
-      machine.ghostAgentId = id;
-      this.state.machines.set(machineId, machine);
-    }
-
     return {
       id,
-      name: this.generateGhostName(personality),
+      name: this.generateAssistantName(personality),
       personality,
-      machineId,
+      inverterId,
       active: true,
       lastAction: Date.now(),
     };
   }
 
-  /**
-   * Get initial metrics for a machine type
-   */
-  private getInitialMetrics(type: MachineType): MachineMetrics {
-    const baseMetrics = {
-      speed: 50 + Math.random() * 30,
-      power: 10 + Math.random() * 20,
-      temperature: 20 + Math.random() * 10,
+  private getInitialMetrics(type: InverterType): InverterMetrics {
+    const base = {
+      output: 40 + Math.random() * 40,
+      power: 5 + Math.random() * 15,
+      temperature: 28 + Math.random() * 12,
       health: 80 + Math.random() * 20,
-      errorCount: 0,
+      faultCount: 0,
     };
 
-    // Adjust based on machine type
     switch (type) {
-      case 'motor':
-        return {
-          ...baseMetrics,
-          speed: 60 + Math.random() * 30,
-          power: 15 + Math.random() * 25,
-        };
-      case 'conveyor':
-        return {
-          ...baseMetrics,
-          speed: 40 + Math.random() * 20,
-          power: 5 + Math.random() * 10,
-        };
-      case 'lamp':
-        return {
-          ...baseMetrics,
-          speed: 0,
-          power: 1 + Math.random() * 3,
-          temperature: 30 + Math.random() * 20,
-        };
+      case 'string':
+        return { ...base, power: 8 + Math.random() * 12, output: 50 + Math.random() * 35 };
+      case 'hybrid':
+        return { ...base, power: 10 + Math.random() * 20, output: 45 + Math.random() * 40 };
+      case 'storage':
+        return { ...base, power: 3 + Math.random() * 8, output: 20 + Math.random() * 30 };
       default:
-        return baseMetrics;
+        return base;
     }
   }
 
-  /**
-   * Get initial parameters for a machine type
-   */
-  private getInitialParameters(type: MachineType): MachineParameters {
+  private getInitialParameters(type: InverterType): InverterParameters {
+    const capacity = type === 'string' ? 15 : type === 'hybrid' ? 20 : 10;
     return {
-      targetSpeed: 50,
-      targetPower: 10,
-      load: 100,
+      targetOutput: 85,
+      targetPower: capacity * 0.8,
+      pvCapacity: capacity,
       mode: 'Auto',
     };
   }
 
-  /**
-   * Generate a machine name
-   */
-  private generateMachineName(type: MachineType): string {
+  private generateInverterName(type: InverterType): string {
     const prefixes = {
-      motor: ['Phantom', 'Spectral', 'Ethereal', 'Haunted'],
-      conveyor: ['Ghostly', 'Cursed', 'Mystic', 'Shadow'],
-      lamp: ['Eerie', 'Glowing', 'Flickering', 'Luminous'],
+      string: ['Solar', 'Array', 'Roof', 'Field'],
+      hybrid: ['Hybrid', 'Flex', 'Duo', 'Core'],
+      storage: ['Store', 'Bank', 'Cell', 'Reserve'],
     };
-
     const prefix = prefixes[type][Math.floor(Math.random() * prefixes[type].length)];
     const number = Math.floor(Math.random() * 100);
-
-    return `${prefix} ${type.charAt(0).toUpperCase() + type.slice(1)} ${number}`;
+    const label = type === 'string' ? 'String' : type.charAt(0).toUpperCase() + type.slice(1);
+    return `${prefix} ${label} ${number}`;
   }
 
-  /**
-   * Generate a ghost name based on personality
-   */
-  private generateGhostName(personality: GhostPersonality): string {
+  private generateAssistantName(personality: AssistantPersonality): string {
     const names = {
-      helpful: ['Casper', 'Friendly', 'Guardian', 'Helper'],
-      mischievous: ['Poltergeist', 'Trickster', 'Imp', 'Jester'],
-      mysterious: ['Phantom', 'Enigma', 'Shadow', 'Whisper'],
+      proactive: ['Aurora', 'Solace', 'Volt', 'Spark'],
+      conservative: ['Anchor', 'Shield', 'Steady', 'Guard'],
+      analytical: ['Prism', 'Metric', 'Lens', 'Sigma'],
     };
-
-    const nameList = names[personality];
-    return nameList[Math.floor(Math.random() * nameList.length)];
+    const list = names[personality];
+    return list[Math.floor(Math.random() * list.length)];
   }
 
-  /**
-   * Generate a unique ID
-   */
   private generateId(): string {
-    return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
   }
 
-  /**
-   * Notify state update to callback
-   */
   private notifyStateUpdate(): void {
     this.updateCallback({ ...this.state });
   }

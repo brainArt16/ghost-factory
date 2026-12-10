@@ -36,7 +36,7 @@ export function FloatingAIChat() {
       const greeting: Message = {
         id: Date.now().toString(),
         role: 'ai',
-        content: "👻 Hello! I'm your AI Ghost Assistant. Ask me about machine status, performance suggestions, or factory insights!",
+        content: "☀️ Hello! I'm your Energy Assistant. Ask about inverter status, plant output, faults, or optimization tips.",
         timestamp: Date.now(),
       };
       setMessages([greeting]);
@@ -46,17 +46,17 @@ export function FloatingAIChat() {
 
   const generateAIResponse = (userMessage: string): string => {
     const lowerMessage = userMessage.toLowerCase();
-    const machines = Array.from(state.machines.values());
+    const machines = Array.from(state.inverters.values());
 
     // Machine status queries
     if (lowerMessage.includes('status') || lowerMessage.includes('how are')) {
-      const running = machines.filter(m => m.status === 'running').length;
-      const failed = machines.filter(m => m.status === 'failed').length;
+      const running = machines.filter(m => m.status === 'online').length;
+      const failed = machines.filter(m => m.status === 'offline').length;
       const avgHealth = machines.length > 0
         ? Math.round(machines.reduce((sum, m) => sum + m.metrics.health, 0) / machines.length)
         : 0;
 
-      return `📊 Factory Status:\n• ${machines.length} total machines\n• ${running} running smoothly\n• ${failed} need attention\n• Average health: ${avgHealth}%\n\n${
+      return `📊 Plant Status:\n• ${machines.length} inverters\n• ${running} online\n• ${failed} offline / need attention\n• Average health: ${avgHealth}%\n\n${
         avgHealth > 80 ? '✨ Everything looks great!' :
         avgHealth > 50 ? '⚠️ Some machines need monitoring.' :
         '🚨 Critical: Multiple machines need immediate attention!'
@@ -92,7 +92,7 @@ export function FloatingAIChat() {
 
     // Suggestions
     if (lowerMessage.includes('suggest') || lowerMessage.includes('recommend') || lowerMessage.includes('advice')) {
-      const failed = machines.filter(m => m.status === 'failed');
+      const failed = machines.filter(m => m.status === 'offline');
       const lowHealth = machines.filter(m => m.metrics.health < 30);
       const highTemp = machines.filter(m => m.metrics.temperature > 80);
 
@@ -102,7 +102,7 @@ export function FloatingAIChat() {
       if (highTemp.length > 0) suggestions.push(`❄️ Cool down ${highTemp.length} overheating machine(s)`);
 
       if (suggestions.length === 0) {
-        return '✨ Your factory is running smoothly! No immediate actions needed. Keep monitoring for any changes.';
+        return '✨ Your plant is running smoothly! No immediate actions needed. Keep monitoring for changes.';
       }
 
       return `💡 Recommendations:\n${suggestions.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\nPriority: ${
@@ -112,24 +112,24 @@ export function FloatingAIChat() {
 
     // Failed machines
     if (lowerMessage.includes('fail') || lowerMessage.includes('broken') || lowerMessage.includes('error')) {
-      const failed = machines.filter(m => m.status === 'failed' || m.status === 'error');
+      const failed = machines.filter(m => m.status === 'offline' || m.status === 'fault');
       if (failed.length === 0) {
         return '✅ No failed machines! Everything is operational.';
       }
       return `🚨 ${failed.length} machine(s) need attention:\n${
         failed.map(m => `• ${m.name} (${m.status})`).join('\n')
-      }\n\nAction: Check machine details and perform repairs.`;
+      }\n\nAction: Open inverter details and run recovery steps.`;
     }
 
     // Help
     if (lowerMessage.includes('help') || lowerMessage.includes('what can')) {
-      return `🤖 I can help you with:\n\n• Machine status and health\n• Performance metrics\n• Failure detection\n• Optimization suggestions\n• Factory insights\n\nJust ask me anything about your factory!`;
+      return `🤖 I can help with:\n\n• Inverter status and health\n• Output and power metrics\n• Fault detection\n• Optimization suggestions\n• Plant insights\n\nAsk anything about your site!`;
     }
 
     // Default response
     const responses = [
       "🤔 Interesting question! Let me analyze the factory data...\n\nBased on current metrics, everything seems to be running smoothly. Is there something specific you'd like to know?",
-      "👻 I'm monitoring your factory 24/7! Right now, I don't see any critical issues. What would you like to know more about?",
+      "☀️ I'm monitoring your plant 24/7. No critical issues right now — what would you like to know?",
       "💭 Hmm, I'm not sure I understood that. Try asking about:\n• Machine status\n• Health conditions\n• Performance metrics\n• Suggestions",
     ];
     return responses[Math.floor(Math.random() * responses.length)];
@@ -173,7 +173,7 @@ export function FloatingAIChat() {
 
   return (
     <>
-      {/* Floating Ghost Button */}
+      {/* Floating Energy Assistant button */}
       <motion.button
         className="fixed bottom-6 right-6 z-40 w-16 h-16 rounded-full bg-gradient-to-br from-[#00FFB2] to-[#5CE1E6] 
                    flex items-center justify-center text-3xl shadow-lg cursor-pointer"
@@ -195,7 +195,7 @@ export function FloatingAIChat() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
       >
-        🪄
+        ☀️
       </motion.button>
 
       {/* Chat Panel */}
@@ -218,13 +218,13 @@ export function FloatingAIChat() {
                   animate={{ rotate: [0, 10, -10, 0] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
-                  👻
+                  ☀️
                 </motion.span>
                 <div>
-                  <h3 className="text-sm font-bold text-[#00FFB2] font-[family-name:var(--font-orbitron)]">
-                    AI Ghost Assistant
+                  <h3 className="text-sm font-bold text-[#00FFB2] font-[family-name:var(--font-outfit)]">
+                    Energy Assistant
                   </h3>
-                  <p className="text-xs text-gray-400">Always watching your factory</p>
+                  <p className="text-xs text-gray-400">Monitoring your solar plant</p>
                 </div>
               </div>
               <button
@@ -299,7 +299,7 @@ export function FloatingAIChat() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  placeholder="Ask about your factory..."
+                  placeholder="Ask about your plant..."
                   className="flex-1 bg-[#0F0F0F] border border-gray-700 rounded-lg px-3 py-2 text-sm 
                            text-white placeholder-gray-500 focus:outline-none focus:border-[#00FFB2] transition-colors"
                 />

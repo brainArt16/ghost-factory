@@ -14,24 +14,24 @@ export function VisualIntelligencePanel() {
 
   // Calculate energy balance
   const energyBalance = useMemo(() => {
-    const machines = Array.from(state.machines.values());
+    const machines = Array.from(state.inverters.values());
     if (machines.length === 0) return 0;
 
     const totalPower = machines.reduce((sum, m) => sum + m.metrics.power, 0);
     const maxPower = machines.length * 100;
     return Math.round((totalPower / maxPower) * 100);
-  }, [state.machines]);
+  }, [state.inverters]);
 
   // Calculate prediction insights
   const prediction = useMemo(() => {
-    const machines = Array.from(state.machines.values());
+    const machines = Array.from(state.inverters.values());
     const criticalMachines = machines.filter(m => m.metrics.health < 30);
     const overheatingMachines = machines.filter(m => m.metrics.temperature > 80);
 
     if (criticalMachines.length > 0) {
       return {
         type: 'critical',
-        message: `${criticalMachines.length} machine(s) will fail within 60 seconds`,
+        message: `${criticalMachines.length} inverter(s) may fault within 60 seconds`,
         probability: 87,
       };
     }
@@ -39,7 +39,7 @@ export function VisualIntelligencePanel() {
     if (overheatingMachines.length > 0) {
       return {
         type: 'warning',
-        message: `${overheatingMachines.length} machine(s) overheating detected`,
+        message: `${overheatingMachines.length} inverter(s) overheating`,
         probability: 65,
       };
     }
@@ -49,12 +49,12 @@ export function VisualIntelligencePanel() {
       message: 'All systems operating within normal parameters',
       probability: 95,
     };
-  }, [state.machines]);
+  }, [state.inverters]);
 
   // Neural nodes for visualization
   const neuralNodes = [
     { id: 0, x: 50, y: 50, label: 'Core', size: 'large' },
-    { id: 1, x: 20, y: 30, label: 'Speed', size: 'medium' },
+    { id: 1, x: 20, y: 30, label: 'Output', size: 'medium' },
     { id: 2, x: 80, y: 30, label: 'Power', size: 'medium' },
     { id: 3, x: 20, y: 70, label: 'Temp', size: 'medium' },
     { id: 4, x: 80, y: 70, label: 'Health', size: 'medium' },
@@ -74,11 +74,11 @@ export function VisualIntelligencePanel() {
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5, delay: 0.2 }}
     >
-      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-orbitron)]">
+      <h2 className="text-lg md:text-xl mb-4 text-[#00FFB2] font-semibold font-[family-name:var(--font-outfit)]">
         📊 Visual Intelligence
       </h2>
 
-      {/* Ghost Brain Core Visualizer */}
+      {/* Plant intelligence visualizer */}
       <div className="flex-1 flex items-center justify-center mb-6">
         <div className="relative w-full max-w-[300px] aspect-square">
           {/* Pulsing Background Aura */}
@@ -178,10 +178,10 @@ export function VisualIntelligencePanel() {
               animate={{ opacity: [0.7, 1, 0.7] }}
               transition={{ repeat: Infinity, duration: 2 }}
             >
-              <div className="text-xs text-[#00FFB2] font-semibold font-[family-name:var(--font-orbitron)]">
-                GHOST BRAIN
+              <div className="text-xs text-[#00FFB2] font-semibold font-[family-name:var(--font-outfit)]">
+                PLANT CORE
               </div>
-              <div className="text-[10px] text-gray-500">SpecterNet v3.1</div>
+              <div className="text-[10px] text-gray-500">Ghoslar Grid v3.1</div>
             </motion.div>
           </div>
         </div>
@@ -222,7 +222,7 @@ export function VisualIntelligencePanel() {
         <div className="flex items-start gap-2 mb-2">
           <span className="text-2xl">🔮</span>
           <div className="flex-1">
-            <p className="text-xs text-gray-400 mb-1">Ghost Brain Prediction</p>
+            <p className="text-xs text-gray-400 mb-1">Energy Assistant Prediction</p>
             <motion.p
               className="text-sm text-gray-200 leading-relaxed"
               initial={{ opacity: 0 }}

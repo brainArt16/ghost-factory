@@ -21,10 +21,10 @@ interface MachineStatusBadgeProps {
 }
 
 const statusConfig: Record<MachineStatus, { color: string; glowColor: string; label: string }> = {
-  running: { color: 'bg-green-500', glowColor: '#00ff88', label: 'Running' },
+  online: { color: 'bg-green-500', glowColor: '#00ff88', label: 'Online' },
   idle: { color: 'bg-gray-500', glowColor: '#6b7280', label: 'Idle' },
-  error: { color: 'bg-amber-500', glowColor: '#ffaa00', label: 'Error' },
-  failed: { color: 'bg-red-500', glowColor: '#ff3366', label: 'Failed' },
+  fault: { color: 'bg-amber-500', glowColor: '#ffaa00', label: 'Fault' },
+  offline: { color: 'bg-red-500', glowColor: '#ff3366', label: 'Offline' },
 };
 
 export default function MachineStatusBadge({ status, className = '' }: MachineStatusBadgeProps) {

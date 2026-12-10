@@ -29,7 +29,7 @@ export default function SettingsPage() {
 
   // Load settings from localStorage
   useEffect(() => {
-    const savedSettings = localStorage.getItem('ghost-factory-settings');
+    const savedSettings = localStorage.getItem('ghoslar-settings');
     if (savedSettings) {
       try {
         const settings = JSON.parse(savedSettings);
@@ -51,7 +51,7 @@ export default function SettingsPage() {
       repairRate,
       animationsEnabled,
     };
-    localStorage.setItem('ghost-factory-settings', JSON.stringify(settings));
+    localStorage.setItem('ghoslar-settings', JSON.stringify(settings));
   };
 
   useEffect(() => {
@@ -87,11 +87,11 @@ export default function SettingsPage() {
           transition={{ duration: 0.5 }}
           className="mb-6"
         >
-          <h1 className="text-2xl md:text-3xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-orbitron)]">
+          <h1 className="text-2xl md:text-3xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-outfit)]">
             ⚙️ Settings & Configuration
           </h1>
           <p className="text-gray-400 text-sm">
-            Customize your Ghost Factory experience
+            Customize your Ghoslar plant portal
           </p>
         </motion.div>
 
@@ -252,7 +252,7 @@ export default function SettingsPage() {
                         </label>
                         <input
                           type="email"
-                          defaultValue="manager@ghostfactory.com"
+                          defaultValue="owner@ghoslar.com"
                           className="w-full px-4 py-2 bg-[#0a0a0a] border border-gray-700 rounded-lg text-white focus:outline-none focus:border-[#00FFB2] transition-colors"
                         />
                       </div>
@@ -262,7 +262,7 @@ export default function SettingsPage() {
                         </label>
                         <input
                           type="text"
-                          defaultValue="Ghost Factory Inc."
+                          defaultValue="Ghoslar Energy"
                           className="w-full px-4 py-2 bg-[#0a0a0a] border border-gray-700 rounded-lg text-white focus:outline-none focus:border-[#00FFB2] transition-colors"
                         />
                       </div>
@@ -304,8 +304,8 @@ export default function SettingsPage() {
                       </div>
                       <div className="flex items-center justify-between">
                         <div>
-                          <div className="text-sm text-gray-300">Machine Alerts</div>
-                          <div className="text-xs text-gray-500">Get notified of failures</div>
+                          <div className="text-sm text-gray-300">Inverter Alerts</div>
+                          <div className="text-xs text-gray-500">Get notified of faults</div>
                         </div>
                         <button className="relative w-14 h-7 rounded-full bg-[#00FFB2]">
                           <span className="absolute top-1 right-1 w-5 h-5 bg-white rounded-full transition-transform translate-x-0" />
@@ -347,7 +347,7 @@ export default function SettingsPage() {
                   {/* Failure Rate */}
                   <div>
                     <label className="block text-sm font-medium text-gray-300 mb-2">
-                      Machine Failure Rate: {failureRate}%
+                      Inverter Fault Rate: {failureRate}%
                     </label>
                     <input
                       type="range"
@@ -359,14 +359,14 @@ export default function SettingsPage() {
                       className="w-full h-2 bg-[#0F0F0F] rounded-lg appearance-none cursor-pointer accent-[#FF6B6B]"
                     />
                     <p className="text-xs text-gray-500 mt-1">
-                      Probability of machine failures occurring
+                      Probability of inverter faults occurring in simulation
                     </p>
                   </div>
 
                   {/* Repair Rate */}
                   <div>
                     <label className="block text-sm font-medium text-gray-300 mb-2">
-                      Ghost Repair Rate: {repairRate}%
+                      Recovery Rate: {repairRate}%
                     </label>
                     <input
                       type="range"
@@ -378,7 +378,7 @@ export default function SettingsPage() {
                       className="w-full h-2 bg-[#0F0F0F] rounded-lg appearance-none cursor-pointer accent-[#00FFB2]"
                     />
                     <p className="text-xs text-gray-500 mt-1">
-                      How effectively ghost agents repair machines
+                      How effectively energy assistants recover from faults
                     </p>
                   </div>
 
@@ -511,12 +511,12 @@ export default function SettingsPage() {
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-400">Machines:</span>
-                        <span className="text-gray-300">{state.machines.size}</span>
+                        <span className="text-gray-400">Inverters:</span>
+                        <span className="text-gray-300">{state.inverters.size}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-400">Ghost Agents:</span>
-                        <span className="text-gray-300">{state.ghostAgents.size}</span>
+                        <span className="text-gray-400">Energy Assistants:</span>
+                        <span className="text-gray-300">{state.assistants.size}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-400">Messages:</span>
@@ -694,7 +694,7 @@ export default function SettingsPage() {
                           <span className="text-green-400">✓</span> Up to 10 machines
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> 2 ghost agents
+                          <span className="text-green-400">✓</span> 2 energy assistants
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
                           <span className="text-green-400">✓</span> Basic analytics
@@ -726,7 +726,7 @@ export default function SettingsPage() {
                           <span className="text-green-400">✓</span> Up to 50 machines
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
-                          <span className="text-green-400">✓</span> 5 ghost agents
+                          <span className="text-green-400">✓</span> 5 energy assistants
                         </li>
                         <li className="text-sm text-gray-300 flex items-center gap-2">
                           <span className="text-green-400">✓</span> Advanced analytics
@@ -791,7 +791,7 @@ export default function SettingsPage() {
               {/* About */}
               {activeCategory === 'about' && (
                 <div className="space-y-6">
-                  <h2 className="text-xl font-bold text-[#00FFB2] mb-4">About Ghost Factory</h2>
+                  <h2 className="text-xl font-bold text-[#00FFB2] mb-4">About Ghoslar</h2>
                   
                   <div className="space-y-4">
                     <div className="p-4 bg-[#0F0F0F] rounded-lg">
@@ -802,9 +802,9 @@ export default function SettingsPage() {
                     <div className="p-4 bg-[#0F0F0F] rounded-lg">
                       <h3 className="text-sm font-medium text-gray-300 mb-2">Description</h3>
                       <p className="text-gray-400 text-sm">
-                        A haunted virtual factory dashboard where AI ghost agents autonomously 
-                        manage erratic simulated machines. Experience supernatural industrial 
-                        management with personality-driven assistance.
+                        Ghoslar is a solar plant monitoring portal for live inverter telemetry,
+                        fault tracking, and AI-assisted recovery. Simulate plant behavior and
+                        tune fault and recovery rates to match your site.
                       </p>
                     </div>
 
@@ -825,9 +825,9 @@ export default function SettingsPage() {
                     <div className="p-4 bg-[#0F0F0F] rounded-lg">
                       <h3 className="text-sm font-medium text-gray-300 mb-2">Features</h3>
                       <ul className="text-sm text-gray-400 space-y-1 list-disc list-inside">
-                        <li>Real-time machine monitoring</li>
-                        <li>Autonomous ghost agent management</li>
-                        <li>Interactive simulation controls</li>
+                        <li>Real-time inverter monitoring</li>
+                        <li>Autonomous energy assistant alerts</li>
+                        <li>Plant map and output controls</li>
                         <li>Performance analytics & graphs</li>
                         <li>Dark industrial aesthetic</li>
                       </ul>

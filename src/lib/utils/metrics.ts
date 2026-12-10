@@ -1,139 +1,94 @@
 /**
- * Metrics utility functions for Ghost Factory Simulator
- * Requirements: 4.1, 6.1, 8.4
+ * Metrics utilities for Ghoslar inverters
  */
 
-import type { MachineMetrics, MetricHistory } from '@/types';
+import type { InverterMetrics, MetricHistory } from '@/types';
 
-/**
- * Clamps a value between min and max
- */
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-/**
- * Validates and clamps machine metrics to valid ranges
- */
-export function validateMetrics(metrics: MachineMetrics): MachineMetrics {
+export function validateMetrics(metrics: InverterMetrics): InverterMetrics {
   return {
-    speed: clamp(metrics.speed, 0, 100),
-    power: clamp(metrics.power, 0, 1000), // Max 1000 kW
-    temperature: clamp(metrics.temperature, 0, 200), // Max 200°C
+    output: clamp(metrics.output, 0, 100),
+    power: clamp(metrics.power, 0, 1000),
+    temperature: clamp(metrics.temperature, 0, 200),
     health: clamp(metrics.health, 0, 100),
-    errorCount: Math.max(0, Math.floor(metrics.errorCount)),
+    faultCount: Math.max(0, Math.floor(metrics.faultCount)),
   };
 }
 
-/**
- * Calculates derived health status based on metrics
- */
-export function calculateHealthStatus(metrics: MachineMetrics): 'healthy' | 'warning' | 'critical' {
+export function calculateHealthStatus(
+  metrics: InverterMetrics
+): 'healthy' | 'warning' | 'critical' {
   if (metrics.health >= 70) return 'healthy';
   if (metrics.health >= 30) return 'warning';
   return 'critical';
 }
 
-/**
- * Calculates overall machine efficiency (0-100%)
- */
-export function calculateEfficiency(metrics: MachineMetrics): number {
+export function calculateEfficiency(metrics: InverterMetrics): number {
   const healthFactor = metrics.health / 100;
-  const speedFactor = metrics.speed / 100;
+  const outputFactor = metrics.output / 100;
   const temperaturePenalty = metrics.temperature > 80 ? 0.8 : 1.0;
-  
-  return clamp(healthFactor * speedFactor * temperaturePenalty * 100, 0, 100);
+  return clamp(healthFactor * outputFactor * temperaturePenalty * 100, 0, 100);
 }
 
-/**
- * Determines if a machine is in critical condition
- */
-export function isCriticalCondition(metrics: MachineMetrics): boolean {
-  return metrics.health < 30 || metrics.temperature > 90 || metrics.errorCount > 10;
+export function isCriticalCondition(metrics: InverterMetrics): boolean {
+  return metrics.health < 30 || metrics.temperature > 90 || metrics.faultCount > 10;
 }
 
-/**
- * Adds a new metric history entry
- */
 export function addMetricHistory(
   history: MetricHistory[],
-  metrics: MachineMetrics,
+  metrics: InverterMetrics,
   timestamp: number = Date.now()
 ): MetricHistory[] {
   const newEntry: MetricHistory = {
     timestamp,
-    speed: metrics.speed,
+    output: metrics.output,
     temperature: metrics.temperature,
-    errorCount: metrics.errorCount,
+    faultCount: metrics.faultCount,
   };
-  
   return [...history, newEntry];
 }
 
-/**
- * Prunes old metric history entries, keeping only the last N seconds
- * @param history - Current metric history
- * @param maxAgeMs - Maximum age in milliseconds (default: 60 seconds)
- */
 export function pruneMetricHistory(
   history: MetricHistory[],
   maxAgeMs: number = 60000
 ): MetricHistory[] {
   const cutoffTime = Date.now() - maxAgeMs;
-  return history.filter(entry => entry.timestamp >= cutoffTime);
+  return history.filter((entry) => entry.timestamp >= cutoffTime);
 }
 
-/**
- * Gets the most recent N metric history entries
- */
-export function getRecentHistory(
-  history: MetricHistory[],
-  count: number = 12
-): MetricHistory[] {
+export function getRecentHistory(history: MetricHistory[], count: number = 12): MetricHistory[] {
   return history.slice(-count);
 }
 
-/**
- * Calculates average metric value over history
- */
 export function calculateAverageMetric(
   history: MetricHistory[],
-  metric: keyof Pick<MetricHistory, 'speed' | 'temperature' | 'errorCount'>
+  metric: keyof Pick<MetricHistory, 'output' | 'temperature' | 'faultCount'>
 ): number {
   if (history.length === 0) return 0;
-  
   const sum = history.reduce((acc, entry) => acc + entry[metric], 0);
   return sum / history.length;
 }
 
-/**
- * Detects if a metric is trending upward or downward
- */
 export function detectTrend(
   history: MetricHistory[],
-  metric: keyof Pick<MetricHistory, 'speed' | 'temperature' | 'errorCount'>
+  metric: keyof Pick<MetricHistory, 'output' | 'temperature' | 'faultCount'>
 ): 'increasing' | 'decreasing' | 'stable' {
   if (history.length < 3) return 'stable';
-  
   const recent = history.slice(-3);
   const first = recent[0][metric];
   const last = recent[recent.length - 1][metric];
   const diff = last - first;
-  
   if (Math.abs(diff) < 2) return 'stable';
   return diff > 0 ? 'increasing' : 'decreasing';
 }
 
-/**
- * Formats a metric value with appropriate unit
- */
 export function formatMetricValue(value: number, unit: string): string {
   return `${value.toFixed(1)}${unit}`;
 }
 
-/**
- * Calculates the color for a metric based on its value and thresholds
- */
 export function getMetricColor(
   value: number,
   thresholds: { critical: number; warning: number; healthy: number }
@@ -143,9 +98,6 @@ export function getMetricColor(
   return 'green';
 }
 
-/**
- * Calculates health color based on health percentage
- */
 export function getHealthColor(health: number): 'red' | 'amber' | 'green' {
   return getMetricColor(health, { critical: 30, warning: 70, healthy: 100 });
 }

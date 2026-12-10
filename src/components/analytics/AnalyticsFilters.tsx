@@ -37,7 +37,7 @@ export function AnalyticsFilters({
       transition={{ duration: 0.5 }}
     >
       {/* Header */}
-      <h2 className="text-2xl font-bold text-[#00FFB2] mb-6 font-[family-name:var(--font-orbitron)]">
+      <h2 className="text-2xl font-bold text-[#00FFB2] mb-6 font-[family-name:var(--font-outfit)]">
         📊 Analytics Filters
       </h2>
 
@@ -60,13 +60,13 @@ export function AnalyticsFilters({
 
         {/* Machine Selection */}
         <div>
-          <label className="block text-sm text-gray-400 mb-2">🔧 Machine</label>
+          <label className="block text-sm text-gray-400 mb-2">☀️ Inverter</label>
           <select
             value={selectedMachine}
             onChange={(e) => onMachineChange(e.target.value)}
             className="w-full bg-black/50 border border-[#00FFB2]/20 p-2 rounded-md text-white focus:border-[#00FFB2] focus:outline-none transition-colors"
           >
-            <option value="all">All Machines</option>
+            <option value="all">All Inverters</option>
             {machines.map((machine) => (
               <option key={machine.id} value={machine.id}>
                 {machine.name}
@@ -84,7 +84,7 @@ export function AnalyticsFilters({
             className="w-full bg-black/50 border border-[#00FFB2]/20 p-2 rounded-md text-white focus:border-[#00FFB2] focus:outline-none transition-colors"
           >
             <option value="power">Power (kW)</option>
-            <option value="speed">Speed (RPM)</option>
+            <option value="speed">Output (%)</option>
             <option value="health">Health (%)</option>
             <option value="temperature">Temperature (°C)</option>
             <option value="faults">Fault Count</option>
@@ -136,19 +136,19 @@ export function AnalyticsFilters({
         </h3>
         <div className="space-y-2 text-xs">
           <div className="flex justify-between">
-            <span className="text-gray-400">Total Machines:</span>
+            <span className="text-gray-400">Total Inverters:</span>
             <span className="text-white font-semibold">{machines.length}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-gray-400">Active:</span>
             <span className="text-[#00FFB2] font-semibold">
-              {machines.filter(m => m.status === 'running').length}
+              {machines.filter(m => m.status === 'online').length}
             </span>
           </div>
           <div className="flex justify-between">
             <span className="text-gray-400">Alerts:</span>
             <span className="text-[#ff3366] font-semibold">
-              {machines.filter(m => m.status === 'failed' || m.status === 'error').length}
+              {machines.filter(m => m.status === 'offline' || m.status === 'fault').length}
             </span>
           </div>
         </div>

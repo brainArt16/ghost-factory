@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Orbitron } from "next/font/google";
+import { Outfit, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/lib/context/AuthContext";
 import { FactoryProvider } from "@/lib/context/FactoryContext";
@@ -7,19 +7,19 @@ import { SimulationProvider } from "@/lib/context/SimulationContext";
 import { SoundProvider } from "@/lib/context/SoundContext";
 import PageTransition from "@/components/layout/PageTransition";
 
-const inter = Inter({
-  variable: "--font-inter",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
 });
 
-const orbitron = Orbitron({
-  variable: "--font-orbitron",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Ghost Factory Simulator",
-  description: "A haunted virtual factory dashboard where AI ghost agents manage erratic machines",
+  title: "Ghoslar",
+  description: "Solar plant monitoring and energy intelligence for your inverters and arrays.",
 };
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${orbitron.variable} antialiased font-sans`}
+        className={`${outfit.variable} ${dmSans.variable} antialiased font-sans`}
       >
         <AuthProvider>
           <SoundProvider>

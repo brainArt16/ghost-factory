@@ -13,15 +13,15 @@ import { useSound } from '@/lib/context/SoundContext';
 
 interface GhostMessageProps {
   message: GhostMessageType;
-  personality: 'helpful' | 'mischievous' | 'mysterious';
+  personality: 'proactive' | 'conservative' | 'analytical';
 }
 
 // Message type color mapping (constant, moved outside component)
-const typeColors = {
+const typeColors: Record<GhostMessageType['type'], string> = {
   info: 'border-blue-500/30 bg-blue-500/5',
   warning: 'border-amber-500/30 bg-amber-500/5',
-  repair: 'border-green-500/30 bg-green-500/5',
-  interference: 'border-purple-500/30 bg-purple-500/5',
+  recovery: 'border-green-500/30 bg-green-500/5',
+  alert: 'border-purple-500/30 bg-purple-500/5',
 };
 
 // Format timestamp helper
@@ -46,7 +46,7 @@ function GhostMessageComponent({ message, personality }: GhostMessageProps) {
 
   // Play sound when message appears
   React.useEffect(() => {
-    if (message.type === 'repair') {
+    if (message.type === 'recovery') {
       playMachineRepair();
     } else if (message.type === 'warning') {
       playWarning();
@@ -70,7 +70,7 @@ function GhostMessageComponent({ message, personality }: GhostMessageProps) {
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline gap-2 mb-1">
           <span className="text-sm font-medium text-white">
-            {message.ghostName}
+            {message.assistantName}
           </span>
           <span className="text-xs text-gray-500">
             {formattedTime}

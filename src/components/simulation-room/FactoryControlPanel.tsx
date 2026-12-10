@@ -32,18 +32,18 @@ export function FactoryControlPanel({ stats, messages }: FactoryControlPanelProp
       transition={{ duration: 0.5 }}
     >
       {/* Header */}
-      <h2 className="text-2xl font-bold text-[#00FFB2] mb-4 font-[family-name:var(--font-orbitron)]">
-        ⚙️ Simulation Control
+      <h2 className="text-2xl font-bold text-[#00FFB2] mb-4 font-[family-name:var(--font-outfit)]">
+        ☀️ Plant Control
       </h2>
 
       {/* Factory Overview */}
       <div className="mb-6 p-4 bg-[#141414] rounded-lg border border-[#00FFB2]/10">
         <h3 className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wide">
-          🧩 Factory Overview
+          🧩 Plant Overview
         </h3>
         <div className="space-y-2 text-sm">
           <div className="flex items-center justify-between">
-            <span className="text-gray-400">Total Machines:</span>
+            <span className="text-gray-400">Total Inverters:</span>
             <span className="font-bold text-white">{stats.total}</span>
           </div>
           <div className="flex items-center justify-between">

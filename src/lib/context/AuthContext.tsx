@@ -1,6 +1,5 @@
 /**
- * AuthContext - Simple authentication management
- * Handles user login/logout with localStorage persistence
+ * AuthContext - Simple authentication management for Ghoslar
  */
 
 'use client';
@@ -28,37 +27,36 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-// Demo users for the simulation
 const DEMO_USERS = [
   {
     id: '1',
-    name: 'Factory Manager',
-    email: 'manager@ghostfactory.com',
-    password: 'ghost123',
-    role: 'Manager',
-    avatar: 'FM',
+    name: 'Plant Owner',
+    email: 'owner@ghoslar.com',
+    password: 'solar123',
+    role: 'Owner',
+    avatar: 'PO',
     plan: 'professional' as const,
-    company: 'Ghost Factory Inc.',
+    company: 'Ghoslar Energy',
   },
   {
     id: '2',
-    name: 'System Admin',
-    email: 'admin@ghostfactory.com',
+    name: 'Installer Admin',
+    email: 'installer@ghoslar.com',
     password: 'admin123',
-    role: 'Admin',
-    avatar: 'SA',
+    role: 'Installer',
+    avatar: 'IA',
     plan: 'enterprise' as const,
-    company: 'Spectral Industries',
+    company: 'Ghoslar Partners',
   },
   {
     id: '3',
     name: 'Operator',
-    email: 'operator@ghostfactory.com',
+    email: 'operator@ghoslar.com',
     password: 'operator123',
     role: 'Operator',
     avatar: 'OP',
     plan: 'starter' as const,
-    company: 'Haunted Manufacturing',
+    company: 'Site Operations',
   },
 ];
 
@@ -67,29 +65,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
-  // Load user from localStorage on mount
   useEffect(() => {
-    const savedUser = localStorage.getItem('ghost-factory-user');
+    const savedUser = localStorage.getItem('ghoslar-user');
     if (savedUser) {
       try {
-        const userData = JSON.parse(savedUser);
-        setUser(userData);
+        setUser(JSON.parse(savedUser));
       } catch (e) {
         console.error('Failed to load user data:', e);
-        localStorage.removeItem('ghost-factory-user');
+        localStorage.removeItem('ghoslar-user');
       }
     }
     setIsLoading(false);
   }, []);
 
   const login = useCallback(async (email: string, password: string): Promise<boolean> => {
-    // Simulate API call delay
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, 500));
 
-    // Find matching user
-    const matchedUser = DEMO_USERS.find(
-      u => u.email === email && u.password === password
-    );
+    const matchedUser = DEMO_USERS.find((u) => u.email === email && u.password === password);
 
     if (matchedUser) {
       const userData: User = {
@@ -101,9 +93,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         plan: matchedUser.plan,
         company: matchedUser.company,
       };
-      
       setUser(userData);
-      localStorage.setItem('ghost-factory-user', JSON.stringify(userData));
+      localStorage.setItem('ghoslar-user', JSON.stringify(userData));
       return true;
     }
 
@@ -112,7 +103,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = useCallback(() => {
     setUser(null);
-    localStorage.removeItem('ghost-factory-user');
+    localStorage.removeItem('ghoslar-user');
     router.push('/login');
   }, [router]);
 

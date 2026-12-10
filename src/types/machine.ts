@@ -1,44 +1,56 @@
 /**
- * Machine type definitions for Ghost Factory Simulator
- * Requirements: 1.1, 4.1, 6.1
+ * Inverter type definitions for Ghoslar
  */
 
-export type MachineType = 'motor' | 'conveyor' | 'lamp';
+export type InverterType = 'string' | 'hybrid' | 'storage';
 
-export type MachineStatus = 'running' | 'idle' | 'error' | 'failed';
+export type InverterStatus = 'online' | 'idle' | 'fault' | 'offline';
 
-export type MachineMode = 'Auto' | 'Manual' | 'AI Assist';
+export type InverterMode = 'Auto' | 'Manual' | 'Assist';
 
-export interface MachineMetrics {
-  speed: number;        // 0-100 (RPM or %)
-  power: number;        // kW
+export interface InverterMetrics {
+  output: number;       // 0-100% AC output
+  power: number;        // kW live power
   temperature: number;  // Celsius
   health: number;       // 0-100%
-  errorCount: number;
+  faultCount: number;
 }
 
-export interface MachineParameters {
-  targetSpeed: number;  // 0-100%
+export interface InverterParameters {
+  targetOutput: number; // 0-100%
   targetPower: number;  // kW
-  load: number;         // kg
-  mode: MachineMode;
+  pvCapacity: number;   // kWp
+  mode: InverterMode;
 }
 
 export interface MetricHistory {
   timestamp: number;
-  speed: number;
+  output: number;
   temperature: number;
-  errorCount: number;
+  faultCount: number;
 }
 
-export interface Machine {
+export interface Inverter {
   id: string;
   name: string;
-  type: MachineType;
-  status: MachineStatus;
-  metrics: MachineMetrics;
-  parameters: MachineParameters;
-  ghostAgentId: string;
+  type: InverterType;
+  status: InverterStatus;
+  metrics: InverterMetrics;
+  parameters: InverterParameters;
+  assistantId: string;
   createdAt: number;
   updatedAt: number;
 }
+
+/** @deprecated Use InverterType */
+export type MachineType = InverterType;
+/** @deprecated Use InverterStatus */
+export type MachineStatus = InverterStatus;
+/** @deprecated Use InverterMode */
+export type MachineMode = InverterMode;
+/** @deprecated Use InverterMetrics */
+export type MachineMetrics = InverterMetrics;
+/** @deprecated Use InverterParameters */
+export type MachineParameters = InverterParameters;
+/** @deprecated Use Inverter */
+export type Machine = Inverter;

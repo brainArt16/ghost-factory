@@ -15,9 +15,9 @@ interface MachineModalProps {
 }
 
 const machineIcons: Record<string, string> = {
-  motor: '⚙️',
-  conveyor: '📦',
-  lamp: '💡',
+  string: '☀️',
+  hybrid: '🔋',
+  storage: '⚡',
 };
 
 export function MachineModal({ machine, onClose, metricsHistory }: MachineModalProps) {
@@ -28,7 +28,7 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
       minute: '2-digit',
       second: '2-digit',
     }),
-    power: point.speed,
+    output: point.output,
     temp: point.temperature,
   }));
 
@@ -53,11 +53,11 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
           <div className="flex items-center gap-3">
             <div className="text-4xl">{machineIcons[machine.type]}</div>
             <div>
-              <h3 className="text-xl font-bold text-[#00FFB2] font-[family-name:var(--font-orbitron)]">
+              <h3 className="text-xl font-bold text-[#00FFB2] font-[family-name:var(--font-outfit)]">
                 {machine.name}
               </h3>
               <p className="text-sm text-gray-400 capitalize">
-                {machine.type} Machine • ID: {machine.id.slice(-8)}
+                {machine.type} inverter • ID: {machine.id.slice(-8)}
               </p>
             </div>
           </div>
@@ -75,11 +75,11 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
             className={`
               inline-block px-3 py-1 rounded-full text-xs font-semibold
               ${
-                machine.status === 'running'
+                machine.status === 'online'
                   ? 'bg-[#00FFB2]/20 text-[#00FFB2] border border-[#00FFB2]/30'
-                  : machine.status === 'failed'
+                  : machine.status === 'offline'
                   ? 'bg-[#ff3366]/20 text-[#ff3366] border border-[#ff3366]/30'
-                  : machine.status === 'error'
+                  : machine.status === 'fault'
                   ? 'bg-[#ffaa00]/20 text-[#ffaa00] border border-[#ffaa00]/30'
                   : 'bg-[#666666]/20 text-[#666666] border border-[#666666]/30'
               }
@@ -92,9 +92,9 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
           <MetricCard
-            label="Speed"
-            value={Math.round(machine.metrics.speed)}
-            unit="RPM"
+            label="Output"
+            value={Math.round(machine.metrics.output)}
+            unit="%"
             color="#00FFB2"
           />
           <MetricCard
@@ -130,9 +130,9 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
           </h4>
           <div className="grid grid-cols-2 gap-3 text-sm">
             <div>
-              <span className="text-gray-400">Target Speed:</span>
+              <span className="text-gray-400">Target Output:</span>
               <span className="ml-2 text-white font-mono">
-                {machine.parameters.targetSpeed}%
+                {machine.parameters.targetOutput}%
               </span>
             </div>
             <div>
@@ -142,9 +142,9 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
               </span>
             </div>
             <div>
-              <span className="text-gray-400">Load:</span>
+              <span className="text-gray-400">PV Capacity:</span>
               <span className="ml-2 text-white font-mono">
-                {machine.parameters.load} kg
+                {machine.parameters.pvCapacity} kWp
               </span>
             </div>
             <div>
@@ -177,11 +177,11 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
                 />
                 <Line
                   type="monotone"
-                  dataKey="power"
+                  dataKey="output"
                   stroke="#00FFB2"
                   strokeWidth={2}
                   dot={false}
-                  name="Power"
+                  name="Output"
                 />
                 <Line
                   type="monotone"
@@ -204,12 +204,12 @@ export function MachineModal({ machine, onClose, metricsHistory }: MachineModalP
               <p className="text-xs text-gray-400 mb-1">AI Analysis</p>
               <p className="text-sm text-gray-200">
                 {machine.metrics.health > 80
-                  ? 'Machine operating optimally. No intervention needed.'
+                  ? 'Inverter operating optimally. No intervention needed.'
                   : machine.metrics.health > 50
                   ? 'Performance is acceptable. Monitor for degradation.'
                   : machine.metrics.health > 30
-                  ? 'Warning: Machine health declining. Maintenance recommended.'
-                  : 'Critical: Immediate repair required to prevent failure.'}
+                  ? 'Warning: Inverter health declining. Maintenance recommended.'
+                  : 'Critical: Address faults immediately to prevent offline state.'}
               </p>
               <div className="mt-2 flex items-center gap-2">
                 <span className="text-xs text-gray-500">Confidence:</span>

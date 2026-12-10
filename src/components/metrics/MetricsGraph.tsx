@@ -37,9 +37,9 @@ export function MetricsGraph({ metricsHistory }: MetricsGraphProps) {
         minute: '2-digit',
         second: '2-digit',
       }),
-      speed: point.speed,
+      output: point.output,
       temperature: point.temperature,
-      errors: point.errorCount,
+      errors: point.faultCount,
     }));
   }, [metricsHistory]);
 
@@ -88,11 +88,11 @@ export function MetricsGraph({ metricsHistory }: MetricsGraphProps) {
           />
           <Line
             type="monotone"
-            dataKey="speed"
+            dataKey="output"
             stroke="#00FFB2"
             strokeWidth={2}
             dot={false}
-            name="Speed (%)"
+            name="Output (%)"
             animationDuration={500}
             isAnimationActive={true}
           />

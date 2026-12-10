@@ -1,258 +1,222 @@
 /**
- * GhostAgentSimulator - Implements autonomous ghost agent behavior
- * Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 5.3, 6.4
+ * EnergyAssistantSimulator - Autonomous energy assistant behavior
  */
 
-import type { Machine } from '@/types/machine';
-import type { 
-  GhostAgent, 
-  GhostAction, 
-  GhostMessage, 
-  GhostPersonality,
-  GhostActionType,
-  GhostMessageType
+import type { Inverter } from '@/types/machine';
+import type {
+  EnergyAssistant,
+  AssistantAction,
+  AssistantMessage,
+  AssistantPersonality,
+  AssistantActionType,
+  AssistantMessageType,
 } from '@/types/ghost';
 
-export class GhostAgentSimulator {
-  private agent: GhostAgent;
+export class EnergyAssistantSimulator {
+  private agent: EnergyAssistant;
 
-  constructor(agent: GhostAgent) {
+  constructor(agent: EnergyAssistant) {
     this.agent = { ...agent };
   }
 
-  /**
-   * Evaluate machine state and decide on action
-   * Requirements: 2.1, 2.2, 2.4 - Monitor health and trigger repairs
-   * @param machine The machine to evaluate
-   * @returns Ghost action or null if no action needed
-   */
-  evaluate(machine: Machine): GhostAction | null {
-    const { metrics } = machine;
-
-    // Check if repair is needed (health < 30%)
-    if (this.shouldRepair(machine)) {
+  evaluate(inverter: Inverter): AssistantAction | null {
+    if (this.shouldRecover(inverter)) {
       return {
-        type: 'repair',
-        machineId: machine.id,
-        impact: 10 + Math.random() * 20, // 10-30% repair
-        reason: 'Machine health critical',
+        type: 'optimize',
+        inverterId: inverter.id,
+        impact: 10 + Math.random() * 20,
+        reason: 'Inverter health critical — initiating recovery',
       };
     }
 
-    // Check if ghost should interfere (personality-driven)
-    if (this.shouldInterfere(machine)) {
-      const interferenceType = this.agent.personality === 'mischievous' ? 'sabotage' : 'optimize';
+    if (this.shouldAlert(inverter)) {
       return {
-        type: interferenceType,
-        machineId: machine.id,
-        impact: 5 + Math.random() * 15, // 5-20% impact
-        reason: this.getInterferenceReason(interferenceType),
+        type: 'alert',
+        inverterId: inverter.id,
+        impact: 0,
+        reason: 'Fault or thermal condition detected',
       };
     }
 
-    // Monitor mode - no action
+    if (this.shouldAct(inverter)) {
+      const actionType: AssistantActionType =
+        this.agent.personality === 'conservative' ? 'derate' : 'optimize';
+      return {
+        type: actionType,
+        inverterId: inverter.id,
+        impact: 5 + Math.random() * 15,
+        reason: this.getActionReason(actionType),
+      };
+    }
+
     if (Math.random() < 0.2) {
       return {
         type: 'monitor',
-        machineId: machine.id,
+        inverterId: inverter.id,
         impact: 0,
-        reason: 'Routine monitoring',
+        reason: 'Routine plant monitoring',
       };
     }
 
     return null;
   }
 
-  /**
-   * Generate a message based on action and machine state
-   * Requirements: 2.3, 5.3 - Personality-driven message generation
-   * @param action The action being taken
-   * @param machine The machine being acted upon
-   * @returns Ghost message
-   */
-  generateMessage(action: GhostAction, machine: Machine): GhostMessage {
-    const content = this.getPersonalityResponse(action, machine);
-    const messageType = this.getMessageType(action.type);
-
+  generateMessage(action: AssistantAction, inverter: Inverter): AssistantMessage {
     return {
       id: this.generateId(),
-      ghostId: this.agent.id,
-      ghostName: this.agent.name,
-      content,
+      assistantId: this.agent.id,
+      assistantName: this.agent.name,
+      content: this.getPersonalityResponse(action, inverter),
       timestamp: Date.now(),
-      type: messageType,
+      type: this.getMessageType(action.type),
     };
   }
 
-  /**
-   * Get current agent state
-   */
-  getAgent(): GhostAgent {
+  getAgent(): EnergyAssistant {
     return { ...this.agent };
   }
 
-  /**
-   * Update agent's last action timestamp
-   */
   updateLastAction(): void {
     this.agent.lastAction = Date.now();
   }
 
-  /**
-   * Check if machine needs repair
-   * Requirements: 2.2 - Health below 30% threshold
-   */
-  private shouldRepair(machine: Machine): boolean {
-    return machine.metrics.health < 30 && machine.status !== 'failed';
+  private shouldRecover(inverter: Inverter): boolean {
+    return inverter.metrics.health < 30 && inverter.status !== 'offline';
   }
 
-  /**
-   * Check if ghost should interfere with machine
-   * Requirements: 6.4 - Ghost interference events
-   */
-  private shouldInterfere(machine: Machine): boolean {
-    // Mischievous ghosts interfere more often
-    const baseChance = this.agent.personality === 'mischievous' ? 0.3 : 0.15;
-    
-    // Higher chance if machine is healthy (more fun to mess with)
-    const healthFactor = machine.metrics.health / 100;
-    
-    // Cooldown - don't interfere too frequently
+  private shouldAlert(inverter: Inverter): boolean {
+    return (
+      inverter.status === 'fault' ||
+      inverter.metrics.temperature > 85 ||
+      inverter.metrics.faultCount > 5
+    );
+  }
+
+  private shouldAct(inverter: Inverter): boolean {
+    const baseChance =
+      this.agent.personality === 'proactive'
+        ? 0.28
+        : this.agent.personality === 'analytical'
+          ? 0.18
+          : 0.12;
+
+    const healthFactor = inverter.metrics.health / 100;
     const timeSinceLastAction = Date.now() - this.agent.lastAction;
-    const cooldownPassed = timeSinceLastAction > 10000; // 10 seconds
-    
+    const cooldownPassed = timeSinceLastAction > 10000;
+
     return cooldownPassed && Math.random() < baseChance * healthFactor;
   }
 
-  /**
-   * Get personality-driven response message
-   * Requirements: 2.3 - Personality-driven language
-   */
-  private getPersonalityResponse(action: GhostAction, machine: Machine): string {
+  private getPersonalityResponse(action: AssistantAction, inverter: Inverter): string {
     const { personality } = this.agent;
     const { type } = action;
-    const health = machine.metrics.health;
+    const health = inverter.metrics.health;
+    const power = inverter.metrics.power.toFixed(1);
 
-    // Repair messages
-    if (type === 'repair') {
-      const repairMessages = {
-        helpful: [
-          `Don't worry! I'm fixing ${machine.name}. Health was at ${health.toFixed(1)}%.`,
-          `Repairing ${machine.name} now. This should help!`,
-          `I've got this! Restoring ${machine.name}'s health.`,
-        ],
-        mischievous: [
-          `Fine, fine... I'll fix ${machine.name}. But only because I broke it first! 😈`,
-          `Oops, maybe I went too far. Repairing ${machine.name}...`,
-          `I suppose I should fix this mess at ${machine.name}...`,
-        ],
-        mysterious: [
-          `The spirits guide my hand... ${machine.name} shall be restored.`,
-          `Ancient energies flow through ${machine.name}... healing begins.`,
-          `I sense ${machine.name}'s pain... repair commencing.`,
-        ],
-      };
-      return this.randomChoice(repairMessages[personality]);
-    }
-
-    // Sabotage messages
-    if (type === 'sabotage') {
-      const sabotageMessages = {
-        helpful: [
-          `Testing ${machine.name}'s resilience... for science!`,
-          `Running a stress test on ${machine.name}.`,
-        ],
-        mischievous: [
-          `Hehe... let's see what happens if I tweak ${machine.name} a bit! 👻`,
-          `Time for some fun with ${machine.name}!`,
-          `Ooh, what does this button do on ${machine.name}?`,
-        ],
-        mysterious: [
-          `The darkness calls... ${machine.name} feels my presence.`,
-          `Chaos stirs within ${machine.name}...`,
-        ],
-      };
-      return this.randomChoice(sabotageMessages[personality]);
-    }
-
-    // Optimize messages
     if (type === 'optimize') {
-      const optimizeMessages = {
-        helpful: [
-          `Optimizing ${machine.name} for better performance!`,
-          `I've made some improvements to ${machine.name}.`,
-          `${machine.name} should run more efficiently now.`,
+      const messages: Record<AssistantPersonality, string[]> = {
+        proactive: [
+          `Boosting ${inverter.name} — restoring health from ${health.toFixed(1)}%.`,
+          `Optimizing MPPT on ${inverter.name}. Output should climb shortly.`,
+          `Recovery sequence on ${inverter.name} complete. Live power ${power} kW.`,
         ],
-        mischievous: [
-          `Made ${machine.name} a bit more... interesting!`,
-          `Tweaked ${machine.name}. You're welcome! 😏`,
+        conservative: [
+          `Stabilizing ${inverter.name} within safe operating limits.`,
+          `Applied gentle recovery to ${inverter.name} (health ${health.toFixed(1)}%).`,
         ],
-        mysterious: [
-          `The ethereal energies align... ${machine.name} is enhanced.`,
-          `I have bestowed my blessing upon ${machine.name}.`,
+        analytical: [
+          `${inverter.name}: health ${health.toFixed(1)}% → recovery delta +${action.impact.toFixed(0)}%.`,
+          `Efficiency pass on ${inverter.name}; power now ${power} kW.`,
         ],
       };
-      return this.randomChoice(optimizeMessages[personality]);
+      return this.randomChoice(messages[personality]);
     }
 
-    // Monitor messages
-    const monitorMessages = {
-      helpful: [
-        `${machine.name} is running at ${health.toFixed(1)}% health. Looking good!`,
-        `Checking on ${machine.name}... all systems nominal.`,
-        `${machine.name} status: ${machine.status}. I'm keeping watch.`,
+    if (type === 'alert') {
+      const messages: Record<AssistantPersonality, string[]> = {
+        proactive: [
+          `Alert: ${inverter.name} needs attention — check faults and temperature.`,
+          `${inverter.name} is in a fault state. Recommend inspection.`,
+        ],
+        conservative: [
+          `Caution on ${inverter.name}: holding output until conditions improve.`,
+          `${inverter.name} thermal/fault threshold exceeded.`,
+        ],
+        analytical: [
+          `${inverter.name}: status=${inverter.status}, temp=${inverter.metrics.temperature.toFixed(1)}°C, faults=${inverter.metrics.faultCount}.`,
+        ],
+      };
+      return this.randomChoice(messages[personality]);
+    }
+
+    if (type === 'derate') {
+      const messages: Record<AssistantPersonality, string[]> = {
+        proactive: [
+          `Temporarily derating ${inverter.name} to protect hardware.`,
+        ],
+        conservative: [
+          `Derating ${inverter.name} to preserve lifetime and avoid trip.`,
+          `Reduced target on ${inverter.name} until temps normalize.`,
+        ],
+        analytical: [
+          `${inverter.name} derate applied (−${action.impact.toFixed(0)}% stress).`,
+        ],
+      };
+      return this.randomChoice(messages[personality]);
+    }
+
+    const monitor: Record<AssistantPersonality, string[]> = {
+      proactive: [
+        `${inverter.name} online at ${power} kW — looking solid.`,
+        `Plant check: ${inverter.name} health ${health.toFixed(1)}%.`,
       ],
-      mischievous: [
-        `Just floating by ${machine.name}... nothing suspicious here! 👀`,
-        `Hmm, ${machine.name} looks interesting today...`,
-        `Watching ${machine.name}... planning my next move!`,
+      conservative: [
+        `Monitoring ${inverter.name}. No aggressive changes.`,
+        `${inverter.name} within envelope (${inverter.status}).`,
       ],
-      mysterious: [
-        `I observe ${machine.name} from the shadows...`,
-        `The spirits whisper of ${machine.name}'s fate...`,
-        `${machine.name}'s aura reveals much...`,
+      analytical: [
+        `${inverter.name}: output ${inverter.metrics.output.toFixed(1)}%, ${power} kW, health ${health.toFixed(1)}%.`,
       ],
     };
-    return this.randomChoice(monitorMessages[personality]);
+    return this.randomChoice(monitor[personality]);
   }
 
-  /**
-   * Get interference reason based on action type
-   */
-  private getInterferenceReason(type: GhostActionType): string {
-    const reasons = {
-      sabotage: 'Feeling mischievous',
-      optimize: 'Improving efficiency',
-      repair: 'Emergency repair',
+  private getActionReason(type: AssistantActionType): string {
+    const reasons: Record<AssistantActionType, string> = {
+      optimize: 'Improving generation efficiency',
+      alert: 'Fault or thermal alert',
+      derate: 'Protective derating',
       monitor: 'Routine check',
     };
-    return reasons[type] || 'Unknown reason';
+    return reasons[type];
   }
 
-  /**
-   * Get message type based on action type
-   */
-  private getMessageType(actionType: GhostActionType): GhostMessageType {
-    const typeMap: Record<GhostActionType, GhostMessageType> = {
-      repair: 'repair',
-      sabotage: 'interference',
-      optimize: 'info',
+  private getMessageType(actionType: AssistantActionType): AssistantMessageType {
+    const typeMap: Record<AssistantActionType, AssistantMessageType> = {
+      optimize: 'recovery',
+      alert: 'alert',
+      derate: 'warning',
       monitor: 'info',
     };
-    return typeMap[actionType] || 'info';
+    return typeMap[actionType];
   }
 
-  /**
-   * Get random choice from array
-   */
   private randomChoice<T>(array: T[]): T {
     return array[Math.floor(Math.random() * array.length)];
   }
 
-  /**
-   * Generate unique ID
-   */
   private generateId(): string {
-    return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+  }
+}
+
+/** @deprecated Use EnergyAssistantSimulator */
+export class GhostAgentSimulator extends EnergyAssistantSimulator {
+  evaluate(machine: Inverter): AssistantAction | null {
+    return super.evaluate(machine);
+  }
+
+  generateMessage(action: AssistantAction, machine: Inverter): AssistantMessage {
+    return super.generateMessage(action, machine);
   }
 }

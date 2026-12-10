@@ -24,11 +24,11 @@ export default function DashboardPage() {
   const { updateMachineParameters } = useSimulation();
 
   // Convert machines Map to array for rendering
-  const machinesArray = Array.from(state.machines.values());
+  const machinesArray = Array.from(state.inverters.values());
   
   // Get selected machine
   const selectedMachine = selectedMachineId 
-    ? state.machines.get(selectedMachineId) || null 
+    ? state.inverters.get(selectedMachineId) || null 
     : null;
 
   // Handle machine selection
@@ -49,11 +49,11 @@ export default function DashboardPage() {
           <div className="mb-4 md:mb-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold text-white font-[family-name:var(--font-orbitron)]">
-                  👻 Ghost Factory Dashboard
+                <h1 className="text-2xl md:text-3xl font-bold text-white font-[family-name:var(--font-outfit)]">
+                  ☀️ Ghoslar Overview
                 </h1>
                 <p className="text-sm md:text-base text-gray-400 mt-1">
-                  Monitor your haunted factory operations
+                  Monitor live solar plant operations
                 </p>
               </div>
               <div className="w-full sm:w-auto">
@@ -71,8 +71,8 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">🌕</span>
-                  <span className="text-xs text-gray-400">Total Machines</span>
+                  <span className="text-lg">☀️</span>
+                  <span className="text-xs text-gray-400">Total Inverters</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-white">{machinesArray.length}</p>
               </motion.div>
@@ -85,11 +85,11 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">🕯️</span>
-                  <span className="text-xs text-gray-400">Running</span>
+                  <span className="text-lg">⚡</span>
+                  <span className="text-xs text-gray-400">Online</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-[#00FFB2]">
-                  {machinesArray.filter(m => m.status === 'running').length}
+                  {machinesArray.filter(m => m.status === 'online').length}
                 </p>
               </motion.div>
 
@@ -101,11 +101,11 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">☠️</span>
-                  <span className="text-xs text-gray-400">Failed</span>
+                  <span className="text-lg">🚨</span>
+                  <span className="text-xs text-gray-400">Offline</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-[#ff3366]">
-                  {machinesArray.filter(m => m.status === 'failed').length}
+                  {machinesArray.filter(m => m.status === 'offline').length}
                 </p>
               </motion.div>
 
@@ -117,7 +117,7 @@ export default function DashboardPage() {
                 className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-3 md:p-4 hover:border-[#00FFB2]/40 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">🖤</span>
+                  <span className="text-lg">💚</span>
                   <span className="text-xs text-gray-400">Avg Health</span>
                 </div>
                 <p className="text-xl md:text-2xl font-bold text-white">
@@ -135,8 +135,8 @@ export default function DashboardPage() {
             <div className="lg:col-span-2 space-y-4 md:space-y-6 overflow-auto">
               {/* Machine List */}
               <div className="md:mb-10">
-                <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-8 font-[family-name:var(--font-orbitron)]">
-                  Factory Machines
+                <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-8 font-[family-name:var(--font-outfit)]">
+                  Plant Inverters
                 </h2>
                 {machinesArray.length > 0 ? (
                   <MachineList
@@ -146,10 +146,10 @@ export default function DashboardPage() {
                   />
                 ) : (
                   <div className="bg-[#1A1A1A] border border-[#00FFB2]/20 rounded-lg p-8 text-center">
-                    <div className="text-6xl mb-4">👻</div>
-                    <h3 className="text-xl font-semibold text-white mb-2">No Machines Yet</h3>
+                    <div className="text-6xl mb-4">☀️</div>
+                    <h3 className="text-xl font-semibold text-white mb-2">No Inverters Yet</h3>
                     <p className="text-gray-400 mb-4">
-                      Start the simulation to initialize your haunted factory machines
+                      Start monitoring to initialize your plant inverters
                     </p>
                     <div className="inline-block">
                       <SimulationControlButtons />
@@ -167,15 +167,15 @@ export default function DashboardPage() {
                   className="sticky top-0 z-10"
                 >
                   <div className="bg-[#111111]/95 backdrop-blur-sm pb-3 md:pb-4">
-                    <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-4 font-[family-name:var(--font-orbitron)]">
-                      Machine Details
+                    <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-4 font-[family-name:var(--font-outfit)]">
+                      Inverter Details
                     </h2>
                   </div>
                   <div className="max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
                     <MachineDetailsPanel machine={selectedMachine}>
                       {/* Simulation Controls */}
                       <div>
-                        <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 font-[family-name:var(--font-orbitron)]">
+                        <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 font-[family-name:var(--font-outfit)]">
                           Control Parameters
                         </h3>
                         <SimulationControls
@@ -187,7 +187,7 @@ export default function DashboardPage() {
 
                       {/* Metrics Graph */}
                       <div>
-                        <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 font-[family-name:var(--font-orbitron)]">
+                        <h3 className="text-base md:text-lg font-semibold text-white mb-2 md:mb-3 font-[family-name:var(--font-outfit)]">
                           Performance Metrics
                         </h3>
                         <MetricsGraph
@@ -206,14 +206,14 @@ export default function DashboardPage() {
             <div className="lg:col-span-1 min-h-[400px] lg:min-h-0">
               <div className="lg:sticky lg:top-0">
                 <div className="bg-[#111111]/95 backdrop-blur-sm pb-3 md:pb-4">
-                  <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-4 font-[family-name:var(--font-orbitron)]">
-                    Ghost Communications
+                  <h2 className="text-lg md:text-xl font-semibold text-white mb-3 md:mb-4 font-[family-name:var(--font-outfit)]">
+                    Energy Assistant Feed
                   </h2>
                 </div>
                 <div className="h-[400px] lg:h-[calc(100vh-200px)]">
                   <GhostChatPanel
                     messages={state.messages}
-                    ghostAgents={state.ghostAgents}
+                    assistants={state.assistants}
                   />
                 </div>
               </div>

@@ -12,7 +12,6 @@ export default function LogoutPage() {
   const { logout } = useAuth();
 
   useEffect(() => {
-    // Perform logout after a brief delay
     const timer = setTimeout(() => {
       logout();
     }, 1000);
@@ -29,24 +28,24 @@ export default function LogoutPage() {
         className="text-center"
       >
         <motion.div
-          animate={{ 
+          animate={{
             rotate: [0, 10, -10, 0],
-            scale: [1, 1.1, 1]
+            scale: [1, 1.1, 1],
           }}
-          transition={{ 
+          transition={{
             duration: 1,
             repeat: Infinity,
-            ease: "easeInOut"
+            ease: 'easeInOut',
           }}
           className="text-6xl mb-4"
         >
-          👻
+          ☀️
         </motion.div>
-        <h1 className="text-2xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-orbitron)]">
+        <h1 className="text-2xl font-bold text-[#00FFB2] mb-2 font-[family-name:var(--font-outfit)]">
           Logging Out...
         </h1>
         <p className="text-gray-400 text-sm">
-          The ghosts are saying goodbye
+          Securing your Ghoslar session
         </p>
       </motion.div>
     </div>

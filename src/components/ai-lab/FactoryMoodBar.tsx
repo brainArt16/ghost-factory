@@ -29,7 +29,7 @@ const moodConfig = {
     label: 'Unstable',
     color: '#ffaa00',
     icon: '⚠️',
-    description: 'Some machines need attention',
+    description: 'Some inverters need attention',
   },
   chaotic: {
     label: 'Chaotic',
@@ -79,7 +79,7 @@ export function FactoryMoodBar({ mood, isRunning }: FactoryMoodBarProps) {
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Factory Mood */}
         <div className="flex items-center gap-3">
-          <span className="text-sm text-gray-500">Factory Mood:</span>
+          <span className="text-sm text-gray-500">Plant Mood:</span>
           <motion.div
             className="flex items-center gap-2 px-3 py-1.5 rounded-lg border"
             style={{
@@ -149,10 +149,9 @@ export function FactoryMoodBar({ mood, isRunning }: FactoryMoodBarProps) {
             <span>AI: {isRunning ? 'Active' : 'Standby'}</span>
           </div>
 
-          {/* Ghost Agents */}
           <div className="flex items-center gap-2">
-            <span>👻</span>
-            <span>Agents: Online</span>
+            <span>⚡</span>
+            <span>Assistants: Online</span>
           </div>
         </div>
       </div>

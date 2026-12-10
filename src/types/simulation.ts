@@ -1,28 +1,36 @@
 /**
- * Simulation state and configuration type definitions for Ghost Factory Simulator
- * Requirements: 3.2, 6.1
+ * Plant simulation state and configuration for Ghoslar
  */
 
-import type { Machine, MachineType, MetricHistory } from './machine';
-import type { GhostAgent, GhostMessage } from './ghost';
+import type { Inverter, InverterType, MetricHistory } from './machine';
+import type { EnergyAssistant, AssistantMessage } from './ghost';
 
 export type SimulationStatus = 'stopped' | 'running' | 'paused';
 
 export interface SimulationState {
   sessionId: string;
   status: SimulationStatus;
-  machines: Map<string, Machine>;
-  ghostAgents: Map<string, GhostAgent>;
-  messages: GhostMessage[];
+  inverters: Map<string, Inverter>;
+  assistants: Map<string, EnergyAssistant>;
+  messages: AssistantMessage[];
   metricsHistory: Map<string, MetricHistory[]>;
   startTime: number | null;
   elapsedTime: number;
 }
 
-export interface FactoryConfig {
-  initialMachines: number;
-  machineTypes: MachineType[];
-  failureRate: number;      // 0-1
-  repairRate: number;        // 0-1
-  updateInterval: number;    // milliseconds
+export interface PlantConfig {
+  initialInverters: number;
+  inverterTypes: InverterType[];
+  faultRate: number;       // 0-1
+  recoveryRate: number;    // 0-1
+  updateInterval: number;  // milliseconds
 }
+
+/** @deprecated Use PlantConfig */
+export type FactoryConfig = PlantConfig;
+
+/** Compatibility accessors for legacy field names */
+export type SimulationStateLegacy = SimulationState & {
+  machines: Map<string, Inverter>;
+  ghostAgents: Map<string, EnergyAssistant>;
+};

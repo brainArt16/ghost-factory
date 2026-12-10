@@ -1,30 +1,24 @@
 /**
- * GhostAvatar component - Displays ghost icon with personality-based styling
- * Requirements: 5.4
+ * GhostAvatar — energy assistant avatar (legacy component name)
  */
 
 'use client';
 
 import React from 'react';
-import type { GhostPersonality } from '@/types/ghost';
+import type { AssistantPersonality } from '@/types/ghost';
 
 interface GhostAvatarProps {
-  personality: GhostPersonality;
+  personality: AssistantPersonality;
   size?: 'sm' | 'md' | 'lg';
 }
 
-/**
- * GhostAvatar component displays a ghost emoji with personality-based colors
- */
 export function GhostAvatar({ personality, size = 'md' }: GhostAvatarProps) {
-  // Personality-based color mapping
-  const colorClasses = {
-    helpful: 'bg-green-500/20 text-green-400 border-green-500/40',
-    mischievous: 'bg-orange-500/20 text-orange-400 border-orange-500/40',
-    mysterious: 'bg-purple-500/20 text-purple-400 border-purple-500/40',
+  const colorClasses: Record<AssistantPersonality, string> = {
+    proactive: 'bg-green-500/20 text-green-400 border-green-500/40',
+    conservative: 'bg-teal-500/20 text-teal-400 border-teal-500/40',
+    analytical: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40',
   };
 
-  // Size mapping
   const sizeClasses = {
     sm: 'w-8 h-8 text-lg',
     md: 'w-10 h-10 text-xl',
@@ -44,7 +38,7 @@ export function GhostAvatar({ personality, size = 'md' }: GhostAvatarProps) {
         flex-shrink-0
       `}
     >
-      👻
+      ☀️
     </div>
   );
 }

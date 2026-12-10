@@ -34,8 +34,8 @@ export function MachineOrb({
 }: MachineOrbProps) {
   // Determine color based on status and health
   const getOrbColor = () => {
-    if (machine.status === 'failed') return '#ff3366';
-    if (machine.status === 'error') return '#ff6b35';
+    if (machine.status === 'offline') return '#ff3366';
+    if (machine.status === 'fault') return '#ff6b35';
     if (machine.metrics.health < 30) return '#ffaa00';
     return '#00FFB2';
   };
@@ -131,7 +131,7 @@ export function MachineOrb({
         )}
 
         {/* Alert indicator */}
-        {(machine.status === 'failed' || machine.status === 'error') && (
+        {(machine.status === 'offline' || machine.status === 'fault') && (
           <motion.div
             className="absolute top-1 right-1 w-3 h-3 bg-[#ff3366] rounded-full"
             animate={{

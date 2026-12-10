@@ -32,10 +32,10 @@ const machineIcons: Record<string, string> = {
 
 // Status-based colors for glow effects
 const statusColors: Record<string, string> = {
-  running: '#00FFB2',   // Neon green
-  idle: '#ffaa00',      // Amber
-  error: '#ff6b35',     // Orange
-  failed: '#ff3366',    // Red
+  online: '#00FFB2',
+  idle: '#ffaa00',
+  fault: '#ff6b35',
+  offline: '#ff3366',
 };
 
 function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps) {
@@ -45,9 +45,9 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
   
   // Play sound when machine fails
   useEffect(() => {
-    if (prevStatusRef.current !== 'failed' && machine.status === 'failed') {
+    if (prevStatusRef.current !== 'offline' && machine.status === 'offline') {
       playMachineFailure();
-    } else if (prevStatusRef.current !== 'error' && machine.status === 'error') {
+    } else if (prevStatusRef.current !== 'fault' && machine.status === 'fault') {
       playWarning();
     }
     prevStatusRef.current = machine.status;
@@ -180,9 +180,9 @@ function MachineCard({ machine, onClick, isSelected = false }: MachineCardProps)
       {/* Metrics Gauges */}
       <div className="grid grid-cols-2 gap-4">
         <MachineGauge
-          value={machine.metrics.speed}
+          value={machine.metrics.output}
           max={100}
-          label="Speed"
+          label="Output"
           unit="%"
         />
         <MachineGauge
@@ -259,7 +259,7 @@ export default memo(MachineCard, (prevProps, nextProps) => {
   return (
     prevProps.machine.id === nextProps.machine.id &&
     prevProps.machine.status === nextProps.machine.status &&
-    prevProps.machine.metrics.speed === nextProps.machine.metrics.speed &&
+    prevProps.machine.metrics.output === nextProps.machine.metrics.output &&
     prevProps.machine.metrics.power === nextProps.machine.metrics.power &&
     prevProps.machine.metrics.temperature === nextProps.machine.metrics.temperature &&
     prevProps.machine.metrics.health === nextProps.machine.metrics.health &&

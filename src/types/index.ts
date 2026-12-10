@@ -1,20 +1,30 @@
 /**
- * Central export for all Ghost Factory Simulator types
+ * Central export for all Ghoslar types
  */
 
-// Machine types
 export type {
+  InverterType,
+  InverterStatus,
+  InverterMode,
+  InverterMetrics,
+  InverterParameters,
+  MetricHistory,
+  Inverter,
   MachineType,
   MachineStatus,
   MachineMode,
   MachineMetrics,
   MachineParameters,
-  MetricHistory,
   Machine,
 } from './machine';
 
-// Ghost types
 export type {
+  AssistantPersonality,
+  AssistantMessageType,
+  AssistantActionType,
+  EnergyAssistant,
+  AssistantMessage,
+  AssistantAction,
   GhostPersonality,
   GhostMessageType,
   GhostActionType,
@@ -23,9 +33,9 @@ export type {
   GhostAction,
 } from './ghost';
 
-// Simulation types
 export type {
   SimulationStatus,
   SimulationState,
+  PlantConfig,
   FactoryConfig,
 } from './simulation';
