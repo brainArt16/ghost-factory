@@ -13,11 +13,15 @@ Solar plant monitoring portal for simulated inverters and energy assistants. Goo
 ## Pages
 
 - **Login** (`/login`) — Demo accounts below
-- **Overview** (`/`) — Plant control center
+- **Workspaces** (`/workspaces`) — Portfolios; each workspace holds multiple sites
+- **Overview** (`/`) — Active site control center
 - **Plant Map** (`/plant`) — Live inverter map
+- **Energy Flow** (`/flow`) — Panel / inverter / battery / grid diagram
 - **Energy Assistant** (`/assistant`) — Insights and assistant console
 - **Analytics** (`/analytics`) — Performance graphs
 - **Settings** (`/settings`) — Configuration
+
+Use the navbar switcher to change workspace and site. Seed data includes Coastal Portfolio and Inland Utility with multiple sites.
 
 Legacy paths `/simulation-room` and `/ai-lab` redirect to `/plant` and `/assistant`.
 

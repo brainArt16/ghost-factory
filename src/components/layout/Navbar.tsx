@@ -16,6 +16,7 @@ import {
   RiSettings3Line,
   RiLogoutBoxRLine,
 } from '@/components/ui/icons';
+import { WorkspaceSwitcher } from '@/components/workspace';
 
 export function Navbar() {
   const { state } = useFactory();
@@ -49,13 +50,14 @@ export function Navbar() {
   return (
     <nav className="h-16 bg-[#121212] border-b-2 border-[#00FFB2] flex items-center justify-between px-6">
       {/* Logo and Branding */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 min-w-0">
         <RiSunLine size={28} className="shrink-0 text-[#00FFB2]" aria-hidden />
-        <h1 className="text-xl font-bold text-white">Ghoslar</h1>
+        <h1 className="text-xl font-bold text-white hidden sm:block">Ghoslar</h1>
+        <WorkspaceSwitcher />
       </div>
 
       {/* System Status Indicator */}
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-3 sm:gap-6">
         <div className="flex items-center gap-2">
           <div
             className={`w-2 h-2 rounded-full ${

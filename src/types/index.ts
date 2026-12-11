@@ -39,3 +39,5 @@ export type {
   PlantConfig,
   FactoryConfig,
 } from './simulation';
+
+export type { SiteStatus, Site, Workspace, WorkspaceState } from './workspace';

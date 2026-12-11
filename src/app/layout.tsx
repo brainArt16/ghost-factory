@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/lib/context/AuthContext";
+import { WorkspaceProvider } from "@/lib/context/WorkspaceContext";
 import { FactoryProvider } from "@/lib/context/FactoryContext";
 import { SimulationProvider } from "@/lib/context/SimulationContext";
 import { SoundProvider } from "@/lib/context/SoundContext";
@@ -33,15 +34,17 @@ export default function RootLayout({
         className={`${outfit.variable} ${dmSans.variable} antialiased font-sans`}
       >
         <AuthProvider>
-          <SoundProvider>
-            <FactoryProvider>
-              <SimulationProvider>
-                <PageTransition>
-                  {children}
-                </PageTransition>
-              </SimulationProvider>
-            </FactoryProvider>
-          </SoundProvider>
+          <WorkspaceProvider>
+            <SoundProvider>
+              <FactoryProvider>
+                <SimulationProvider>
+                  <PageTransition>
+                    {children}
+                  </PageTransition>
+                </SimulationProvider>
+              </FactoryProvider>
+            </SoundProvider>
+          </WorkspaceProvider>
         </AuthProvider>
       </body>
     </html>

@@ -15,8 +15,10 @@ import SimulationControlButtons from '@/components/simulation/SimulationControlB
 import SimulationControls from '@/components/simulation/SimulationControls';
 import { MetricsGraph } from '@/components/metrics/MetricsGraph';
 import { GhostlyWelcome } from '@/components/dashboard/GhostlyWelcome';
+import { EnergyFlowDiagram } from '@/components/energy';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
+import { useWorkspace } from '@/lib/context/WorkspaceContext';
 import {
   RiSunLine,
   RiFlashlightLine,
@@ -26,7 +28,8 @@ import {
 
 export default function DashboardPage() {
   const { state, selectedMachineId, selectMachine } = useFactory();
-  const { updateMachineParameters } = useSimulation();
+  const { updateMachineParameters, isRunning } = useSimulation();
+  const { activeWorkspace, activeSite } = useWorkspace();
 
   // Convert machines Map to array for rendering
   const machinesArray = Array.from(state.inverters.values());
@@ -52,10 +55,12 @@ export default function DashboardPage() {
               <div>
                 <h1 className="text-2xl md:text-3xl font-bold text-white font-[family-name:var(--font-outfit)] flex items-center gap-2">
                   <RiSunLine size={28} className="shrink-0 text-[#00FFB2]" aria-hidden />
-                  Ghoslar Overview
+                  {activeSite?.name ?? 'Site Overview'}
                 </h1>
                 <p className="text-sm md:text-base text-gray-400 mt-1">
-                  Monitor live solar plant operations
+                  {activeWorkspace
+                    ? `${activeWorkspace.name}${activeSite ? ` · ${activeSite.location}` : ''}`
+                    : 'Select a workspace and site to monitor'}
                 </p>
               </div>
               <div className="w-full sm:w-auto">
@@ -129,6 +134,14 @@ export default function DashboardPage() {
                 </p>
               </motion.div>
             </div>
+          </div>
+
+          <div className="mb-4 md:mb-6">
+            <EnergyFlowDiagram
+              inverters={machinesArray}
+              isRunning={isRunning || state.status === 'paused'}
+              compact
+            />
           </div>
 
           {/* Main grid layout - Responsive for mobile, tablet, and desktop */}

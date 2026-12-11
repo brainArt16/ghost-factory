@@ -14,12 +14,14 @@ import type { RemixIcon } from '@/components/ui/icons';
 import {
   RiDashboardLine,
   RiMap2Line,
+  RiFlowChart,
   RiBrainLine,
   RiLineChartLine,
   RiSettings3Line,
   RiLogoutBoxRLine,
   RiArrowLeftSLine,
   RiArrowRightSLine,
+  RiFolder3Line,
 } from '@/components/ui/icons';
 
 interface SidebarProps {
@@ -34,8 +36,10 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
+  { label: 'Workspaces', href: '/workspaces', icon: RiFolder3Line },
   { label: 'Overview', href: '/', icon: RiDashboardLine },
   { label: 'Plant Map', href: '/plant', icon: RiMap2Line },
+  { label: 'Energy Flow', href: '/flow', icon: RiFlowChart },
   { label: 'Energy Assistant', href: '/assistant', icon: RiBrainLine },
   { label: 'Analytics', href: '/analytics', icon: RiLineChartLine },
   { label: 'Settings', href: '/settings', icon: RiSettings3Line },

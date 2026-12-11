@@ -10,6 +10,7 @@ import { MainLayout } from '@/components/layout/MainLayout';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
 import { FactoryControlPanel, MachineOrb, MachineModal, AILinkIndicator } from '@/components/simulation-room';
+import { EnergyFlowDiagram } from '@/components/energy';
 import { RiSunLine } from '@/components/ui/icons';
 
 export default function PlantMapPage() {
@@ -75,7 +76,12 @@ export default function PlantMapPage() {
             </p>
           </motion.div>
 
-          <div className="flex-1 overflow-auto p-6">
+          <div className="flex-1 overflow-auto p-6 space-y-6">
+            <EnergyFlowDiagram
+              inverters={machines}
+              isRunning={isRunning || state.status === 'paused'}
+              compact
+            />
             {machines.length === 0 ? (
               <div className="h-full flex items-center justify-center">
                 <motion.div

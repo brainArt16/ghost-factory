@@ -62,6 +62,13 @@ export {
   RiTempHotLine,
   RiAddLine,
   RiCloseLine,
+  RiHome5Line,
+  RiBuilding2Line,
+  RiFlowChart,
+  RiShieldFlashLine,
+  RiBuilding4Line,
+  RiMapPinLine,
+  RiFolder3Line,
 } from '@remixicon/react';
 
 import {
