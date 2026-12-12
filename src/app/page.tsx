@@ -15,7 +15,7 @@ import SimulationControlButtons from '@/components/simulation/SimulationControlB
 import SimulationControls from '@/components/simulation/SimulationControls';
 import { MetricsGraph } from '@/components/metrics/MetricsGraph';
 import { GhostlyWelcome } from '@/components/dashboard/GhostlyWelcome';
-import { EnergyFlowDiagram } from '@/components/energy';
+import { SitesMap } from '@/components/workspace';
 import { useFactory } from '@/lib/context/FactoryContext';
 import { useSimulation } from '@/lib/context/SimulationContext';
 import { useWorkspace } from '@/lib/context/WorkspaceContext';
@@ -28,8 +28,8 @@ import {
 
 export default function DashboardPage() {
   const { state, selectedMachineId, selectMachine } = useFactory();
-  const { updateMachineParameters, isRunning } = useSimulation();
-  const { activeWorkspace, activeSite } = useWorkspace();
+  const { updateMachineParameters } = useSimulation();
+  const { activeWorkspace, activeSite, sites, workspaces, setActiveSite } = useWorkspace();
 
   // Convert machines Map to array for rendering
   const machinesArray = Array.from(state.inverters.values());
@@ -137,10 +137,11 @@ export default function DashboardPage() {
           </div>
 
           <div className="mb-4 md:mb-6">
-            <EnergyFlowDiagram
-              inverters={machinesArray}
-              isRunning={isRunning || state.status === 'paused'}
-              compact
+            <SitesMap
+              sites={sites}
+              workspaces={workspaces}
+              activeSiteId={activeSite?.id}
+              onSelectSite={setActiveSite}
             />
           </div>
 

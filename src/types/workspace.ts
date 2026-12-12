@@ -10,6 +10,10 @@ export interface Site {
   workspaceId: string;
   name: string;
   location: string;
+  /** WGS84 latitude */
+  lat: number;
+  /** WGS84 longitude */
+  lng: number;
   capacityKwp: number;
   status: SiteStatus;
   inverterCount: number;

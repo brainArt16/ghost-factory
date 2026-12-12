@@ -13,7 +13,14 @@ import React, {
   useState,
 } from 'react';
 import type { Site, Workspace } from '@/types/workspace';
-import { SEED_SITES, SEED_WORKSPACES, createSite, createWorkspace } from '@/lib/workspace/seed';
+import {
+  SEED_SITES,
+  SEED_WORKSPACES,
+  createSite,
+  createWorkspace,
+  ensureSiteCoords,
+  resolveSiteCoords,
+} from '@/lib/workspace/seed';
 
 const STORAGE_KEY = 'ghoslar-workspaces-v1';
 
@@ -42,10 +49,14 @@ interface WorkspaceContextValue {
     location?: string;
     capacityKwp?: number;
     inverterCount?: number;
+    lat?: number;
+    lng?: number;
   }) => Site;
   updateSite: (
     id: string,
-    patch: Partial<Pick<Site, 'name' | 'location' | 'capacityKwp' | 'status' | 'inverterCount'>>
+    patch: Partial<
+      Pick<Site, 'name' | 'location' | 'capacityKwp' | 'status' | 'inverterCount' | 'lat' | 'lng'>
+    >
   ) => void;
   removeSite: (id: string) => void;
   sitesForWorkspace: (workspaceId: string) => Site[];
@@ -82,7 +93,10 @@ function loadState(): PersistedState {
         activeSiteId: SEED_SITES[0]?.id ?? null,
       };
     }
-    return parsed;
+    return {
+      ...parsed,
+      sites: (parsed.sites ?? []).map(ensureSiteCoords),
+    };
   } catch {
     return {
       workspaces: SEED_WORKSPACES,
@@ -190,6 +204,8 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       location?: string;
       capacityKwp?: number;
       inverterCount?: number;
+      lat?: number;
+      lng?: number;
     }) => {
       const site = createSite(input);
       setSites((prev) => [...prev, site]);
@@ -203,10 +219,20 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const updateSite = useCallback(
     (
       id: string,
-      patch: Partial<Pick<Site, 'name' | 'location' | 'capacityKwp' | 'status' | 'inverterCount'>>
+      patch: Partial<
+        Pick<Site, 'name' | 'location' | 'capacityKwp' | 'status' | 'inverterCount' | 'lat' | 'lng'>
+      >
     ) => {
       setSites((prev) =>
-        prev.map((s) => (s.id === id ? { ...s, ...patch, updatedAt: Date.now() } : s))
+        prev.map((s) => {
+          if (s.id !== id) return s;
+          const next = { ...s, ...patch, updatedAt: Date.now() };
+          if (patch.location !== undefined && patch.lat === undefined && patch.lng === undefined) {
+            const coords = resolveSiteCoords(patch.location);
+            return { ...next, ...coords };
+          }
+          return next;
+        })
       );
     },
     []

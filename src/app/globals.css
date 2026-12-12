@@ -329,3 +329,48 @@ textarea:focus {
   scrollbar-width: thin;
   scrollbar-color: var(--primary) transparent;
 }
+
+/* Leaflet — Site Map (overview) */
+.ghoslar-site-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  background: #0b0b0c;
+}
+
+.leaflet-control-attribution {
+  background: rgba(11, 11, 12, 0.75) !important;
+  color: #6b7280 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #9ca3af !important;
+}
+
+.leaflet-control-zoom a {
+  background: #1a1a1a !important;
+  color: #e5e7eb !important;
+  border-color: rgba(0, 255, 178, 0.2) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #222 !important;
+  color: #00ffb2 !important;
+}
+
+.leaflet-tooltip {
+  background: #1a1a1a;
+  border: 1px solid rgba(0, 255, 178, 0.25);
+  color: #e5e7eb;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.leaflet-tooltip-top:before {
+  border-top-color: rgba(0, 255, 178, 0.25);
+}
